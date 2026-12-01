@@ -5,6 +5,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BlogShell, NotifyForm, ArtIcon, useSeo, SITE } from '../blog/BlogShell'
 import { UPCOMING, listPublished, formatDate, readTimeOf, excerptOf, plain } from '../blog/posts'
 import type { Post } from '../blog/posts'
+import { track } from '../analytics'
+import content from '../home/content.json'
 
 function Meta({ p }: { p: Post }) {
   return (
@@ -185,6 +187,24 @@ export default function Blog() {
                 </div>
               </>
             )}
+
+            <div className="gb-section-title">{content.featured.h2}</div>
+            <div className="gb-grid">
+              <a
+                className="gb-card"
+                href={content.featured.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('featured_article_click', { site: 'krispitech' })}
+              >
+                <span className="gb-tag" style={{ alignSelf: 'flex-start' }}>
+                  {content.featured.label}
+                </span>
+                <h3>{content.featured.title}</h3>
+                <p>{content.featured.blurb}</p>
+                <span className="gb-more">{content.featured.link} ↗</span>
+              </a>
+            </div>
 
             {UPCOMING.length > 0 && (
               <>

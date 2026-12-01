@@ -181,7 +181,9 @@ writePage({
 <p>${esc(blogDesc)} For step-by-step fixes, see the <a href="/guides.html">cleaning guides</a>.</p>
 ${posts
   .map(p => `<article><h2><a href="/blog/${p.slug}">${esc(p.title)}</a></h2><p>${esc(p.tag)} · ${esc(p.published)}</p><p>${esc(excerptOf(p))}</p></article>`)
-  .join('\n')}`,
+  .join('\n')}
+<h2>${esc(content.featured.h2)}</h2>
+<article><h3><a href="${content.featured.href}" rel="noopener noreferrer">${esc(content.featured.title)}</a></h3><p>${esc(content.featured.label)}. ${esc(content.featured.blurb)}</p></article>`,
 })
 
 const block = b => {
