@@ -12,10 +12,10 @@
   "hero": {
     "eyebrow": "For bookkeepers, accountants, freelancers and small teams with messy exports",
     "h1": "Clean messy data in minutes, not hours.",
-    "sub": "Upload a CSV or a PDF table, link a Google Sheet, or connect a database. It finds duplicates, blanks and broken dates, then fixes them when you describe the change in plain English. Describe the fix once, save the steps (we call that a pipeline), and run them again on every new file or on a schedule.",
+    "sub": "Upload a CSV or PDF table, link a Google Sheet or connect a database. Fix duplicates, blanks and bad dates in plain English, then re-run on a schedule.",
     "note": "The free plan stays free. New accounts also get 14 days with every feature, no card needed.",
-    "primary": "Clean a file free",
-    "secondary": "Start the 14-day trial",
+    "primary": "Try it free",
+    "secondary": "Watch demo",
     "sources": [
       "CSV",
       "PDF tables",
@@ -26,7 +26,10 @@
       "and more databases"
     ],
     "tryNote": "No sign-up needed for the first try. Your file is not stored.",
-    "founder": "Built by Aman Sharma, who has worked as a data analyst at a well-known Indian company."
+    "founder": "Built by Aman Sharma, who has worked as a data analyst at a well-known Indian company.",
+    "trial": "Start the 14-day trial",
+    "shotAlt": "The analysis screen of The God's Tool showing 37,880 rows checked and 221 problems found, with 206 duplicate rows and 15 outliers",
+    "shotCaption": "A real screen from the app: 221 problems found in a 37,880-row file"
   },
   "problem": {
     "h2": "You know how this goes.",
@@ -71,78 +74,83 @@
     ]
   },
   "features": {
-    "h2": "What you actually get",
-    "intro": "Connect it, clean it, set it to repeat. That's most of it. In ETL terms: pull data in from a CSV, Sheet or database, fix it, and send it on, with no code.",
+    "h2": "Everything you need to clean data and keep it clean",
+    "intro": "Connect it, clean it, set it to repeat. In ETL terms: pull data in from a CSV, Sheet or database, fix it, and send it on, with no code.",
     "items": [
       {
         "icon": "zap",
-        "title": "Plain English cleaning",
-        "body": "Type something like \"make every date YYYY-MM-DD\" or \"treat Acme Inc and ACME as one customer\". It writes the step and shows you the result before anything changes."
-      },
-      {
-        "icon": "alert",
-        "title": "A list of what's wrong",
-        "body": "Each column is scanned for blanks, duplicates, odd values and mixed formats. You see the full list first, then decide."
+        "title": "AI data cleaning",
+        "body": "Scans every column for blanks, duplicates, outliers and mixed formats, then suggests the fixes. You approve what runs.",
+        "img": "analysis"
       },
       {
         "icon": "link",
-        "title": "Works with what you already use",
-        "body": "CSV files, Google Sheets, MySQL, PostgreSQL, BigQuery, MongoDB, AWS, Databricks, Google Analytics 4 and more."
+        "title": "No-code ETL pipelines",
+        "body": "Pick a source and a destination, add your cleaning steps and run it. No scripts to write or servers to manage.",
+        "img": "pipeline"
       },
       {
-        "icon": "book",
-        "title": "PDF tables, cleaned",
-        "body": "Upload a PDF that has a table in it and get plain rows and columns back, with repeated headers joined across pages. Clean it with one click (spaces, empty rows, numbers, dates, duplicates) and download a CSV. It reads text PDFs, not scans. Bank statements get their own reader that checks every row against the printed balances."
+        "icon": "cpu",
+        "title": "Natural language instructions",
+        "body": "Type \"make every date YYYY-MM-DD\" or \"treat Acme Inc and ACME as one customer\". You see the result before anything changes.",
+        "img": "nl"
+      },
+      {
+        "icon": "check",
+        "title": "Automated data quality checks",
+        "body": "Every file gets a problem report first: counts of blanks, duplicates, odd values and mixed formats, column by column.",
+        "img": "quality"
       },
       {
         "icon": "refresh",
-        "title": "Steps you can reuse",
-        "body": "Save a cleanup once and it becomes a pipeline: the same steps, ready to run on every new file or on a schedule, so nobody repeats the work."
+        "title": "Reusable workflows",
+        "body": "Save a cleanup once as a pipeline and run it on every new file, or put it on a schedule.",
+        "img": "schedule"
+      },
+      {
+        "icon": "alert",
+        "title": "Data alerts",
+        "body": "Get an email when a column changes shape, a run fails, or the numbers start to look off.",
+        "img": "alerts"
       },
       {
         "icon": "database",
-        "title": "SQL you can see and edit",
-        "body": "Every step has SQL behind it. Copy it, change it, or write your own in the built-in editor."
+        "title": "SQL editor",
+        "body": "Every step has SQL behind it. Copy it, change it, or write your own in the built-in editor.",
+        "img": "sql"
       },
       {
-        "icon": "clock",
-        "title": "Alerts before reports break",
-        "body": "Get an email when a column changes shape or the numbers start to look off."
-      },
-      {
-        "icon": "shield",
-        "title": "Private databases, handled",
-        "body": "Reach a database behind a firewall through a secure tunnel. You don't open any ports."
+        "icon": "layers",
+        "title": "Team collaboration",
+        "body": "Admin, Data Steward, Editor and Viewer roles. Sensitive sources can sit behind an approval step, and every run is logged."
       },
       {
         "icon": "book",
-        "title": "Teams and approvals",
-        "body": "Admin, Data Steward, Editor and Viewer roles. Sensitive sources can sit behind an approval step."
-      },
-      {
-        "icon": "shield",
-        "title": "Private AI mode by default",
-        "body": "Plain English cleaning works from the shape of your data, such as column types and value patterns. By default your rows and cell values stay on our side and are not sent to the AI. An admin can choose to share a few sample rows."
+        "title": "PDF tables and bank statements",
+        "body": "Upload a text PDF and get rows and columns back. Bank statements are checked row by row against their printed balances. Scans are not supported.",
+        "href": "/bank-statement-pdf-to-excel.html",
+        "link": "How the check works",
+        "img": "pdf"
       }
     ]
   },
   "steps": {
-    "h2": "Three steps. That's it.",
+    "h2": "How it works",
     "items": [
       {
         "icon": "link",
-        "title": "Add your data",
+        "title": "Connect your data",
         "body": "Upload a CSV or a PDF table, paste a Google Sheet link, or connect a database."
       },
       {
         "icon": "zap",
-        "title": "Check what it found",
+        "title": "Transform and clean",
         "body": "Every problem is listed by column. Accept the fixes you like and describe the rest in your own words."
       },
       {
         "icon": "refresh",
-        "title": "Download or repeat",
-        "body": "Grab the clean file, send it to a destination, or save the steps as a pipeline to run again on the next file."
+        "title": "Download or automate",
+        "body": "Download the clean file, send it to a destination, or save the steps to run again on a schedule."
       }
     ]
   },
@@ -152,7 +160,34 @@
   },
   "alerts": {
     "h2": "Know when your data changes",
-    "body": "Schedule a run and get an email if a column disappears, a type flips or the values drift. You hear about it before your client does."
+    "body": "Set an alert on a pipeline and get an email when something is off. You hear about it before your client does.",
+    "items": [
+      {
+        "icon": "layers",
+        "title": "Schema changes",
+        "desc": "A column was renamed, dropped or changed type since the last run."
+      },
+      {
+        "icon": "alert",
+        "title": "Pipeline failures",
+        "desc": "A run failed, or it finished with empty data."
+      },
+      {
+        "icon": "trendDown",
+        "title": "Data anomalies",
+        "desc": "Missing values go above your threshold, or values drift away from what is normal."
+      },
+      {
+        "icon": "clock",
+        "title": "Stale data",
+        "desc": "The data was not updated when it should have been."
+      }
+    ],
+    "mailLabel": "Example alert email (an illustration)",
+    "mailFrom": "alert@thegodstool.com",
+    "mailTo": "you@company.com",
+    "mailLine": "Sat 07:14 AM · \"Row count in orders_fact dropped 94% since last run.\"",
+    "shotAlt": "The pipeline builder showing a Schema: All Clear badge and an Alert button"
   },
   "pricing": {
     "h2": "Start free. Pay when you need more.",
@@ -205,7 +240,19 @@
         "featured": false
       }
     ],
-    "foot": "Cancel any time. 14-day money-back guarantee on paid plans."
+    "foot": "Cancel any time. 14-day money-back guarantee on paid plans.",
+    "free": {
+      "name": "Free",
+      "price": "0",
+      "features": [
+        "3 sources (CSV and Google Sheets)",
+        "CSV files up to 5 MB",
+        "5,000 rows per run",
+        "1 pipeline"
+      ]
+    },
+    "recommendedLabel": "Recommended",
+    "trialNote": "New accounts get 14 days with every feature, no card needed. When it ends you move to the free plan and nothing is deleted."
   },
   "quote": {
     "id": "quote",
@@ -302,9 +349,10 @@
     ]
   },
   "cta": {
-    "h2": "Try it on the file that's annoying you right now.",
+    "h2": "Start Cleaning Your Data Today",
     "body": "Free for 14 days with every feature. No card needed.",
-    "button": "Clean a file free"
+    "button": "Get Started",
+    "secondary": "Or clean one file with no sign-up"
   },
   "estimate": {
     "id": "estimate",
@@ -341,5 +389,232 @@
     ],
     "link": "See how the check works",
     "href": "/bank-statement-pdf-to-excel.html"
+  },
+  "demo": {
+    "eyebrow": "Watch it work",
+    "h2": "Watch a cleanup run, start to finish",
+    "body": "Pick the fixes it detected, see the SQL behind them, and run the cleaning. Everything you see is the real app, running on a sample file.",
+    "points": [
+      "It lists the problems it found before changing anything",
+      "Detected fixes are ticked for you, and you can untick any of them",
+      "\"View SQL\" shows the exact query that will run"
+    ],
+    "cta": "Try it on your own file",
+    "note": "The first try needs no sign-up. Your file is not stored."
+  },
+  "integrations": {
+    "h2": "Works with the places your data already lives",
+    "intro": "Connect a file, a spreadsheet or a database. The free plan covers CSV and Google Sheets. Every other source is on the trial and the paid plans.",
+    "items": [
+      {
+        "id": "csv",
+        "name": "CSV files",
+        "note": "Upload a file"
+      },
+      {
+        "id": "sheets",
+        "name": "Google Sheets",
+        "note": "Link a sheet"
+      },
+      {
+        "id": "mysql",
+        "name": "MySQL",
+        "note": "Database"
+      },
+      {
+        "id": "postgresql",
+        "name": "PostgreSQL",
+        "note": "Database"
+      },
+      {
+        "id": "bigquery",
+        "name": "BigQuery",
+        "note": "Warehouse"
+      },
+      {
+        "id": "mongodb",
+        "name": "MongoDB",
+        "note": "Database"
+      },
+      {
+        "id": "aws",
+        "name": "AWS",
+        "note": "RDS, S3, DynamoDB, Redshift"
+      },
+      {
+        "id": "gcs",
+        "name": "Google Cloud Storage",
+        "note": "Files in a bucket"
+      },
+      {
+        "id": "cloudsql",
+        "name": "Google Cloud SQL",
+        "note": "Database"
+      },
+      {
+        "id": "databricks",
+        "name": "Databricks",
+        "note": "Warehouse"
+      },
+      {
+        "id": "rest",
+        "name": "REST APIs",
+        "note": "Read from an API"
+      },
+      {
+        "id": "ga4",
+        "name": "Google Analytics 4",
+        "note": "Reports"
+      }
+    ],
+    "foot": "PDF tables can be uploaded too. Logos belong to their owners and are shown only to name the supported sources.",
+    "privateDb": "Database behind a firewall? Connect through a secure tunnel. You don't open any ports."
+  },
+  "security": {
+    "eyebrow": "Security",
+    "h2": "Your data is handled carefully, and we say exactly how",
+    "intro": "Only things the product does today.",
+    "items": [
+      {
+        "icon": "lock",
+        "title": "Encrypted in transit",
+        "body": "All traffic between your browser and our servers uses HTTPS/TLS."
+      },
+      {
+        "icon": "shield",
+        "title": "Credentials protected",
+        "body": "Passwords are hashed and never stored in plain text. Database and connector credentials are encrypted before they are saved."
+      },
+      {
+        "icon": "cpu",
+        "title": "AI Private Mode by default",
+        "body": "Claude (Anthropic) receives your instruction, column names and a structural summary, never your actual rows. A workspace admin can opt in to sharing sample rows."
+      },
+      {
+        "icon": "link",
+        "title": "Secure database connections",
+        "body": "Databases behind a firewall connect through a secure tunnel, with no inbound ports opened. The one-click option is read-only unless an admin allows writes."
+      },
+      {
+        "icon": "layers",
+        "title": "Roles, approvals and audit trail",
+        "body": "Admin, Data Steward, Editor and Viewer roles, approvals for sensitive sources, and a log of every run."
+      }
+    ],
+    "figCaption": "Where your data goes: your full file stays with you and our servers. Only a description of its structure goes to the AI.",
+    "link": "Read how AI cleaning works without seeing your rows",
+    "href": "/blog/how-ai-cleaning-keeps-your-data-private",
+    "policy": "Full details in the privacy policy"
+  },
+  "footer": {
+    "tag": "Made for anyone who gets handed messy data",
+    "email": "contact@thegodstool.com",
+    "groups": [
+      {
+        "title": "Product",
+        "links": [
+          [
+            "Features",
+            "/#features"
+          ],
+          [
+            "How it works",
+            "/#how"
+          ],
+          [
+            "Pricing",
+            "/#pricing"
+          ],
+          [
+            "Try it free",
+            "/try.html"
+          ],
+          [
+            "Get a quote",
+            "/#quote"
+          ]
+        ]
+      },
+      {
+        "title": "Guides",
+        "links": [
+          [
+            "All guides",
+            "/guides.html"
+          ],
+          [
+            "Bank statement PDF to Excel",
+            "/bank-statement-pdf-to-excel.html"
+          ],
+          [
+            "PDF table to Excel",
+            "/pdf-table-to-excel-csv.html"
+          ],
+          [
+            "CSV cleaning checklist",
+            "/csv-data-cleaning-checklist.html"
+          ],
+          [
+            "Fix mixed dates",
+            "/fix-mixed-date-formats-csv.html"
+          ],
+          [
+            "Remove duplicate customers",
+            "/remove-duplicate-customers-csv.html"
+          ],
+          [
+            "Numbers stored as text",
+            "/fix-numbers-stored-as-text-csv.html"
+          ]
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          [
+            "About",
+            "/about.html"
+          ],
+          [
+            "Blog",
+            "/blog"
+          ],
+          [
+            "FAQ",
+            "/faq.html"
+          ],
+          [
+            "Contact",
+            "/contact"
+          ],
+          [
+            "Feedback",
+            "/feedback"
+          ],
+          [
+            "Status",
+            "/status"
+          ]
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          [
+            "Privacy policy",
+            "/privacy"
+          ],
+          [
+            "Terms of service",
+            "/terms"
+          ],
+          [
+            "Refund policy",
+            "/refund.html"
+          ]
+        ]
+      }
+    ],
+    "google": "Google Sign-In is used solely for account authentication. Google Sheets access is optional and only activated when you explicitly connect a sheet. We do not access, store, or share any Google data without your action."
   }
 }
