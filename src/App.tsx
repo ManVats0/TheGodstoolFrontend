@@ -8,6 +8,7 @@
 import logo from '../the_gods_tool_logo_128.webp'
 import ResetPassword from './pages/ResetPassword'
 import Pricing from './pages/Pricing'
+import PageShell from './home/PageShell'
 import ThankYou from './pages/ThankYou'
 import Billing from './pages/Billing'
 // import Privacy from './pages/Privacy'
@@ -833,7 +834,14 @@ export default function App() {
   if (location.pathname === '/pricing')
     return (
       <Routes>
-        <Route path="/pricing" element={<Pricing />} />
+        <Route
+          path="/pricing"
+          element={
+            <PageShell logo={logo}>
+              <Pricing />
+            </PageShell>
+          }
+        />
       </Routes>
     )
   if (location.pathname === '/terms')
@@ -852,7 +860,14 @@ export default function App() {
   if (location.pathname === '/contact')
     return (
       <Routes>
-        <Route path="/contact" element={<Contact />} />
+        <Route
+          path="/contact"
+          element={
+            <PageShell logo={logo}>
+              <Contact />
+            </PageShell>
+          }
+        />
       </Routes>
     )
   if (location.pathname === '/blog' || location.pathname.startsWith('/blog/'))

@@ -399,17 +399,14 @@ export default function Pricing() {
           style={{
             fontSize: '2.8rem',
             fontWeight: 900,
-            fontFamily: 'Georgia, serif',
-            background: 'linear-gradient(135deg, #e9d5ff, #a78bfa, #7c3aed)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
+            fontFamily: 'inherit',
+            color: '#ffffff',
           }}
         >
           Choose a plan
         </div>
         <p
-          style={{ color: 'rgba(255,255,255,0.4)', marginTop: '12px', fontSize: '1rem', fontFamily: 'Georgia, serif' }}
+          style={{ color: 'rgba(255,255,255,0.4)', marginTop: '12px', fontSize: '1rem', fontFamily: 'inherit' }}
         >
           Start with the free plan or the 14-day trial. Pay only when you need more.
         </p>
@@ -426,7 +423,7 @@ export default function Pricing() {
           justifyContent: 'center',
           color: 'rgba(255,255,255,0.6)',
           fontSize: '0.8rem',
-          fontFamily: 'monospace',
+          fontFamily: 'inherit',
           maxWidth: '760px',
           textAlign: 'center',
         }}
@@ -444,7 +441,7 @@ export default function Pricing() {
           gap: '8px',
           marginBottom: '12px',
           color: 'rgba(255,255,255,0.5)',
-          fontFamily: 'monospace',
+          fontFamily: 'inherit',
           fontSize: '0.75rem',
         }}
       >
@@ -459,7 +456,7 @@ export default function Pricing() {
               borderRadius: '8px',
               border: '1px solid rgba(255,255,255,0.15)',
               cursor: 'pointer',
-              fontFamily: 'monospace',
+              fontFamily: 'inherit',
               fontSize: '0.75rem',
               background: cur === c ? 'rgba(124,58,237,0.5)' : 'transparent',
               color: cur === c ? 'white' : 'rgba(255,255,255,0.5)',
@@ -489,7 +486,7 @@ export default function Pricing() {
             borderRadius: '8px',
             border: 'none',
             cursor: 'pointer',
-            fontFamily: 'monospace',
+            fontFamily: 'inherit',
             fontSize: '0.8rem',
             letterSpacing: '0.05em',
             background: cycle === 'monthly' ? 'rgba(124,58,237,0.35)' : 'transparent',
@@ -505,7 +502,7 @@ export default function Pricing() {
             borderRadius: '8px',
             border: 'none',
             cursor: 'pointer',
-            fontFamily: 'monospace',
+            fontFamily: 'inherit',
             fontSize: '0.8rem',
             letterSpacing: '0.05em',
             background: cycle === 'yearly' ? 'rgba(124,58,237,0.35)' : 'transparent',
@@ -526,7 +523,7 @@ export default function Pricing() {
             padding: '12px 20px',
             color: '#fca5a5',
             fontSize: '0.875rem',
-            fontFamily: 'monospace',
+            fontFamily: 'inherit',
           }}
         >
           {error}
@@ -550,7 +547,7 @@ export default function Pricing() {
         }}
       >
         <div style={{ flex: '1 1 320px' }}>
-          <div style={{ color: 'white', fontWeight: 700, fontSize: '1rem', fontFamily: 'Georgia, serif' }}>
+          <div style={{ color: 'white', fontWeight: 700, fontSize: '1rem', fontFamily: 'inherit' }}>
             Don't want a monthly plan? Buy credits instead.
           </div>
           <div
@@ -558,7 +555,7 @@ export default function Pricing() {
               color: 'rgba(255,255,255,0.7)',
               fontSize: '0.8rem',
               marginTop: '4px',
-              fontFamily: 'monospace',
+              fontFamily: 'inherit',
               lineHeight: 1.5,
             }}
           >
@@ -574,7 +571,7 @@ export default function Pricing() {
             borderRadius: '10px',
             border: 'none',
             cursor: 'pointer',
-            fontFamily: 'monospace',
+            fontFamily: 'inherit',
             fontWeight: 700,
             fontSize: '0.85rem',
             background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
@@ -623,7 +620,7 @@ export default function Pricing() {
                   fontWeight: 700,
                   padding: '3px 12px',
                   borderRadius: '20px',
-                  fontFamily: 'monospace',
+                  fontFamily: 'inherit',
                   letterSpacing: '0.08em',
                   whiteSpace: 'nowrap',
                 }}
@@ -638,7 +635,7 @@ export default function Pricing() {
                   color: plan.color,
                   fontWeight: 700,
                   fontSize: '0.85rem',
-                  fontFamily: 'monospace',
+                  fontFamily: 'inherit',
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
                 }}
@@ -650,7 +647,7 @@ export default function Pricing() {
                   color: 'white',
                   fontWeight: 900,
                   fontSize: '1.8rem',
-                  fontFamily: 'Georgia, serif',
+                  fontFamily: 'inherit',
                   lineHeight: 1.1,
                   marginTop: '6px',
                 }}
@@ -678,7 +675,7 @@ export default function Pricing() {
                 padding: '8px 12px',
                 fontSize: '0.78rem',
                 color: '#34d399',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
               }}
             >
               {plan.aiPerDay} AI actions a day
@@ -692,7 +689,7 @@ export default function Pricing() {
                 padding: '8px 12px',
                 fontSize: '0.78rem',
                 color: '#a5b4fc',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
               }}
             >
               {plan.userLimit} {plan.userLimit > 1 ? 'people' : 'person'} signed in at once
@@ -718,7 +715,7 @@ export default function Pricing() {
                     gap: '8px',
                     fontSize: '0.82rem',
                     color: 'rgba(255,255,255,0.65)',
-                    fontFamily: 'monospace',
+                    fontFamily: 'inherit',
                   }}
                 >
                   <span style={{ color: plan.color, marginTop: '1px' }}>✓</span>
@@ -740,7 +737,7 @@ export default function Pricing() {
                 fontWeight: 700,
                 fontSize: '0.875rem',
                 cursor: loading === plan.key ? 'not-allowed' : 'pointer',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
                 letterSpacing: '0.05em',
                 opacity: loading === plan.key ? 0.6 : 1,
                 transition: 'opacity 0.2s',
@@ -785,12 +782,12 @@ export default function Pricing() {
               padding: '3px 10px',
               borderRadius: '999px',
               marginBottom: '10px',
-              fontFamily: 'monospace',
+              fontFamily: 'inherit',
             }}
           >
             No subscription
           </div>
-          <div style={{ color: 'white', fontWeight: 800, fontSize: '1.3rem', fontFamily: 'Georgia, serif' }}>
+          <div style={{ color: 'white', fontWeight: 800, fontSize: '1.3rem', fontFamily: 'inherit' }}>
             Custom credits: pay only for what you use
           </div>
           <p
@@ -799,7 +796,7 @@ export default function Pricing() {
               fontSize: '0.8rem',
               marginTop: '6px',
               lineHeight: 1.5,
-              fontFamily: 'monospace',
+              fontFamily: 'inherit',
             }}
           >
             Add credits on your own terms. No subscription, no lock-in. Built for freelancers covering a single project,
@@ -808,7 +805,7 @@ export default function Pricing() {
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <label style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.68rem', fontFamily: 'monospace' }}>INR</label>
+            <label style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.68rem', fontFamily: 'inherit' }}>INR</label>
             <input
               type="number"
               min="1"
@@ -821,14 +818,14 @@ export default function Pricing() {
                 border: '1px solid rgba(255,255,255,0.15)',
                 background: 'rgba(0,0,0,0.3)',
                 color: 'white',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
                 fontSize: '0.9rem',
                 width: '100%',
               }}
             />
           </div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <label style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.68rem', fontFamily: 'monospace' }}>USD</label>
+            <label style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.68rem', fontFamily: 'inherit' }}>USD</label>
             <input
               type="number"
               min="1"
@@ -841,14 +838,14 @@ export default function Pricing() {
                 border: '1px solid rgba(255,255,255,0.15)',
                 background: 'rgba(0,0,0,0.3)',
                 color: 'white',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
                 fontSize: '0.9rem',
                 width: '100%',
               }}
             />
           </div>
         </div>
-        <p style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.68rem', fontFamily: 'monospace' }}>
+        <p style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.68rem', fontFamily: 'inherit' }}>
           {previewCredits > 0 ? (
             <span style={{ color: '#34d399', fontWeight: 700 }}>
               You get {previewCredits.toLocaleString('en-IN')} AI credits
@@ -864,7 +861,7 @@ export default function Pricing() {
           USD shown is an estimate; the exact rate is applied at checkout.
         </p>
         {customError && (
-          <div style={{ color: '#fca5a5', fontSize: '0.78rem', fontFamily: 'monospace' }}>{customError}</div>
+          <div style={{ color: '#fca5a5', fontSize: '0.78rem', fontFamily: 'inherit' }}>{customError}</div>
         )}
         <button
           onClick={handleCustomPayment}
@@ -879,7 +876,7 @@ export default function Pricing() {
             fontWeight: 700,
             fontSize: '0.85rem',
             cursor: customLoading ? 'not-allowed' : 'pointer',
-            fontFamily: 'monospace',
+            fontFamily: 'inherit',
             letterSpacing: '0.05em',
             opacity: customLoading ? 0.6 : 1,
           }}
@@ -887,21 +884,21 @@ export default function Pricing() {
           {customLoading ? 'Opening...' : 'Add Credits'}
         </button>
         <p
-          style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.7rem', fontFamily: 'monospace', textAlign: 'center' }}
+          style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.7rem', fontFamily: 'inherit', textAlign: 'center' }}
         >
           Credits never expire. They are used after your plan's daily AI allowance, or on their own with no
           subscription. A receipt is emailed and saved under Billing.
         </p>
       </div>
 
-      <div style={{ maxWidth: '760px', width: '100%', marginTop: '40px', fontFamily: 'monospace' }}>
+      <div style={{ maxWidth: '760px', width: '100%', marginTop: '40px', fontFamily: 'inherit' }}>
         <div
           style={{
             color: 'white',
             fontWeight: 700,
             fontSize: '1rem',
             marginBottom: '8px',
-            fontFamily: 'Georgia, serif',
+            fontFamily: 'inherit',
           }}
         >
           Before you pay
@@ -946,7 +943,7 @@ export default function Pricing() {
           color: 'rgba(255,255,255,0.25)',
           cursor: 'pointer',
           fontSize: '0.8rem',
-          fontFamily: 'monospace',
+          fontFamily: 'inherit',
         }}
       >
         {signedIn ? '← Back to app' : '← Back to home'}
