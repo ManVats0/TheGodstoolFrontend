@@ -285,7 +285,7 @@ export function FaqSection() {
       <div className="hm-narrow">
         <Head id="hm-faq" h2={f.h2} />
         {f.items.map(it => (
-          <details key={it.q} className="hm-faq">
+          <details key={it.q} className="hm-faq" {...{ name: 'faq' }}>
             <summary>{it.q}</summary>
             <p>{it.a}</p>
           </details>
