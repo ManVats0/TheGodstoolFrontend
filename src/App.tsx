@@ -35,6 +35,7 @@ import { EstimateSection } from './home/EstimateSection'
 import { QuoteSection, FaqSection, scrollToQuote } from './home/HomeSections'
 import {
   HeroVisual,
+  FeaturedStrip,
   DemoSection,
   HowSection,
   FeatureCards,
@@ -1256,6 +1257,7 @@ export default function App() {
             </div>
           </section>
 
+          <FeaturedStrip />
           <DemoSection onTry={() => goTry('demo')} />
           <HowSection Icon={LineIcon} onTry={() => goTry('how')} />
           <FeatureCards Icon={LineIcon} />

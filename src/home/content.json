@@ -616,5 +616,12 @@
       }
     ],
     "google": "Google Sign-In is used solely for account authentication. Google Sheets access is optional and only activated when you explicitly connect a sheet. We do not access, store, or share any Google data without your action."
+  },
+  "featured": {
+    "label": "Featured on KrispiTech",
+    "title": "From Broken Pipelines to Real-Time Alerts: How AI Is Transforming Data Cleaning with The God's Tool",
+    "link": "Read the article",
+    "href": "https://krispitech.com/from-broken-pipelines-to-real-time-alerts-how-ai-is-transforming-data-cleaning-with-the-gods-tool/",
+    "note": "An outside site. We did not write it."
   }
 }
