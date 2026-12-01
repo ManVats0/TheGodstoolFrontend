@@ -99,7 +99,7 @@ export default function Contact() {
         minHeight: '100vh',
         background: '#05030f',
         color: 'white',
-        fontFamily: 'Georgia, serif',
+        fontFamily: 'inherit',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -114,16 +114,16 @@ export default function Contact() {
         .contact-input {
           width: 100%; padding: 14px 16px; background: rgba(255,255,255,0.04);
           border: 1px solid rgba(167,139,250,0.18); border-radius: 8px; color: #e2e8f0;
-          font-size: 0.95rem; font-family: Georgia, serif; box-sizing: border-box; outline: none;
+          font-size: 0.95rem; font-family: inherit; box-sizing: border-box; outline: none;
           transition: border-color 0.2s;
         }
         .contact-input::placeholder { color: rgba(148,163,184,0.45); }
         .contact-input:focus { border-color: rgba(167,139,250,0.55); }
-        .contact-textarea { resize: vertical; min-height: 130px; font-family: Georgia, serif; }
+        .contact-textarea { resize: vertical; min-height: 130px; font-family: inherit; }
         .contact-submit {
           width: 100%; padding: 15px; background: linear-gradient(135deg, #7c3aed, #4f46e5);
           border: none; border-radius: 8px; color: white; font-weight: 700; font-size: 0.95rem;
-          letter-spacing: 0.06em; cursor: pointer; font-family: Georgia, serif; transition: opacity 0.2s;
+          letter-spacing: 0.06em; cursor: pointer; font-family: inherit; transition: opacity 0.2s;
         }
         .contact-submit:hover { opacity: 0.88; }
         .contact-submit:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -166,7 +166,7 @@ export default function Contact() {
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <div
             style={{
-              fontFamily: 'monospace',
+              fontFamily: 'inherit',
               fontSize: '0.72rem',
               color: '#7c3aed',
               letterSpacing: '0.2em',
@@ -182,10 +182,7 @@ export default function Contact() {
               fontWeight: 900,
               margin: '0 0 12px',
               letterSpacing: '-0.02em',
-              background: 'linear-gradient(135deg, #e9d5ff, #a78bfa, #7c3aed)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
+              color: '#ffffff',
             }}
           >
             Let's talk data.
@@ -243,7 +240,7 @@ export default function Contact() {
             <div style={{ fontWeight: 700, fontSize: '1.1rem', color: '#e2e8f0', marginBottom: '8px' }}>
               Message sent
             </div>
-            <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.85rem', fontFamily: 'monospace' }}>
+            <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.85rem', fontFamily: 'inherit' }}>
               We'll get back to you shortly.
             </p>
             <button
@@ -257,7 +254,7 @@ export default function Contact() {
                 borderRadius: '6px',
                 fontSize: '0.8rem',
                 cursor: 'pointer',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
               }}
             >
               Send another
@@ -307,7 +304,7 @@ export default function Contact() {
             <div
               style={{
                 textAlign: 'right',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
                 fontSize: '0.7rem',
                 color: 'rgba(255,255,255,0.25)',
               }}
@@ -324,7 +321,7 @@ export default function Contact() {
                   padding: '10px 14px',
                   color: '#fca5a5',
                   fontSize: '0.82rem',
-                  fontFamily: 'monospace',
+                  fontFamily: 'inherit',
                 }}
               >
                 {errorMsg}
@@ -340,7 +337,7 @@ export default function Contact() {
                 textAlign: 'center',
                 color: 'rgba(255,255,255,0.3)',
                 fontSize: '0.78rem',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
                 margin: 0,
               }}
             >
@@ -354,7 +351,7 @@ export default function Contact() {
                 textAlign: 'center',
                 color: 'rgba(255,255,255,0.3)',
                 fontSize: '0.78rem',
-                fontFamily: 'monospace',
+                fontFamily: 'inherit',
                 margin: '8px 0 0',
               }}
             >
@@ -376,7 +373,7 @@ export default function Contact() {
             color: 'rgba(255,255,255,0.25)',
             cursor: 'pointer',
             fontSize: '0.8rem',
-            fontFamily: 'monospace',
+            fontFamily: 'inherit',
           }}
         >
           ← Back to app
