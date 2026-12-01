@@ -194,7 +194,7 @@ export default function Blog() {
                 className="gb-card"
                 href={content.featured.href}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 onClick={() => track('featured_article_click', { site: 'krispitech' })}
               >
                 <span className="gb-tag" style={{ alignSelf: 'flex-start' }}>

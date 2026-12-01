@@ -183,7 +183,7 @@ ${posts
   .map(p => `<article><h2><a href="/blog/${p.slug}">${esc(p.title)}</a></h2><p>${esc(p.tag)} · ${esc(p.published)}</p><p>${esc(excerptOf(p))}</p></article>`)
   .join('\n')}
 <h2>${esc(content.featured.h2)}</h2>
-<article><h3><a href="${content.featured.href}" rel="noopener noreferrer">${esc(content.featured.title)}</a></h3><p>${esc(content.featured.label)}. ${esc(content.featured.blurb)}</p></article>`,
+<article><h3><a href="${content.featured.href}" rel="nofollow noopener noreferrer">${esc(content.featured.title)}</a></h3><p>${esc(content.featured.label)}. ${esc(content.featured.blurb)}</p></article>`,
 })
 
 const block = b => {
