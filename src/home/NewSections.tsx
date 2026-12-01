@@ -525,24 +525,3 @@ export function HomeFooter({ logo, onQuote }: { logo: string; onQuote: () => voi
     </footer>
   )
 }
-
-export function FeaturedStrip() {
-  const f = content.featured
-  return (
-    <aside className="hm2-featured" aria-label={f.label}>
-      <span className="hm2-featured-label">{f.label}</span>
-      <a
-        className="hm2-featured-link"
-        href={f.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => track('featured_article_click', { site: 'krispitech' })}
-      >
-        {f.title}
-      </a>
-      <a className="hm-link" href={f.href} target="_blank" rel="noopener noreferrer">
-        {f.link} ↗
-      </a>
-    </aside>
-  )
-}

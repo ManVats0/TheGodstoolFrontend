@@ -99,7 +99,6 @@ const body = `
 <h1>${esc(c.hero.h1)}</h1>
 <p>${esc(c.hero.sub)}</p>
 <p>${esc(c.hero.tryNote)} ${esc(c.hero.note)} <a href="${c.privacy.href}">By default the AI never reads your rows.</a></p>
-<aside id="featured"><p>${esc(c.featured.label)}: <a href="${c.featured.href}" rel="noopener noreferrer">${esc(c.featured.title)}</a></p></aside>
 <section id="demo"><h2>${esc(c.demo.h2)}</h2><p>${esc(c.demo.body)}</p>${li(c.demo.points.map(esc))}<p>${esc(c.demo.note)}</p></section>
 <section id="how"><h2>${esc(c.steps.h2)}</h2><ol>${c.steps.items.map(card).join('')}</ol></section>
 <section id="features"><h2>${esc(c.features.h2)}</h2><p>${esc(c.features.intro)}</p><ul>${c.features.items.map(featureCard).join('')}</ul></section>
