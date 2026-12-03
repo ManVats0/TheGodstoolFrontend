@@ -24,6 +24,7 @@ import { lazy, Suspense } from 'react'
 import Contact from './pages/Contact'
 import Status from './pages/Status'
 import { track } from './analytics'
+import { PhoneVerifyField, PhoneLogin, AddPhoneModal } from './PhoneAuth'
 import Blog from './pages/Blog'
 import TryFree from './pages/TryFree'
 import tryContent from './home/try-content.json'
@@ -365,6 +366,9 @@ export default function App() {
   const [regName, setRegName] = useState('')
   const [regNickname, setRegNickname] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+  const [phoneProof, setPhoneProof] = useState('')
+  const [useMobileLogin, setUseMobileLogin] = useState(false)
+  const [showAddPhone, setShowAddPhone] = useState(false)
   const [showTrialWelcome, setShowTrialWelcome] = useState(false)
   const [regFeeling, setRegFeeling] = useState('')
   const forceLogoutRef = useRef<HTMLButtonElement>(null)
@@ -576,6 +580,39 @@ export default function App() {
     }
   }, [entered])
 
+  // People who signed up without a number (Google) are asked to add one once they are in.
+  useEffect(() => {
+    if (!entered) return
+    const token = localStorage.getItem('datapro_token')
+    if (!token) return
+    fetch(`${import.meta.env.VITE_AUTH_URL}/api/phone`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => d?.needsPhone && setShowAddPhone(true))
+      .catch(() => {})
+  }, [entered])
+
+  // Same steps as a finished email sign-in, used by the mobile sign-in too.
+  const finishMobileLogin = async (data: any) => {
+    track('login', { method: 'mobile' })
+    localStorage.setItem('datapro_logged_in', '1')
+    localStorage.setItem('datapro_token', data.token)
+    localStorage.setItem('datapro_email', data.email)
+    await bootstrapSession(data.token)
+    try {
+      const planData = await fetchPlanJson(data.token)
+      const plan = planData.plan || 'none'
+      localStorage.setItem('datapro_plan', plan)
+      if (planData.planExpiresAt) localStorage.setItem('datapro_plan_expires', planData.planExpiresAt)
+      else localStorage.removeItem('datapro_plan_expires')
+      setUserPlan(plan)
+    } catch {
+      /* ignore */
+    }
+    setEntered(true)
+    setShowLogin(false)
+    setUseMobileLogin(false)
+  }
+
   const goTry = (where: string) => {
     track('hero_cta_click', { cta: 'free_file', where })
     window.location.assign('/try.html')
@@ -601,6 +638,10 @@ export default function App() {
         setLoginError('Please choose a stronger password.')
         return
       }
+      if (!phoneProof) {
+        setLoginError('Please verify your mobile number.')
+        return
+      }
     }
     setIsLoginLoading(true)
     try {
@@ -608,7 +649,7 @@ export default function App() {
       const res = await fetch(`${import.meta.env.VITE_AUTH_URL}/api/${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
+        body: JSON.stringify({ email: loginEmail, password: loginPassword, ...(isRegisterMode ? { phoneProof } : {}) }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -1459,206 +1500,233 @@ export default function App() {
                 <span style={{ color: '#475569', fontSize: '0.78rem', fontFamily: 'monospace' }}>OR</span>
                 <div style={{ flex: 1, height: '1px', background: 'rgba(99,179,237,0.12)' }} />
               </div>
-              <input
-                type="email"
-                placeholder="you@example.com"
-                value={loginEmail}
-                onChange={e => setLoginEmail(e.target.value)}
-                className="auth-input"
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                value={loginPassword}
-                onChange={e => setLoginPassword(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handleLogin()}
-                className="auth-input"
-              />
-
-              {isRegisterMode && (
+              {!isRegisterMode && useMobileLogin ? (
+                <PhoneLogin onSignedIn={finishMobileLogin} onBack={() => setUseMobileLogin(false)} />
+              ) : (
                 <>
                   <input
-                    type="text"
-                    placeholder="Your name (What do your stakeholders call you?)"
-                    value={regName}
-                    onChange={e => setRegName(e.target.value)}
-                    className="auth-input"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Nickname (What does your mom call you?)"
-                    value={regNickname}
-                    onChange={e => setRegNickname(e.target.value)}
+                    type="email"
+                    placeholder="you@example.com"
+                    value={loginEmail}
+                    onChange={e => setLoginEmail(e.target.value)}
                     className="auth-input"
                   />
                   <input
                     type="password"
-                    placeholder="Repeat password"
-                    value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
+                    placeholder="Password"
+                    value={loginPassword}
+                    onChange={e => setLoginPassword(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && handleLogin()}
                     className="auth-input"
                   />
 
-                  {loginPassword && (
-                    <div style={{ marginTop: '-8px' }}>
+                  {isRegisterMode && (
+                    <>
+                      <input
+                        type="text"
+                        placeholder="Your name (What do your stakeholders call you?)"
+                        value={regName}
+                        onChange={e => setRegName(e.target.value)}
+                        className="auth-input"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Nickname (What does your mom call you?)"
+                        value={regNickname}
+                        onChange={e => setRegNickname(e.target.value)}
+                        className="auth-input"
+                      />
+                      <input
+                        type="password"
+                        placeholder="Repeat password"
+                        value={confirmPassword}
+                        onChange={e => setConfirmPassword(e.target.value)}
+                        className="auth-input"
+                      />
+                      <PhoneVerifyField onProof={p => setPhoneProof(p)} />
+
+                      {loginPassword && (
+                        <div style={{ marginTop: '-8px' }}>
+                          <div
+                            style={{
+                              height: '4px',
+                              borderRadius: '2px',
+                              background: 'rgba(255,255,255,0.08)',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <div
+                              style={{
+                                height: '100%',
+                                width: `${getPasswordStrength(loginPassword).pct}%`,
+                                background: getPasswordStrength(loginPassword).color,
+                                transition: 'width 0.25s ease, background 0.25s ease',
+                              }}
+                            />
+                          </div>
+                          <div
+                            style={{
+                              fontFamily: 'monospace',
+                              fontSize: '0.7rem',
+                              color: getPasswordStrength(loginPassword).color,
+                              marginTop: '4px',
+                            }}
+                          >
+                            {getPasswordStrength(loginPassword).label}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+
+                  {loginError && (
+                    <div
+                      style={{
+                        background: 'rgba(220,38,38,0.1)',
+                        border: '1px solid rgba(220,38,38,0.25)',
+                        borderRadius: '6px',
+                        padding: '10px 14px',
+                        color: '#fca5a5',
+                        fontSize: '0.82rem',
+                        fontFamily: 'monospace',
+                      }}
+                    >
+                      {loginError}
+                    </div>
+                  )}
+                  {showForceLogout && (
+                    <>
                       <div
                         style={{
-                          height: '4px',
-                          borderRadius: '2px',
-                          background: 'rgba(255,255,255,0.08)',
-                          overflow: 'hidden',
-                        }}
-                      >
-                        <div
-                          style={{
-                            height: '100%',
-                            width: `${getPasswordStrength(loginPassword).pct}%`,
-                            background: getPasswordStrength(loginPassword).color,
-                            transition: 'width 0.25s ease, background 0.25s ease',
-                          }}
-                        />
-                      </div>
-                      <div
-                        style={{
+                          textAlign: 'center',
+                          color: '#fca5a5',
+                          fontSize: '0.78rem',
                           fontFamily: 'monospace',
-                          fontSize: '0.7rem',
-                          color: getPasswordStrength(loginPassword).color,
-                          marginTop: '4px',
+                          marginBottom: '-6px',
                         }}
                       >
-                        {getPasswordStrength(loginPassword).label}
+                        Click below again to confirm and log in here
+                      </div>
+                      <button
+                        ref={forceLogoutRef}
+                        onClick={() => (pendingGooglePayload ? handleForceGoogleLogin() : handleForceLogin())}
+                        className="auth-btn-primary"
+                        disabled={isLoginLoading || isGoogleLoading}
+                        style={{ background: 'linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%)' }}
+                      >
+                        {isLoginLoading || isGoogleLoading ? (
+                          <span className="btn-spinner" />
+                        ) : (
+                          'Log out oldest device & sign in here'
+                        )}
+                      </button>
+                    </>
+                  )}
+                  <button onClick={() => handleLogin()} className="auth-btn-primary" disabled={isLoginLoading}>
+                    {isLoginLoading ? (
+                      <span className="btn-spinner" />
+                    ) : isRegisterMode ? (
+                      'CREATE ACCOUNT'
+                    ) : (
+                      'ACCESS THE TOOL'
+                    )}
+                  </button>
+                  {!isRegisterMode && !showForgot && (
+                    <div style={{ textAlign: 'center' }}>
+                      <span
+                        onClick={() => {
+                          setShowForgot(true)
+                          setForgotMsg('')
+                          setForgotError('')
+                        }}
+                        style={{
+                          color: '#38bdf8',
+                          fontSize: '0.78rem',
+                          fontFamily: 'monospace',
+                          cursor: 'pointer',
+                          textDecoration: 'underline',
+                        }}
+                      >
+                        Forgot password?
+                      </span>
+                      <div style={{ height: '8px' }} />
+                      <span
+                        onClick={() => {
+                          setUseMobileLogin(true)
+                          setLoginError('')
+                        }}
+                        style={{
+                          color: '#38bdf8',
+                          fontSize: '0.78rem',
+                          fontFamily: 'monospace',
+                          cursor: 'pointer',
+                          textDecoration: 'underline',
+                        }}
+                      >
+                        Sign in with mobile number
+                      </span>
+                    </div>
+                  )}
+                  {showForgot && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '10px',
+                        background: 'rgba(30,64,175,0.08)',
+                        border: '1px solid rgba(99,179,237,0.15)',
+                        borderRadius: '8px',
+                        padding: '16px',
+                      }}
+                    >
+                      <div style={{ color: '#94a3b8', fontSize: '0.8rem', fontFamily: 'monospace' }}>
+                        Enter your email to receive a reset link:
+                      </div>
+                      <input
+                        type="email"
+                        placeholder="you@example.com"
+                        value={forgotEmail}
+                        onChange={e => setForgotEmail(e.target.value)}
+                        className="auth-input"
+                      />
+                      {forgotError && (
+                        <div style={{ color: '#fca5a5', fontSize: '0.78rem', fontFamily: 'monospace' }}>
+                          {forgotError}
+                        </div>
+                      )}
+                      {forgotMsg && (
+                        <div style={{ color: '#86efac', fontSize: '0.78rem', fontFamily: 'monospace' }}>
+                          ✓ {forgotMsg}
+                        </div>
+                      )}
+                      <div style={{ display: 'flex', gap: '8px' }}>
+                        <button
+                          onClick={handleForgotPassword}
+                          className="auth-btn-primary"
+                          style={{ flex: 1, padding: '10px' }}
+                        >
+                          Send Reset Link
+                        </button>
+                        <button
+                          onClick={() => setShowForgot(false)}
+                          style={{
+                            flex: 1,
+                            padding: '10px',
+                            background: 'transparent',
+                            border: '1px solid rgba(99,179,237,0.2)',
+                            borderRadius: '6px',
+                            color: '#94a3b8',
+                            cursor: 'pointer',
+                            fontFamily: 'monospace',
+                            fontSize: '0.85rem',
+                          }}
+                        >
+                          Cancel
+                        </button>
                       </div>
                     </div>
                   )}
                 </>
-              )}
-
-              {loginError && (
-                <div
-                  style={{
-                    background: 'rgba(220,38,38,0.1)',
-                    border: '1px solid rgba(220,38,38,0.25)',
-                    borderRadius: '6px',
-                    padding: '10px 14px',
-                    color: '#fca5a5',
-                    fontSize: '0.82rem',
-                    fontFamily: 'monospace',
-                  }}
-                >
-                  {loginError}
-                </div>
-              )}
-              {showForceLogout && (
-                <>
-                  <div
-                    style={{
-                      textAlign: 'center',
-                      color: '#fca5a5',
-                      fontSize: '0.78rem',
-                      fontFamily: 'monospace',
-                      marginBottom: '-6px',
-                    }}
-                  >
-                    Click below again to confirm and log in here
-                  </div>
-                  <button
-                    ref={forceLogoutRef}
-                    onClick={() => (pendingGooglePayload ? handleForceGoogleLogin() : handleForceLogin())}
-                    className="auth-btn-primary"
-                    disabled={isLoginLoading || isGoogleLoading}
-                    style={{ background: 'linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%)' }}
-                  >
-                    {isLoginLoading || isGoogleLoading ? (
-                      <span className="btn-spinner" />
-                    ) : (
-                      'Log out oldest device & sign in here'
-                    )}
-                  </button>
-                </>
-              )}
-              <button onClick={() => handleLogin()} className="auth-btn-primary" disabled={isLoginLoading}>
-                {isLoginLoading ? (
-                  <span className="btn-spinner" />
-                ) : isRegisterMode ? (
-                  'CREATE ACCOUNT'
-                ) : (
-                  'ACCESS THE TOOL'
-                )}
-              </button>
-              {!isRegisterMode && !showForgot && (
-                <div style={{ textAlign: 'center' }}>
-                  <span
-                    onClick={() => {
-                      setShowForgot(true)
-                      setForgotMsg('')
-                      setForgotError('')
-                    }}
-                    style={{
-                      color: '#38bdf8',
-                      fontSize: '0.78rem',
-                      fontFamily: 'monospace',
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                    }}
-                  >
-                    Forgot password?
-                  </span>
-                </div>
-              )}
-              {showForgot && (
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '10px',
-                    background: 'rgba(30,64,175,0.08)',
-                    border: '1px solid rgba(99,179,237,0.15)',
-                    borderRadius: '8px',
-                    padding: '16px',
-                  }}
-                >
-                  <div style={{ color: '#94a3b8', fontSize: '0.8rem', fontFamily: 'monospace' }}>
-                    Enter your email to receive a reset link:
-                  </div>
-                  <input
-                    type="email"
-                    placeholder="you@example.com"
-                    value={forgotEmail}
-                    onChange={e => setForgotEmail(e.target.value)}
-                    className="auth-input"
-                  />
-                  {forgotError && (
-                    <div style={{ color: '#fca5a5', fontSize: '0.78rem', fontFamily: 'monospace' }}>{forgotError}</div>
-                  )}
-                  {forgotMsg && (
-                    <div style={{ color: '#86efac', fontSize: '0.78rem', fontFamily: 'monospace' }}>✓ {forgotMsg}</div>
-                  )}
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <button
-                      onClick={handleForgotPassword}
-                      className="auth-btn-primary"
-                      style={{ flex: 1, padding: '10px' }}
-                    >
-                      Send Reset Link
-                    </button>
-                    <button
-                      onClick={() => setShowForgot(false)}
-                      style={{
-                        flex: 1,
-                        padding: '10px',
-                        background: 'transparent',
-                        border: '1px solid rgba(99,179,237,0.2)',
-                        borderRadius: '6px',
-                        color: '#94a3b8',
-                        cursor: 'pointer',
-                        fontFamily: 'monospace',
-                        fontSize: '0.85rem',
-                      }}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
               )}
               <div style={{ textAlign: 'center' }}>
                 {isRegisterMode ? (
@@ -2063,6 +2131,9 @@ export default function App() {
       </main>
 
       {showNotif && <NotificationPanel onClose={() => setShowNotif(false)} />}
+      {showAddPhone && (
+        <AddPhoneModal token={localStorage.getItem('datapro_token') || ''} onClose={() => setShowAddPhone(false)} />
+      )}
       {showTrialWelcome && (
         <div
           style={{
