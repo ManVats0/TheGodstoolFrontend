@@ -360,6 +360,10 @@ export function SecuritySection({ Icon }: { Icon: IconType }) {
             <a className="hm-priv-link" href="/privacy.html">
               {s.policy} →
             </a>
+            <br />
+            <a className="hm-priv-link" href="/accuracy.html">
+              {s.accuracy} →
+            </a>
           </p>
         </div>
         <figure className="hm2-secure-fig">

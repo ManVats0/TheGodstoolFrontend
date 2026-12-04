@@ -388,7 +388,9 @@
       "Available on the trial and paid plans"
     ],
     "link": "See how the check works",
-    "href": "/bank-statement-pdf-to-excel.html"
+    "href": "/bank-statement-pdf-to-excel.html",
+    "link2": "See the test results",
+    "href2": "/accuracy.html"
   },
   "demo": {
     "eyebrow": "Watch it work",
@@ -504,7 +506,8 @@
     "figCaption": "Where your data goes: your full file stays with you and our servers. Only a description of its structure goes to the AI.",
     "link": "Read how AI cleaning works without seeing your rows",
     "href": "/blog/how-ai-cleaning-keeps-your-data-private",
-    "policy": "Full details in the privacy policy"
+    "policy": "Full details in the privacy policy",
+    "accuracy": "See the accuracy test results and download the files"
   },
   "footer": {
     "tag": "Made for anyone who gets handed messy data",
@@ -528,6 +531,10 @@
           [
             "Try it free",
             "/try.html"
+          ],
+          [
+            "Accuracy test results",
+            "/accuracy.html"
           ],
           [
             "Get a quote",

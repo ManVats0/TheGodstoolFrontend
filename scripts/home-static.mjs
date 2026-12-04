@@ -104,7 +104,7 @@ const body = `
 <section id="features"><h2>${esc(c.features.h2)}</h2><p>${esc(c.features.intro)}</p><ul>${c.features.items.map(featureCard).join('')}</ul></section>
 <section id="integrations"><h2>${esc(c.integrations.h2)}</h2><p>${esc(c.integrations.intro)}</p>${li(c.integrations.items.map(i => `${esc(i.name)}: ${esc(i.note)}`))}<p>${esc(c.integrations.privateDb)} ${esc(c.integrations.foot)}</p></section>
 <section id="alerts"><h2>${esc(c.alerts.h2)}</h2><p>${esc(c.alerts.body)}</p><ul>${c.alerts.items.map(i => `<li><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p></li>`).join('')}</ul></section>
-<section id="security"><h2>${esc(c.security.h2)}</h2><ul>${c.security.items.map(card).join('')}</ul><p><a href="${c.security.href}">${esc(c.security.link)}</a> · <a href="/privacy.html">${esc(c.security.policy)}</a></p></section>
+<section id="security"><h2>${esc(c.security.h2)}</h2><ul>${c.security.items.map(card).join('')}</ul><p><a href="${c.security.href}">${esc(c.security.link)}</a> · <a href="/privacy.html">${esc(c.security.policy)}</a> · <a href="/accuracy.html">${esc(c.security.accuracy)}</a></p></section>
 <section id="pricing"><h2>${esc(c.pricing.h2)}</h2><p>${esc(c.pricing.sub)}</p>
 <ul>${[c.pricing.free, ...c.pricing.plans].map(plan).join('')}</ul>
 <p><strong>${esc(c.pricing.creditsTitle)}</strong> ${esc(c.pricing.creditsBody)}</p><p>${esc(c.pricing.trialNote)}</p><p>${esc(c.pricing.foot)}</p></section>
