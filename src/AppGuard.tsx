@@ -13,7 +13,7 @@ const FOUNDER_EMAIL = 'vatsaman888@gmail.com'
 const WATERMARK_PATHS = ['/sources', '/catalog', '/pdf', '/flow', '/analysis']
 
 // Reading pages where people legitimately copy text (docs, plans, receipts) stay open.
-const OPEN_PATHS = ['/docs', '/pricing', '/whats-new', '/billing']
+const OPEN_PATHS = ['/docs', '/pricing', '/whats-new', '/billing', '/team']
 const isOpenPage = (p: string) => OPEN_PATHS.some(o => p === o || p.startsWith(o + '/'))
 
 const isEditable = (el: EventTarget | null) => {
