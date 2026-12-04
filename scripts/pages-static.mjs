@@ -249,6 +249,7 @@ const staticPages = [
   ['/blog', '/blog/index.html'],
   ...posts.map(p => [`/blog/${p.slug}`, `/blog/${p.slug}/index.html`]),
   ['/faq', '/faq.html'],
+  ['/accuracy', '/accuracy.html'],
   ['/terms', '/terms.html'],
 ]
 const appSrc = readFileSync('src/App.tsx', 'utf8')

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accuracy Test Results | The God's Tool</title>
+<meta name="description" content="Measured results for the bank statement reader and problem finder, what they get wrong, and test files you can download to check us." />
+<link rel="canonical" href="https://thegodstool.com/accuracy.html" />
+<meta property="og:title" content="Accuracy Test Results | The God's Tool" />
+<meta property="og:description" content="Measured results, known limits, and test files you can run yourself." />
+<meta property="og:url" content="https://thegodstool.com/accuracy.html" />
+<meta property="og:image" content="https://thegodstool.com/og-image.png" />
+<style>
+  :root { --bg: #05030f; --card: #0d0a1f; --line: rgba(255,255,255,0.1); --text: #e2e8f0; --muted: rgba(255,255,255,0.68); --accent: #a78bfa; --ok: #86efac; --warn: #fcd34d; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: Georgia, serif; max-width: 860px; margin: 0 auto; padding: 56px 20px 100px; line-height: 1.7; }
+  nav { font-family: monospace; font-size: 0.8rem; margin-bottom: 40px; }
+  a { color: var(--accent); }
+  h1 { font-size: 2.2rem; font-weight: 900; margin: 0 0 14px; color: #fff; line-height: 1.2; }
+  h2 { font-size: 1.4rem; margin: 52px 0 10px; color: #fff; }
+  h3 { font-size: 1.02rem; margin: 28px 0 8px; color: #fff; }
+  p, li { font-size: 1rem; color: var(--muted); }
+  .lead { font-size: 1.12rem; color: var(--text); }
+  .tag { display: inline-block; font-family: monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .stat b { display: block; font-size: 1.4rem; white-space: nowrap; color: var(--ok); font-family: monospace; }
+  .stat span { font-size: 0.85rem; color: var(--muted); }
+  .scroll { overflow-x: auto; margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: monospace; color: var(--muted); }
+  th { color: #fff; background: var(--card); font-weight: 700; }
+  tr:last-child td { border-bottom: 0; }
+  td.n { text-align: right; white-space: nowrap; color: var(--text); }
+  .good { color: var(--ok) !important; }
+  .warn { color: var(--warn) !important; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+  .note p { margin: 0; }
+  .btn { display: inline-block; background: var(--accent); color: #0b0618; font-family: monospace; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none; margin: 8px 12px 8px 0; }
+  .btn.alt { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  summary { cursor: pointer; color: #fff; font-weight: 700; }
+  small { color: var(--muted); font-family: monospace; }
+  @media (max-width: 560px) { h1 { font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="/">The God's Tool</a> &middot; <a href="/try.html">Try it free</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about.html">About</a></nav>
+
+<span class="tag">Test results &middot; 4 December 2026</span>
+<h1>How accurate is it? Here are the numbers, and the files to check them yourself.</h1>
+<p class="lead">We tested the bank statement reader on 40 generated statements (2,560 rows) and the problem finder on 12 generated CSV files. Every row of the clean statements came out exactly right, and every planted error was caught. These were generated files with known answers, not real customer data, and this page lists what the tool still gets wrong.</p>
+
+<div class="stats">
+  <div class="stat"><b>1,280 / 1,280</b><span>rows read exactly right on clean statements</span></div>
+  <div class="stat"><b>20 / 20</b><span>statements with a wrong amount: the problem was flagged at the right row</span></div>
+  <div class="stat"><b>0</b><span>wrong rows passed without a flag</span></div>
+  <div class="stat"><b>0</b><span>false alarms on clean files</span></div>
+</div>
+
+<h2>Bank statement to table</h2>
+<p>Each statement has a known right answer. The reader checks every row against the statement's own running balances, so each row is either proven or flagged. We counted three outcomes: correct, flagged for review, and wrong without a flag. The last one is the number that matters, because a flagged row costs you a minute and a silent wrong row costs you a mistake in your books.</p>
+<div class="scroll"><table>
+<thead><tr><th>Test</th><th>Files</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Clean statements, file read</td><td class="n">20</td><td class="n good">20 of 20</td></tr>
+<tr><td>Rows exactly right (date, description, amount, balance)</td><td class="n">1,280 rows</td><td class="n good">1,280 of 1,280</td></tr>
+<tr><td>Rows proven against the running balance</td><td class="n">1,280 rows</td><td class="n good">1,280 of 1,280</td></tr>
+<tr><td>Rows wrong without a flag</td><td class="n">1,280 rows</td><td class="n good">0</td></tr>
+<tr><td>Rows flagged by mistake</td><td class="n">1,280 rows</td><td class="n good">0</td></tr>
+<tr><td>One printed amount made wrong: problem flagged at that row</td><td class="n">20</td><td class="n good">20 of 20</td></tr>
+<tr><td>Same files: wrong rows elsewhere that passed silently</td><td class="n">20</td><td class="n good">0</td></tr>
+<tr><td>Same files: false flags elsewhere</td><td class="n">20</td><td class="n good">0</td></tr>
+</tbody></table></div>
+<p><small>4 layouts: separate withdrawal and deposit columns, debit and credit columns, one signed amount column, and money out and money in columns. Dates in 4 formats. Statements run 40 to 88 rows over 1 to 2 pages. Indian and US number formats.</small></p>
+
+<h2>Problem finder (the free try)</h2>
+<p>We planted a known number of each problem in 12 CSV files (81 to 191 rows each) and counted what the finder reported. Three of the files were clean controls.</p>
+<div class="scroll"><table>
+<thead><tr><th>Problem</th><th>Planted</th><th>Found</th></tr></thead>
+<tbody>
+<tr><td>Numbers stored as text</td><td class="n">42</td><td class="n good">42</td></tr>
+<tr><td>Blank cells</td><td class="n">27</td><td class="n good">27</td></tr>
+<tr><td>Extra spaces</td><td class="n">36</td><td class="n good">36</td></tr>
+<tr><td>Dates in mixed formats</td><td class="n">42</td><td class="n good">42</td></tr>
+<tr><td>Duplicate rows</td><td class="n">33</td><td class="n good">33</td></tr>
+<tr><td>Empty rows</td><td class="n">9</td><td class="n good">9</td></tr>
+<tr><td>False alarms on 3 clean control files</td><td class="n">0</td><td class="n good">0</td></tr>
+</tbody></table></div>
+
+<h2>What it still gets wrong</h2>
+<p>These came out of small hand-made cases. We would rather you read them here than discover them in your own file.</p>
+<div class="scroll"><table>
+<thead><tr><th>Case</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Near-duplicate customers (Asha Traders, Asha Trader, ASHA TRADERS)</td><td class="warn">Not counted by the free try. Deciding that two names are the same customer is left to the AI cleaning step, where you approve it.</td></tr>
+<tr><td>Two identical rows that may be real (two equal sales on one day)</td><td class="warn">Counted as duplicates. Only you know whether they are real, so it asks you to review them.</td></tr>
+<tr><td>A column with only one or two numbers and a few "N/A" cells</td><td class="warn">Placeholders are only counted when the column is mostly numbers (at least 3).</td></tr>
+<tr><td>Scanned statements, or statements with no running balance</td><td class="warn">Not supported. The reader reads text PDFs, and without a running balance rows cannot be proven.</td></tr>
+</tbody></table></div>
+
+<div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
+
+<h2>Check it yourself</h2>
+<p>Download the exact files we used, with the right answers, and run them through our free try or any other tool.</p>
+<ol>
+<li>Download the zip below. It holds 40 statement PDFs, 12 CSVs and the answers (a .json file next to each PDF, and <code>answers.json</code> for the CSVs).</li>
+<li>Upload a file to the <a href="/try.html">free try</a>. No sign-up and no card.</li>
+<li>Compare what comes back with the answer file. For the statements, check that every row matches, and that the <code>tamper_</code> files show a flagged row near the number given in their .json.</li>
+<li>Count three things: fixed correctly, flagged for review, wrong without a flag. If you find a wrong row without a flag, <a href="/contact">tell us</a>. We would rather fix it than miss it.</li>
+</ol>
+<p><a class="btn" href="/accuracy-test-files.zip" download>Download the test files (250 KB)</a><a class="btn alt" href="/try.html">Try one file free</a></p>
+
+<h2>How we ran it</h2>
+<ul>
+<li><strong>Statements:</strong> generated by a script with a seeded random number generator, so the same files can be rebuilt. Each statement's balances follow from its rows. In the 20 "tamper" files one printed amount was changed by 100.00 while the printed balances were left alone, so the statement contradicts itself.</li>
+<li><strong>Scoring:</strong> a row counts as right only when date, description, amount and balance all match the answer. A file counts as caught when a row at the changed position, or next to it, is flagged.</li>
+<li><strong>CSVs:</strong> problems were planted in known cells, duplicates were copied only from untouched rows so every count is exact, and the finder's counts were compared with the planted counts.</li>
+<li><strong>Code tested:</strong> the live statement reader and problem finder, run on 4 December 2026 after the latest fixes.</li>
+</ul>
+
+<h2>Questions</h2>
+<details><summary>Does a 100% result on these files mean it is 100% accurate on mine?</summary><p>No. These files have known layouts and clean text. Real statements vary, and a scan or a missing balance column will not read. That is why every row is checked against the running balance and flagged when it does not add up, instead of trusting the read.</p></details>
+<details><summary>Why are the files generated?</summary><p>So we could know the right answer for every row, and so we can share them without exposing anyone's data. We plan to add real statements, with permission and details removed, and will say so here when we do.</p></details>
+<details><summary>Do you compare with other tools?</summary><p>Not on this page yet. A comparison is only fair when every tool gets the same files and its best settings, with versions and dates written down. You can run the downloadable files in any tool you use and judge for yourself.</p></details>
+<details><summary>Does the AI see my rows during these tests?</summary><p>The statement reader and the problem finder do not use AI. The AI cleaning step, which writes the fixes you describe in plain English, is not part of these results.</p></details>
+
+<p style="margin-top:48px"><a class="btn" href="/try.html">Clean one file free, no sign-up</a></p>
+<p><a href="/">&larr; Back to The God's Tool</a></p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "WebPage", "name": "Accuracy Test Results | The God's Tool", "url": "https://thegodstool.com/accuracy.html", "description": "Measured results for the bank statement reader and problem finder, what they get wrong, and test files you can download to check us.", "dateModified": "2026-12-04"},
+    {"@type": "FAQPage", "mainEntity": [
+      {"@type": "Question", "name": "Does a 100% result on these files mean it is 100% accurate on mine?", "acceptedAnswer": {"@type": "Answer", "text": "No. The files have known layouts and clean text. Real statements vary, and a scan or a missing balance column will not read. Every row is checked against the running balance and flagged when it does not add up."}},
+      {"@type": "Question", "name": "Why are the test files generated?", "acceptedAnswer": {"@type": "Answer", "text": "So the right answer for every row is known and the files can be shared without exposing anyone's data. Real statements, with permission and details removed, are planned."}},
+      {"@type": "Question", "name": "Does the AI see my rows during these tests?", "acceptedAnswer": {"@type": "Answer", "text": "The statement reader and the problem finder do not use AI. The AI cleaning step is not part of these results."}}
+    ]}
+  ]
+}
+</script>
+</body>
+</html>
