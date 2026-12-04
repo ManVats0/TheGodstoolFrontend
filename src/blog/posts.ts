@@ -131,11 +131,11 @@ export const PUBLISHED: Post[] = [
       { type: 'h', text: 'What we store, and what we do not' },
       {
         type: 'p',
-        text: `We store your account details (name, email, hashed password), your connection settings and the cleaning steps you save. Uploaded files and imported sheet data are processed in memory and are not kept unless you save them. That is the same wording as our [privacy policy](/privacy.html), which is the document to rely on if the two ever differ.`,
+        text: `We store your account details (name, email, hashed password), your connection settings and the cleaning steps you save. A CSV you add as a source is kept until you remove it, and working copies of tables sit in temporary server storage while jobs run. That is the same wording as our [privacy policy](/privacy.html), which is the document to rely on if the two ever differ.`,
       },
       {
         type: 'p',
-        text: `One thing worth knowing: rows do pass through our server while a query or a pipeline runs. They are not stored afterwards, but they are not invisible to the server while the job is in progress.`,
+        text: `One thing worth knowing: rows do pass through our server while a query or a pipeline runs. They are not invisible to the server: a working copy sits in temporary storage until it is cleared, so treat our server as a place your data does pass through.`,
       },
       { type: 'h', text: 'Where the AI fits' },
       {
@@ -267,30 +267,8 @@ export const PUBLISHED: Post[] = [
   },
 ]
 
-// Topics you plan to write. They show as "Coming soon" cards. Edit freely, or empty the list to hide the section.
-export const UPCOMING: Upcoming[] = [
-  {
-    title: 'How to clean a messy CSV in five minutes',
-    tag: 'Guides',
-    blurb: 'A step-by-step walkthrough: duplicates, blanks, dates and spelling, with before and after.',
-  },
-  {
-    title: 'Google Sheets or CSV: which should you clean first?',
-    tag: 'Guides',
-    blurb: 'When each one makes sense, and how to move between them without losing work.',
-  },
-  {
-    title: 'How AI credits work, and how far they go',
-    tag: 'Product',
-    blurb: 'What one credit buys, when daily allowances apply, and how to avoid running out mid-job.',
-  },
-  {
-    title: 'Delivering clean data to clients, faster',
-    tag: 'Freelancers',
-    blurb: 'A simple routine freelancers use to turn a client file into a finished, repeatable result.',
-  },
-]
-
+// Topics you plan to write. They show as "Coming soon" cards. Kept empty until the posts exist.
+export const UPCOMING: Upcoming[] = []
 // ── helpers ─────────────────────────────────────────────────────────────────────────────────────
 const MONTHS = [
   'January',
