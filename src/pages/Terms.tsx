@@ -18,7 +18,7 @@ export default function Terms() {
         </p>
         <p>By using The God's Tool at thegodstool.com, you agree to these terms.</p>
         <h2 style={{ color: '#c4b5fd', marginTop: '32px' }}>1. Use of Service</h2>
-        <p>Use the service only for lawful purposes. Do not attempt to reverse engineer or abuse the platform.</p>
+        <p>Use the service only for lawful purposes. Do not attempt to reverse engineer or abuse the platform. Do not copy, scrape or resell the service, its design or its code, and do not use bots or automated tools to access it without our written permission.</p>
         <h2 style={{ color: '#c4b5fd', marginTop: '32px' }}>2. Subscriptions</h2>
         <p>Billed monthly or yearly via Razorpay. Refunds handled case-by-case within 7 days of billing.</p>
         <h2 style={{ color: '#c4b5fd', marginTop: '32px' }}>3. Data Ownership</h2>

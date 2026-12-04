@@ -199,3 +199,9 @@ body:has([role='status']) .gt-chat {
     width: calc(100vw - 20px) !important;
   }
 }
+
+/* AppGuard (signed-in app only): page text cannot be selected, but text boxes work as normal. */
+body.gt-guard *:not(input):not(textarea):not(select):not([contenteditable='true']):not([data-allow-copy]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
