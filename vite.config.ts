@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   optimizeDeps: { exclude: ['@duckdb/duckdb-wasm'] },
   plugins: [react()],
+  // Production build: no source maps, no comments, no debug logging left in the shipped code.
+  build: { sourcemap: false },
+  esbuild: { legalComments: 'none', drop: ['debugger'], pure: ['console.log', 'console.debug'] },
   server: {
     port: 5173,
     proxy: {

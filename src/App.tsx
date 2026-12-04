@@ -24,6 +24,7 @@ import { lazy, Suspense } from 'react'
 import Contact from './pages/Contact'
 import Status from './pages/Status'
 import { track } from './analytics'
+import AppGuard from './AppGuard'
 import Blog from './pages/Blog'
 import TryFree from './pages/TryFree'
 import tryContent from './home/try-content.json'
@@ -1973,6 +1974,7 @@ export default function App() {
         }}
       />
 
+      <AppGuard />
       <main
         className={`flex-1 min-h-screen overflow-auto transition-all duration-300 ${sidebarExpanded ? 'ml-64' : 'ml-16'}`}
       >
