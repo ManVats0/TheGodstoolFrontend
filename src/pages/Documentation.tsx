@@ -222,7 +222,7 @@ const DOCS: Record<
             name: 'CSV',
             type: 'File upload',
             required: false,
-            description: 'Any UTF-8 encoded .csv file. Stored in browser memory for the session.',
+            description: 'Any UTF-8 encoded .csv file, up to 50 MB (5 MB on the free plan). It is saved to your workspace as a source until you remove it.',
             anchorTarget: 'csv-upload',
           },
           {
@@ -317,14 +317,14 @@ const DOCS: Record<
       },
       {
         heading: 'CSV upload',
-        body: 'Drag any .csv file onto the drop zone on the Add New tab, or click to open the file browser. The file is parsed in the browser and held in memory. Once confirmed, the app navigates to Analyse / Clean and begins profiling automatically.',
+        body: 'Drag any .csv file onto the drop zone on the Add New tab, or click to open the file browser. The file is uploaded and saved to your workspace as a source, where it stays until you remove it. Once confirmed, the app navigates to Analyse / Clean and begins profiling automatically.',
         tip: 'Use the Analyse / Clean button on a source to see what is wrong and fix it. A source you just added from a PDF is highlighted so you can find it.',
-        code: '// Accepted format\ncontent-type: text/csv\nencoding: UTF-8\nmax recommended size: 500 MB',
+        code: '// Accepted format\ncontent-type: text/csv\nencoding: UTF-8\nmax size: 50 MB (5 MB on the free plan)',
         codeLanguage: 'bash',
       },
       {
         heading: 'Google Sheets',
-        body: 'Click the Google Sheets tile on Add New. An OAuth 2.0 popup opens. Sign in and grant read access (one-time per Google account). Your spreadsheets load from the Drive API. Select a spreadsheet, select a worksheet tab, and click Import. The sheet is downloaded as CSV and stored locally.',
+        body: 'Click the Google Sheets tile on Add New. An OAuth 2.0 popup opens. Sign in and grant read access (one-time per Google account). Your spreadsheets load from the Drive API. Select a spreadsheet, select a worksheet tab, and click Import. The sheet is read as CSV and a working copy is kept in temporary storage on our server while the job runs.',
         tip: "If the OAuth popup is blocked, disable your browser's ad-blocker or popup blocker for localhost.",
         warning:
           'Google Sheets connected as destinations are rate-limited to one write per 60 seconds by the backend to avoid Sheets API quota exhaustion.',
