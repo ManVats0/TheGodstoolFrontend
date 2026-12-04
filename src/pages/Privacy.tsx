@@ -14,7 +14,7 @@ export default function Privacy() {
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>
         <h1 style={{ fontSize: '2rem', color: '#a78bfa' }}>Privacy Policy</h1>
         <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.85rem', marginBottom: '40px' }}>
-          Last updated: June 2026
+          Last updated: December 2026
         </p>
         <p>
           Welcome to The God's Tool. Protecting your data isn't an afterthought here. It's built into how the platform
