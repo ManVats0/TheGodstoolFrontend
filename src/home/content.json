@@ -26,6 +26,7 @@
       "and more databases"
     ],
     "tryNote": "No sign-up needed for the first try. Your file is not stored.",
+    "privacyLine": "Private Mode is on by default: the AI sees column names and a summary, never your rows.",
     "founder": "Built by Aman Sharma, who has worked as a data analyst at a well-known Indian company.",
     "trial": "Start the 14-day trial",
     "shotAlt": "The analysis screen of The God's Tool showing 37,880 rows checked and 221 problems found, with 206 duplicate rows and 15 outliers",
@@ -127,7 +128,7 @@
       {
         "icon": "book",
         "title": "PDF tables and bank statements",
-        "body": "Upload a text PDF and get rows and columns back. Bank statements are checked row by row against their printed balances. Scans are not supported.",
+        "body": "Upload a text PDF and get rows and columns back. Bank statements are checked row by row against their printed balances. No AI reads the file. Scans are not supported.",
         "href": "/bank-statement-pdf-to-excel.html",
         "link": "How the check works",
         "img": "pdf"
@@ -241,6 +242,7 @@
       }
     ],
     "foot": "Cancel any time. 14-day money-back guarantee on paid plans.",
+    "privacyLine": "Private Mode is on by default on every plan: the AI sees column names and a summary, never your rows.",
     "free": {
       "name": "Free",
       "price": "0",
@@ -351,6 +353,7 @@
   "cta": {
     "h2": "Start Cleaning Your Data Today",
     "body": "Free for 14 days with every feature. No card needed.",
+    "privacyLine": "Private Mode is on by default: the AI sees column names and a summary, never your rows.",
     "button": "Get Started",
     "secondary": "Or clean one file with no sign-up"
   },

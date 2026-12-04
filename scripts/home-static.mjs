@@ -98,7 +98,7 @@ const body = `
 <p>${esc(c.hero.eyebrow)}</p>
 <h1>${esc(c.hero.h1)}</h1>
 <p>${esc(c.hero.sub)}</p>
-<p>${esc(c.hero.tryNote)} ${esc(c.hero.note)} <a href="${c.privacy.href}">By default the AI never reads your rows.</a></p>
+<p>${esc(c.hero.tryNote)} ${esc(c.hero.note)} <a href="${c.privacy.href}">${esc(c.hero.privacyLine)}</a></p>
 <section id="demo"><h2>${esc(c.demo.h2)}</h2><p>${esc(c.demo.body)}</p>${li(c.demo.points.map(esc))}<p>${esc(c.demo.note)}</p></section>
 <section id="how"><h2>${esc(c.steps.h2)}</h2><ol>${c.steps.items.map(card).join('')}</ol></section>
 <section id="features"><h2>${esc(c.features.h2)}</h2><p>${esc(c.features.intro)}</p><ul>${c.features.items.map(featureCard).join('')}</ul></section>
@@ -107,11 +107,12 @@ const body = `
 <section id="security"><h2>${esc(c.security.h2)}</h2><ul>${c.security.items.map(card).join('')}</ul><p><a href="${c.security.href}">${esc(c.security.link)}</a> · <a href="/privacy.html">${esc(c.security.policy)}</a></p></section>
 <section id="pricing"><h2>${esc(c.pricing.h2)}</h2><p>${esc(c.pricing.sub)}</p>
 <ul>${[c.pricing.free, ...c.pricing.plans].map(plan).join('')}</ul>
+<p>${esc(c.pricing.privacyLine)}</p>
 <p><strong>${esc(c.pricing.creditsTitle)}</strong> ${esc(c.pricing.creditsBody)}</p><p>${esc(c.pricing.trialNote)}</p><p>${esc(c.pricing.foot)}</p></section>
 <section id="estimate"><h2>${esc(c.estimate.h2)}</h2><p>${esc(c.estimate.body)} ${esc(c.estimate.note)}</p></section>
 <section id="quote"><h2>${esc(c.quote.h2)}</h2><p>${esc(c.quote.body)}</p>${li(c.quote.points.map(esc))}<p>${esc(c.quote.note)} Email <a href="mailto:${c.site.email}">${c.site.email}</a> or use the form on this page.</p></section>
 <section id="faq"><h2>${esc(c.faq.h2)}</h2>${c.faq.items.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>
-<section><h2>${esc(c.cta.h2)}</h2><p>${esc(c.cta.body)}</p></section>
+<section><h2>${esc(c.cta.h2)}</h2><p>${esc(c.cta.body)} ${esc(c.cta.privacyLine)}</p></section>
 <footer><p>${esc(c.footer.tag)}. ${esc(c.hero.founder)} <a href="mailto:${c.footer.email}">${c.footer.email}</a></p>${c.footer.groups.map(g => `<nav aria-label="${esc(g.title)}"><h3>${esc(g.title)}</h3>${g.links.map(([l, h]) => `<a href="${h}">${esc(l)}</a>`).join(' · ')}</nav>`).join('')}</footer>
 </main>`
 

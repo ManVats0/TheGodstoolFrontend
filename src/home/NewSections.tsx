@@ -423,6 +423,7 @@ export function PricingSection({ onTry, onRegister, onQuote }: { onTry: () => vo
             <span>{p.trialNote}</span>
           </div>
         </div>
+        <p className="hm-small hm-center">{p.privacyLine}</p>
         <p className="hm-small hm-center">
           {p.foot} Need more than Team?{' '}
           <a
@@ -448,6 +449,7 @@ export function FinalCta({ onRegister, onTry }: { onRegister: () => void; onTry:
     <section className="hm-sec hm2-final" aria-labelledby="hm-final">
       <h2 id="hm-final">{c.h2}</h2>
       <p>{c.body}</p>
+      <p className="hm-small hm-center">{c.privacyLine}</p>
       <div className="hm2-final-btns">
         <button
           className="cta-btn"

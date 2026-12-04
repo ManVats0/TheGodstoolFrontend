@@ -1265,7 +1265,7 @@ export default function App() {
                 </div>
                 <p className="hm2-hero-note">
                   {content.hero.tryNote} {content.hero.note}{' '}
-                  <a href={content.privacy.href}>By default the AI never reads your rows.</a>
+                  <a href={content.privacy.href}>{content.hero.privacyLine}</a>
                 </p>
               </div>
               <HeroVisual />
