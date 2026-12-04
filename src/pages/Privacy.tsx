@@ -35,9 +35,8 @@ export default function Privacy() {
         >
           {[
             'Encrypted database credentials',
-            'Self-service data erasure',
+            'Deletion on request',
             'Never sold to third parties',
-            'Google-verified data handling',
           ].map(item => (
             <span key={item} style={{ fontSize: '0.8rem', color: '#c4b5fd', fontFamily: 'monospace' }}>
               {item}
@@ -54,7 +53,7 @@ export default function Privacy() {
           your entire Google Drive.
         </p>
         <p style={{ marginTop: '12px' }}>
-          We never store your Google credentials or OAuth tokens on our servers beyond your active session.
+          We never store your Google password. If you connect a Google Sheet, Google's refresh token for that connection is saved encrypted so scheduled runs can keep working. You can revoke it any time (see below), and we delete it if you remove the connection.
         </p>
         <p style={{ marginTop: '12px' }}>
           All data transmitted between your Google account and our service is protected using HTTPS/TLS encryption.
@@ -83,8 +82,10 @@ export default function Privacy() {
         <h2 style={{ color: '#c4b5fd', marginTop: '32px' }}>6. Data Retention and Deletion</h2>
         <p>We retain your account data (name, email, subscription status) for as long as your account is active.</p>
         <p style={{ marginTop: '12px' }}>
-          Google user data (Sheets content accessed during a session) is not stored beyond the active session and is
-          automatically discarded once your operation is complete.
+          Content from a Google Sheet is read when you load or run it. A working copy is written to our server's
+          temporary storage while the job runs, and it stays there until that storage is cleared (for example when the
+          service restarts or is updated). A CSV you add as a source is saved in our database until you remove it. You
+          can ask us to delete any of this at contact@thegodstool.com.
         </p>
         <p style={{ marginTop: '12px' }}>
           Free try (no sign-up): if you use the free try page, your file is read in memory to show the problems and the

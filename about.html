@@ -90,6 +90,7 @@
 <tr><td>Clean without AI</td><td>Nothing goes to an AI. The steps run on our servers.</td><td>Your data is not sent to Anthropic.</td></tr>
 <tr><td>PDF to data</td><td>The PDF is read on our server from its own text, without AI.</td><td>It is not stored.</td></tr>
 <tr><td>Save a file as a source</td><td>It is kept in your account until you delete it. An admin can set an automatic delete after some days, or erase it at once. Both are recorded in the audit log.</td><td>People outside your workspace cannot see it. Inside it, access follows the roles and restrictions you set.</td></tr>
+<tr><td>Load or run a CSV, Sheet or table</td><td>A working copy is written to temporary storage on our server while the job runs.</td><td>It is not used for anything else. It stays until that storage is cleared, for example when the service restarts or is updated, and you can ask us to delete it sooner.</td></tr>
 <tr><td>Connect a database behind a firewall</td><td>Queries travel through an encrypted tunnel (TLS).</td><td>With the manual agent, the database password is typed on your own computer and is never sent to or stored on our server, and the agent only runs SELECT queries. The one-click option is read-only unless an admin allows writes.</td></tr>
 </table>
 

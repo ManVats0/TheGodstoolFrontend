@@ -16,7 +16,7 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="date">Last updated: November 2026</p>
+  <p class="date">Last updated: December 2026</p>
   <p>Welcome to The God's Tool ("we", "our", or "us"). This Privacy Policy explains how we collect, use, and protect your information when you use our platform at thegodstool.com.</p>
   <h2>1. Information We Collect</h2>
   <p>We collect the following information when you use our service:</p>
@@ -35,7 +35,7 @@
   </ul>
   <h2>3. Google Data</h2>
   <p>If you connect Google Sheets, we access only the sheets you explicitly select via Google's file picker. We do not store your Google account credentials (password). Access tokens are used solely to read and process the spreadsheet data you request, and are never shared with third parties, sold, or used for advertising purposes.</p>
-  <p>Sheet data may be temporarily processed by our AI provider (Anthropic) solely to perform the specific cleaning, transformation, or analysis feature you request. This data is not used to train, develop, or improve any AI/ML models, and is not retained by our AI provider beyond what is required to complete your request.</p>
+  <p>Sheet data is not sent to our AI provider in the default private mode (see 3.2). If a workspace admin turns on sample sharing, up to five sample rows may be sent to Anthropic to perform the specific cleaning feature you request. Data sent this way is not used to train, develop, or improve any AI/ML models, and is not retained by our AI provider beyond what is required to complete your request.</p>
 
   <h3>3.1 Limited Use Compliance</h3>
   <p>The God's Tool's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -45,7 +45,7 @@
   <p>Anything you type into the instruction box is sent as written, so avoid putting personal data in it. Column names are also sent, so avoid naming columns after sensitive details. Under Anthropic's commercial API terms, data sent through the API is not used to train Anthropic's models, and we do not use it to train models either. You can also use the cleaning steps that do not use AI.</p>
   <p>A workspace Admin or Owner can choose to switch on <strong>sample sharing</strong> from the AI window. When it is on, a few sample rows are also sent so the AI can handle value-based fixes such as typos. It is off by default and can be switched off again at any time.</p>
   <h2>4. Data Storage</h2>
-  <p>Your account data is stored securely in MongoDB Atlas. Uploaded files and imported Google Sheets data are processed in memory and are not permanently stored on our servers unless explicitly saved by you. Imported spreadsheet data is retained only for the duration of your active session/processing and is not kept longer than necessary to provide the requested feature.</p>
+  <p>Your account data is stored securely in MongoDB Atlas. A CSV you add as a source is saved in our database until you remove it. When you load or run a CSV, Google Sheet or database table, a working copy is written to our server's temporary storage and stays there until that storage is cleared (for example when the service restarts or is updated). Google refresh tokens for connected Sheets are stored encrypted. PDFs you convert are read in memory and are not stored; only a table you choose to save is kept, as a CSV source. You can ask us to delete your data at contact@thegodstool.com.</p>
   <p>Free try (no sign-up): if you use the free try page, your file is read in memory to show the problems and the first 20 rows cleaned, and is not saved. To enforce the hourly limit we keep a short-lived count of tries against your IP address in memory. We record that a try happened, the file type and the result type in our analytics, never the file's contents. The free try does not use AI.</p>
   <p>Website chat: the support chat on our public pages sends the questions you type to our AI provider (Anthropic) so it can write a reply from the text of our website. We do not save the conversation, and it cannot see your files, rows or account. We keep only short-lived counts per IP address in memory to limit abuse. Please do not type passwords or personal data into it.</p>
   <h2>5. Third-Party Services</h2>

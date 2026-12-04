@@ -56,7 +56,7 @@
     "items": [
       {
         "title": "Bookkeepers, accountants, freelancers and analysts",
-        "body": "Spend less of the week on cleanup, and stop redoing the same fixes on every new export. Stay on the free plan, or buy credits only for the days you need the AI. No monthly commitment.",
+        "body": "Save the fixes once and run them again on the next export, instead of redoing them by hand. Stay on the free plan, or buy credits only for the days you need the AI. No monthly commitment.",
         "cta": "Start free",
         "action": "register"
       },
@@ -195,7 +195,7 @@
     "sub": "The free plan covers small CSV and Google Sheets jobs. Paid plans add every source and more AI each day.",
     "freeLine": "Free plan: 3 sources, CSV files up to 5 MB, 5,000 rows per run, 1 pipeline.",
     "creditsTitle": "No subscription? Buy credits.",
-    "creditsBody": "One credit pays for one AI action. It's about $0.03 a credit (Rs 2 in India), and you can top up from $2. Handy if you clean data a few days a month.",
+    "creditsBody": "One credit pays for one AI action. It's about $0.03 a credit (Rs 2 in India), and you can top up from $2. Credits never expire, so they suit occasional jobs.",
     "plans": [
       {
         "name": "Lite",

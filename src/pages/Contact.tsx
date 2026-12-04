@@ -185,7 +185,7 @@ export default function Contact() {
               color: '#ffffff',
             }}
           >
-            Let's talk data.
+            Contact us
           </h1>
           <p
             style={{
@@ -196,7 +196,7 @@ export default function Contact() {
               lineHeight: 1.7,
             }}
           >
-            Got a question, a custom connector request, or just want to say hi? We typically reply within 24 hours.
+            Ask a question, request a connector, or ask for a quote. We reply by email, usually within 2 business days.
           </p>
         </div>
 
@@ -241,7 +241,7 @@ export default function Contact() {
               Message sent
             </div>
             <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.85rem', fontFamily: 'inherit' }}>
-              We'll get back to you shortly.
+              We reply by email, usually within 2 business days.
             </p>
             <button
               onClick={() => setStatus('idle')}

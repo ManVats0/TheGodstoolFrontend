@@ -150,6 +150,8 @@ const end = src.indexOf('\n]\n', start)
 if (start < 0 || end < 0) throw new Error('pages-static: could not find the PUBLISHED list in src/blog/posts.ts')
 const PUBLISHED = new Function('return ' + src.slice(start + 'export const PUBLISHED: Post[] = '.length, end + 2))()
 const today = new Date().toISOString().slice(0, 10)
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
+const longDate = d => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d); return m ? (m[3] ? Number(m[3]) + ' ' : '') + MONTHS[Number(m[2]) - 1] + ' ' + m[1] : d }
 const full = p => (p.published.length === 7 ? p.published + '-01' : p.published)
 const posts = PUBLISHED.filter(p => full(p) <= today).sort((a, b) => (full(a) < full(b) ? 1 : -1))
 const excerptOf = p => {
@@ -180,7 +182,7 @@ writePage({
 <h1>Blog</h1>
 <p>${esc(blogDesc)} For step-by-step fixes, see the <a href="/guides.html">cleaning guides</a>.</p>
 ${posts
-  .map(p => `<article><h2><a href="/blog/${p.slug}">${esc(p.title)}</a></h2><p>${esc(p.tag)} · ${esc(p.published)}</p><p>${esc(excerptOf(p))}</p></article>`)
+  .map(p => `<article><h2><a href="/blog/${p.slug}">${esc(p.title)}</a></h2><p>${esc(p.tag)} · ${esc(longDate(p.published))}</p><p>${esc(excerptOf(p))}</p></article>`)
   .join('\n')}
 <h2>${esc(content.featured.h2)}</h2>
 <article><h3><a href="${content.featured.href}" rel="nofollow noopener noreferrer">${esc(content.featured.title)}</a></h3><p>${esc(content.featured.label)}. ${esc(content.featured.blurb)}</p></article>`,
@@ -223,7 +225,7 @@ for (const p of posts) {
 <article>
 <p><a href="/blog">Blog</a> › ${esc(p.tag)}</p>
 <h1>${esc(p.title)}</h1>
-<p>${esc(p.published)}${p.readTime ? ' · ' + esc(p.readTime) : ''}</p>
+<p>${esc(longDate(p.published))}${p.readTime ? ' · ' + esc(p.readTime) : ''}</p>
 ${p.body.map(block).join('\n')}
 </article>
 <section><h2>More to read</h2><ul>${others.map(o => `<li><a href="/blog/${o.slug}">${esc(o.title)}</a></li>`).join('')}<li><a href="/guides.html">All cleaning guides</a></li><li><a href="/try.html">Try one file free, no sign-up</a></li></ul></section>`,
