@@ -4,7 +4,7 @@
   var KEY = 'gt-theme-v2'
   var root = document.documentElement
   var host = location.hostname
-  var shared = host === 'thegodstool.com' || host.slice(-15) === '.thegodstool.com'
+  var shared = host === 'thegodstool.com' || host.slice(-16) === '.thegodstool.com'
   function fromCookie() {
     var m = document.cookie.match(/(?:^|; )gt-theme2=(light|dark)/)
     return m ? m[1] : null
