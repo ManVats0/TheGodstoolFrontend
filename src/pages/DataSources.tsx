@@ -13,7 +13,7 @@ import GuidedTour, { TourStep } from './FlowTutorial'
 const DATASOURCES_TOUR: TourStep[] = [
   {
     title: 'Welcome to Data Sources',
-    body: 'This is where every project starts. Connect a CSV, Google Sheet, database, or API here and The God’s Tool will pull it in for cleaning and analysis.',
+    body: 'Add your files and connections here. Everything else in the tool works from what you add: a CSV, a Google Sheet, a database or an API.',
   },
   {
     target: '[data-tour="tour-datasources-tabs"]',
@@ -708,7 +708,7 @@ export default function DataSources() {
         } catch {}
       }, 1000)
     } catch {
-      setGsheetsError('Could not reach backend. Make sure the server is running.')
+      setGsheetsError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
       setGsheetsStep('auth')
     }
   }
@@ -3057,7 +3057,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setMysqlStatus('error')
-                      setMysqlError('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setMysqlError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={!mysql.host || !mysql.user || !mysql.database || mysqlStatus === 'testing'}
@@ -3512,7 +3512,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setPostgresStatus('error')
-                      setPostgresError('Could not reach backend.\n   → Make sure the server is running.')
+                      setPostgresError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={!postgres.host || !postgres.user || !postgres.database || postgresStatus === 'testing'}
@@ -3985,7 +3985,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setBqStatus('error')
-                      setBqError('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setBqError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={!bqProject || !bqKeyJson || bqStatus === 'testing'}
@@ -4340,7 +4340,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setMongoStatus('error')
-                      setMongoError('Could not reach backend.\n   → Make sure the server is running.')
+                      setMongoError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={!mongo.uri || !mongo.database || mongoStatus === 'testing'}
@@ -5126,7 +5126,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setAwsStatus('error')
-                      setAwsError('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setAwsError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={awsStatus === 'testing'}
@@ -5520,7 +5520,7 @@ export default function DataSources() {
                     } catch (e) {
                       setCostExplorerStatus('error')
                       setCostExplorerError(
-                        'Could not reach backend.\n   → Make sure the server is running on port 8000.'
+                        'We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.'
                       )
                     }
                   }}
@@ -5889,7 +5889,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setGcsStatus('error')
-                      setGcsError('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setGcsError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={!gcs.project || !gcs.bucket || !gcs.keyJson || gcsStatus === 'testing'}
@@ -6288,7 +6288,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setCloudSQLStatus('error')
-                      setCloudSQLError('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setCloudSQLError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={
@@ -6713,7 +6713,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setDatabricksStatus('error')
-                      setDatabricksError('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setDatabricksError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={
@@ -7180,7 +7180,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setRestStatus('error')
-                      setRestError('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setRestError('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={!restApi.base_url || restStatus === 'testing'}
@@ -7572,7 +7572,7 @@ export default function DataSources() {
                       }
                     } catch {
                       setGa4Status('error')
-                      setGa4Error('Could not reach backend.\n   → Make sure the server is running on port 8000.')
+                      setGa4Error('We could not reach our server. Check your internet connection and try again in a minute. If it keeps happening, write to contact@thegodstool.com.')
                     }
                   }}
                   disabled={!ga4.propertyId || !ga4.keyJson || ga4Status === 'testing'}

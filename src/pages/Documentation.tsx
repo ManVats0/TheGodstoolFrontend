@@ -857,7 +857,7 @@ const DOCS: Record<
       },
       {
         heading: 'Governance tags',
-        body: 'Every source receives the default governance tag set on registration. Tags communicate data sensitivity, regulatory scope, and business domain.',
+        body: 'Each source gets a default governance tag when you add it. A tag tells your team how sensitive the data is, which rules apply to it, and which part of the business owns it.',
         params: [
           {
             name: 'Sensitive',
@@ -1363,9 +1363,7 @@ const DOCS: Record<
       },
       {
         heading: 'Time series detection',
-        body: 'The backend scans for date columns. If one covers more than 70% of the rows, it is flagged as the time axis. Frequency is inferred from median row spacing: daily ≤1 day, weekly ≤7 days, monthly ≤31 days, quarterly ≤93 days. The chart uses Plotly.js. Requires the Plotly CDN script in index.html.',
-        tip: 'Add <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script> to the <head> of your index.html to enable the Time Series chart.',
-        code: '<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>',
+        body: 'The backend scans for date columns. If one covers more than 70% of the rows, it is flagged as the time axis. Frequency is inferred from median row spacing: daily ≤1 day, weekly ≤7 days, monthly ≤31 days, quarterly ≤93 days. The chart library loads the first time you open the tab, so there is nothing to install.',
       },
       {
         heading: 'Cleaning section',

@@ -75,8 +75,8 @@
     ]
   },
   "features": {
-    "h2": "Everything you need to clean data and keep it clean",
-    "intro": "Connect it, clean it, set it to repeat. In ETL terms: pull data in from a CSV, Sheet or database, fix it, and send it on, with no code.",
+    "h2": "What it does, feature by feature",
+    "intro": "Pull the data in, fix it, send it on, and do it again next week without redoing the work. In ETL terms: pull data in from a CSV, Sheet or database, fix it, and send it on, with no code.",
     "items": [
       {
         "icon": "zap",
@@ -485,7 +485,7 @@
   },
   "security": {
     "eyebrow": "Security",
-    "h2": "Your data is handled carefully, and we say exactly how",
+    "h2": "How your data is handled, in plain terms",
     "intro": "Only things the product does today.",
     "items": [
       {
