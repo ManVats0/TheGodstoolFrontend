@@ -1608,6 +1608,9 @@ export default function Analysis() {
           body: JSON.stringify({ ...awsConn, service: awsConn.service, table: awsTable }),
         })
         const fetchData = await fetchRes.json()
+        if (fetchData.truncated && fetchData.warning) {
+          alert(`Only part of this file was loaded. ${fetchData.warning}`)
+        }
         if (!fetchData.download_url) return null
         const csvRes = await fetch(`${API_BASE}${fetchData.download_url}`)
         const blob = await csvRes.blob()
@@ -2441,6 +2444,9 @@ export default function Analysis() {
           body: JSON.stringify({ ...awsConn, service: awsConn.service, table: awsTable }),
         })
         const fetchData = await fetchRes.json()
+        if (fetchData.truncated && fetchData.warning) {
+          alert(`Only part of this file was loaded. ${fetchData.warning}`)
+        }
         if (fetchData.download_url) {
           const csvRes = await fetch(`${API_BASE}${fetchData.download_url}`)
           const blob = await csvRes.blob()

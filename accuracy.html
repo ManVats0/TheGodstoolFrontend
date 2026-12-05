@@ -89,7 +89,7 @@
 </tbody></table></div>
 
 <h2>Google Sheets and databases</h2>
-<p>These tests run the service's real read and write code. The databases are real servers: PostgreSQL 16 and MariaDB 10.11 (a MySQL-compatible server), each holding a 20,000-row table with accents, quotes, blanks, numbers and dates.</p>
+<p>These tests run the service's real read and write code. The databases are real servers on our test machine: PostgreSQL 16 and MariaDB 10.11 (a MySQL-compatible server), each holding a 20,000-row table with accents, quotes, blanks, numbers and dates.</p>
 <div class="scroll"><table>
 <thead><tr><th>Check</th><th>PostgreSQL 16</th><th>MariaDB 10.11</th></tr></thead>
 <tbody>
@@ -108,7 +108,17 @@
 <tr><td>Writing an empty result does not crash</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
 </tbody></table></div>
 <p>The first run found problems, and we fixed them before publishing these results. Writing a table with number columns to PostgreSQL failed, and "replace" on both databases dropped the table and with it its primary key, indexes and date types. Replace now keeps the table when the columns are unchanged and runs in one transaction, so a failed write leaves the original rows in place. When cleaning changes the columns, MySQL builds the new table under a temporary name and swaps it in only after every row is loaded.</p>
-<p><strong>Other connections we tested.</strong> PostgreSQL over an encrypted (SSL) connection: read, write and read-back all passed, and a server whose certificate we did not trust was refused. REST APIs, against a local test API with 250 nested records over three pages: all 250 rows arrived once each, nested fields were flattened, a missing key gave a clear error, and a server that failed on page 3 now returns the 200 rows already loaded marked as partial, with a warning, instead of passing them off as the whole result. 8 of 8 checks passed.</p>
+<p><strong>Other connections we tested.</strong></p>
+<div class="scroll"><table>
+<thead><tr><th>Connection and what we ran</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>PostgreSQL and MySQL over an encrypted (SSL) connection: read, write, read back. A server whose certificate was not trusted was refused.</td><td class="n good">6 of 6 passed</td></tr>
+<tr><td>REST API (local test API, 250 nested records over 3 pages): all rows once each, nested fields flattened, missing key gives a clear error, a page that fails or a page cap is reported as partial</td><td class="n good">8 of 8 passed</td></tr>
+<tr><td>MongoDB-compatible server (FerretDB 1.24): read 5,000 documents, replace, append, a replace that fails halfway leaves the old collection in place</td><td class="n good">8 of 8 passed</td></tr>
+<tr><td>AWS S3 and DynamoDB (on a local AWS emulator): 60,000-row file flagged as partial, replace leaves exactly the new items, numbers stay numbers, numeric keys work</td><td class="n good">8 of 8 passed</td></tr>
+<tr><td>Secure tunnel with the real connector program: it connects with its token, a table is read through it, it refuses a write when writes are off, a wrong token is rejected</td><td class="n good">4 of 4 passed</td></tr>
+</tbody></table></div>
+<p>These runs found more problems, all fixed before publishing. MongoDB replace dropped the collection first, so a failed insert took the old data with it: a test collection went from 5,050 documents to 2. It now loads into a temporary collection and drops the old one only after every document is in. DynamoDB replace removed only the first 1 MB page of old items, so a table of 3,000 items kept 1,845 stale ones; it also saved numbers as text and failed on tables with a numeric key. Reading a CSV from S3 silently stopped at 50,000 rows; it now says so. MySQL and PostgreSQL on AWS RDS had the same table-dropping writer we fixed earlier and now use the safe one.</p>
 <p><strong>Google Sheets was tested against a simulated Google, not a live account.</strong> The checks below ran the real code against an in-memory copy of the Sheets service. They show the logic is right. They do not show how a live Google Sheet behaves, and we have not yet run them on one.</p>
 <div class="scroll"><table>
 <thead><tr><th>Check (simulated Google Sheets)</th><th>Result</th></tr></thead>
@@ -125,7 +135,7 @@
 <tr><td>A failed write leaves the original data untouched</td><td class="n good">Pass</td></tr>
 <tr><td>An empty tab gets no pointless copy; a tab name with an apostrophe works</td><td class="n good">Pass</td></tr>
 </tbody></table></div>
-<p>Not tested: MongoDB, BigQuery, Databricks, AWS, Google Cloud Storage, secure tunnel connections, and MySQL over SSL. These either need an account we do not have or software we could not run in our test setup.</p>
+<p>Not tested: BigQuery, Databricks, Google Cloud Storage, Amazon Redshift, and live accounts at Google, AWS or MongoDB. MongoDB and AWS were tested on compatible stand-ins, not the real services. Those need accounts we do not have.</p>
 
 <h2>What it still gets wrong</h2>
 <p>These came out of small hand-made cases. We would rather you read them here than discover them in your own file.</p>
@@ -138,7 +148,7 @@
 <tr><td>Scanned statements, or statements with no running balance</td><td class="warn">Not supported. The reader reads text PDFs, and without a running balance rows cannot be proven.</td></tr>
 </tbody></table></div>
 
-<div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, a live Google Sheet, MongoDB or the cloud warehouses, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
+<div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, a live Google Sheet or the cloud warehouses, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
 
 <h2>Check it yourself</h2>
 <p>Download the exact files we used, with the right answers, and run them through our free try or any other tool.</p>
