@@ -360,6 +360,10 @@ export function SecuritySection({ Icon }: { Icon: IconType }) {
             <a className="hm-priv-link" href="/privacy.html">
               {s.policy} →
             </a>
+            <br />
+            <a className="hm-priv-link" href="/accuracy.html#privacy-test">
+              See the privacy test results →
+            </a>
           </p>
         </div>
         <figure className="hm2-secure-fig">
@@ -424,6 +428,9 @@ export function PricingSection({ onTry, onRegister, onQuote }: { onTry: () => vo
           </div>
         </div>
         <p className="hm-small hm-center">{p.privacyLine}</p>
+        <p className="hm-small hm-center">
+          Want proof before you pay? <a href="/accuracy.html">Read our test results</a>, including what it still gets wrong.
+        </p>
         <p className="hm-small hm-center">
           {p.foot} Need more than Team?{' '}
           <a

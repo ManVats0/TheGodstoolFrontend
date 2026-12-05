@@ -314,6 +314,8 @@
       },
       {
         "q": "Can it clean data from a PDF?",
+        "proofLink": "See the bank statement test results",
+        "proofHref": "/accuracy.html#bank-statement",
         "a": "Yes, if the PDF was made by a program and has a table in it. Upload it, check the table that comes back, tidy it with the one-click steps and download a CSV, or keep cleaning in the app. It cannot read scans or photos, and tables with merged cells can come out wrong, so check the result against the PDF. It is available on the trial and the paid plans."
       },
       {
@@ -330,10 +332,14 @@
       },
       {
         "q": "Is my data safe?",
+        "proofLink": "See the privacy test results",
+        "proofHref": "/accuracy.html#privacy-test",
         "a": "Data is encrypted in transit and we don't sell it or share it for marketing. Google sign-in is only used to log you in, and a Google Sheet is read only when you connect it yourself. The AI features run in private mode: they get your instruction, column names and a summary of each column's structure, never your actual rows. Read how it works in plain words, with diagrams, on our blog, or see the privacy policy for the details."
       },
       {
         "q": "Does the AI see my data?",
+        "proofLink": "See the privacy test results",
+        "proofHref": "/accuracy.html#privacy-test",
         "a": "Not by default. The AI gets your instruction and a description of each column's structure, then writes cleaning steps that we run on our side. Your rows and cell values aren't sent to it. A workspace admin can switch on sharing a few sample rows for better results on value-based fixes, and it stays off until they do. The blog post \"How AI cleaning works without ever seeing your data\" explains the whole path with diagrams."
       },
       {
@@ -378,7 +384,9 @@
       "Admins can choose to share sample rows. It is off until they do"
     ],
     "link": "See how it works, with pictures",
-    "href": "/blog/how-ai-cleaning-keeps-your-data-private"
+    "href": "/blog/how-ai-cleaning-keeps-your-data-private",
+    "proofLink": "See the privacy test results",
+    "proofHref": "/accuracy.html#privacy-test"
   },
   "bank": {
     "eyebrow": "Bank statements",
@@ -391,7 +399,9 @@
       "Available on the trial and paid plans"
     ],
     "link": "See how the check works",
-    "href": "/bank-statement-pdf-to-excel.html"
+    "href": "/bank-statement-pdf-to-excel.html",
+    "proofLink": "See the test results",
+    "proofHref": "/accuracy.html#bank-statement"
   },
   "demo": {
     "eyebrow": "Watch it work",
