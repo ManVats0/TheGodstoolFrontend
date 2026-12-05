@@ -32,7 +32,7 @@ const plain = t =>
     .replace(/`(.+?)`/g, '$1')
     .replace(/\[(.+?)\]\(.+?\)/g, '$1')
 
-const nav = `<nav aria-label="Main"><a href="/">${esc(site.name)}</a> · <a href="/try.html">Try it free</a> · <a href="/guides.html">Guides</a> · <a href="/pricing">Pricing</a> · <a href="/faq.html">FAQ</a> · <a href="/blog">Blog</a> · <a href="/about.html">About</a> · <a href="/contact">Contact</a></nav>`
+const nav = `<nav aria-label="Main"><a href="/">${esc(site.name)}</a> · <a href="/try.html">Try it free</a> · <a href="/guides.html">Guides</a> · <a href="/pricing">Pricing</a> · <a href="/faq.html">FAQ</a> · <a href="/accuracy.html">Accuracy tests</a> · <a href="/blog">Blog</a> · <a href="/about.html">About</a> · <a href="/contact">Contact</a></nav>`
 const footer = `<footer><p><a href="/">Home</a> · <a href="/guides.html">Guides</a> · <a href="/faq.html">FAQ</a> · <a href="/about.html">About</a> · <a href="/pricing">Pricing</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refunds</a></p></footer>`
 
 const crumbs = items => ({

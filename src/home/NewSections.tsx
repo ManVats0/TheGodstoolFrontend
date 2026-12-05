@@ -449,7 +449,9 @@ export function FinalCta({ onRegister, onTry }: { onRegister: () => void; onTry:
     <section className="hm-sec hm2-final" aria-labelledby="hm-final">
       <h2 id="hm-final">{c.h2}</h2>
       <p>{c.body}</p>
-      <p className="hm-small hm-center">{c.privacyLine}</p>
+      <p className="hm-small hm-center">
+        {c.privacyLine} <a href="/accuracy.html">See our accuracy and privacy test results</a>
+      </p>
       <div className="hm2-final-btns">
         <button
           className="cta-btn"
