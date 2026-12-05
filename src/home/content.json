@@ -535,6 +535,10 @@
           [
             "Get a quote",
             "/#quote"
+          ],
+          [
+            "Accuracy tests",
+            "/accuracy.html"
           ]
         ]
       },
