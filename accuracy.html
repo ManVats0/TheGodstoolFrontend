@@ -47,7 +47,7 @@
 <body>
 <nav aria-label="Main"><a href="/">The God's Tool</a> &middot; <a href="/try.html">Try it free</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about.html">About</a></nav>
 
-<span class="tag">Test results &middot; 4 December 2026</span>
+<span class="tag">Test results &middot; updated 5 December 2026</span>
 <h1>How accurate is it? Here are the numbers, and the files to check them yourself.</h1>
 <p class="lead">We tested the bank statement reader on 40 generated statements (2,560 rows) and the problem finder on 12 generated CSV files. Every row of the clean statements came out exactly right, and every planted error was caught. These were generated files with known answers, not real customer data, and this page lists what the tool still gets wrong.</p>
 
@@ -88,6 +88,42 @@
 <tr><td>False alarms on 3 clean control files</td><td class="n">0</td><td class="n good">0</td></tr>
 </tbody></table></div>
 
+<h2>Google Sheets and databases</h2>
+<p>These tests run the service's real read and write code. The databases are real servers: PostgreSQL 16 and MariaDB 10.11 (a MySQL-compatible server), each holding a 20,000-row table with accents, quotes, blanks, numbers and dates.</p>
+<div class="scroll"><table>
+<thead><tr><th>Check</th><th>PostgreSQL 16</th><th>MariaDB 10.11</th></tr></thead>
+<tbody>
+<tr><td>Read a 20,000-row table: every row arrives</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Read: every value matches the source (accents, quotes, blanks, numbers)</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Write (replace) into a new table</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Write: all 20,000 rows read back identical</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Replace on a table with a primary key and index: both are kept, date column stays a date</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Append adds rows and leaves the existing ones</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>A second write within 30 seconds is held back</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>A broken file does not damage the existing table</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>A replace that fails halfway (duplicate key) leaves the original rows in place</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Whole numbers that arrive as 5.0 load as 5</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Writing an empty result does not crash</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+</tbody></table></div>
+<p>The first run found problems, and we fixed them before publishing these results. Writing a table with number columns to PostgreSQL failed, and "replace" on both databases dropped the table and with it its primary key, indexes and date types. Replace now keeps the table when the columns are unchanged and runs in one transaction, so a failed write leaves the original rows in place.</p>
+<p><strong>Google Sheets was tested against a simulated Google, not a live account.</strong> The checks below ran the real code against an in-memory copy of the Sheets service. They show the logic is right. They do not show how a live Google Sheet behaves, and we have not yet run them on one.</p>
+<div class="scroll"><table>
+<thead><tr><th>Check (simulated Google Sheets)</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Extra cells to the right of the header row are kept as new columns (they used to be dropped)</td><td class="n good">Pass</td></tr>
+<tr><td>A blank column heading is named after its column letter</td><td class="n good">Pass</td></tr>
+<tr><td>Repeated headings are numbered, for example Name and Name (2)</td><td class="n good">Pass</td></tr>
+<tr><td>Short rows are padded and no row is lost; a normal sheet is read unchanged</td><td class="n good">Pass</td></tr>
+<tr><td>Overwrite: new rows in place, leftover rows and columns cleared</td><td class="n good">Pass</td></tr>
+<tr><td>Numbers are written as numbers</td><td class="n good">Pass</td></tr>
+<tr><td>The first overwrite keeps a copy of the original tab, formulas intact</td><td class="n good">Pass</td></tr>
+<tr><td>The copy is made once only, so scheduled runs do not pile up copies</td><td class="n good">Pass</td></tr>
+<tr><td>Append adds rows and makes no copy</td><td class="n good">Pass</td></tr>
+<tr><td>A failed write leaves the original data untouched</td><td class="n good">Pass</td></tr>
+<tr><td>An empty tab gets no pointless copy; a tab name with an apostrophe works</td><td class="n good">Pass</td></tr>
+</tbody></table></div>
+<p>Not tested: MongoDB, BigQuery, Databricks, AWS, Google Cloud Storage, REST sources, secure tunnel connections, and encrypted (SSL) database connections.</p>
+
 <h2>What it still gets wrong</h2>
 <p>These came out of small hand-made cases. We would rather you read them here than discover them in your own file.</p>
 <div class="scroll"><table>
@@ -99,7 +135,7 @@
 <tr><td>Scanned statements, or statements with no running balance</td><td class="warn">Not supported. The reader reads text PDFs, and without a running balance rows cannot be proven.</td></tr>
 </tbody></table></div>
 
-<div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
+<div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, a live Google Sheet, or MongoDB and the cloud warehouses, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
 
 <h2>Check it yourself</h2>
 <p>Download the exact files we used, with the right answers, and run them through our free try or any other tool.</p>
@@ -116,6 +152,7 @@
 <li><strong>Statements:</strong> generated by a script with a seeded random number generator, so the same files can be rebuilt. Each statement's balances follow from its rows. In the 20 "tamper" files one printed amount was changed by 100.00 while the printed balances were left alone, so the statement contradicts itself.</li>
 <li><strong>Scoring:</strong> a row counts as right only when date, description, amount and balance all match the answer. A file counts as caught when a row at the changed position, or next to it, is flagged.</li>
 <li><strong>CSVs:</strong> problems were planted in known cells, duplicates were copied only from untouched rows so every count is exact, and the finder's counts were compared with the planted counts.</li>
+<li><strong>Databases and Sheets:</strong> each database test builds a 20,000-row table with its own driver, runs the service's read and write functions, and compares every value with the source. The Sheets tests use an in-memory stand-in for the Google Sheets service.</li>
 <li><strong>Code tested:</strong> the live statement reader and problem finder, run on 4 December 2026 after the latest fixes.</li>
 </ul>
 

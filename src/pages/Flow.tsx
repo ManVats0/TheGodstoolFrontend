@@ -7147,7 +7147,10 @@ export default function Flow() {
               {/* Auto-overwrite note */}
               <p className="text-xs mt-2" style={{ color: 'rgba(255,255,255,0.25)' }}>
                 {destinationMode === 'replace'
-                  ? 'Each run overwrites the destination with the latest cleaned data'
+                  ? 'Each run overwrites the destination with the latest cleaned data' +
+                    (useStore.getState().gsheetsDestination
+                      ? '. Formulas in a Google Sheet tab become plain values. The first time, a copy of the original tab is kept in the same file.'
+                      : '')
                   : 'Each run appends new cleaned rows to the existing destination'}
               </p>
             </div>
