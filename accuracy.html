@@ -152,7 +152,12 @@
 <tr><td>Share-samples mode (an admin must turn it on): at most 5 rows are sent</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
 <tr><td>Code written by the AI cannot read files, import modules or use eval-style tricks (6 attempts)</td><td class="n good">6 of 6 blocked</td><td class="n good">6 of 6 blocked</td></tr>
 </tbody></table></div>
-<p>The test found two leaks, both now fixed. The structure summary showed the shape of each value, and it kept non-English letters, so a Hindi or Chinese name could appear as typed. And a file with no header row used its first data row as column names, so that whole row was sent. Letters are now masked in every language, and column names that look like data (emails, long numbers, web addresses) are replaced with "column 3". We also checked that the free file check and the bank statement reader contain no AI calls, and ran them on test files with no AI client created and no network connection opened.</p>
+<h3>What actually happened</h3>
+<p>Two of the six checks failed the first time we ran this, and we would rather tell you than hide it.</p>
+<p>We built a file of made-up customers, some with Hindi and Chinese names, and asked the AI to clean it. In Private Mode the AI is only meant to hear what a column looks like, never what is in it, so "Priya" should reach it as "Aaaaa". That worked for English. Our masking only understood English letters, so a name written in Hindi went through exactly as typed.</p>
+<p>The second failure was quieter. If a file has no header row, the tool took the first line of real data and treated it as the column names. The AI does see column names, so one whole customer row, name and email included, would have gone with it.</p>
+<p>We found both ourselves, with planted data, not in anyone's real file. Now every letter in every language is masked, and a column name that looks like data (an email, a long number, a web address) is replaced with "column 3". The test is saved with the code, so if a later change ever reopens either gap, it fails loudly instead of slipping through.</p>
+<p>That is why we do not expect you to run into these two again. We will not say "never", because the limits below are real.</p>
 <p>Limits. A header-less file whose first row is plain words, such as a name, looks like a normal header and cannot be told apart. Column names you chose are sent as they are, so do not put personal data in them. The share-samples setting does send up to 5 real rows, by design. What Anthropic keeps is set by their terms, not by this test. These ran on generated data, not customer files.</p>
 
 <h2 id="limits">What it still gets wrong</h2>
