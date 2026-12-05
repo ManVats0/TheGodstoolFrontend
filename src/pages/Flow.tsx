@@ -5577,6 +5577,27 @@ export default function Flow() {
                             setActiveSourceIsSheet(false)
                           } else alert('No GA4 sources connected. Add one in Data Sources first.')
                         }
+                        // Database and cloud storage chips: pick the first connected source of that kind.
+                        // (These six chips had no click action, so choosing MySQL etc. did nothing.)
+                        const dbChipTypes: Record<string, string> = {
+                          MySQL: 'mysql',
+                          PostgreSQL: 'postgres',
+                          BigQuery: 'bigquery',
+                          MongoDB: 'mongodb',
+                          GCS: 'gcs',
+                          'Cloud SQL': 'cloudsql',
+                        }
+                        const wantType = dbChipTypes[type]
+                        if (wantType) {
+                          const matches = sources.filter(s => (s.type as string) === wantType)
+                          if (matches.length === 0) {
+                            alert(`No ${type} sources connected. Add one in Data Sources first.`)
+                          } else if (!matches.some(s => s.name === selectedSourceId)) {
+                            setSelectedSourceId(matches[0].name)
+                            setActiveSourceIsSheet(false)
+                            setDestinationEdited(false)
+                          }
+                        }
                       }}
                       className="py-1.5 px-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap overflow-hidden text-ellipsis"
                       style={{
