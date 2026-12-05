@@ -1,16 +1,48 @@
-/* Light / dark switch. Dark is the default. The choice is saved in this browser only.
+/* Light / dark switch. Light is the default. The choice is saved in a cookie shared by thegodstool.com and app.thegodstool.com.
    Light mode flips the colours of the whole page (and re-flips photos and video). */
 (function () {
   var KEY = 'gt-theme'
   var root = document.documentElement
-  function saved() {
+  var host = location.hostname
+  var shared = host === 'thegodstool.com' || host.slice(-15) === '.thegodstool.com'
+  function fromCookie() {
+    var m = document.cookie.match(/(?:^|; )gt-theme=(light|dark)/)
+    return m ? m[1] : null
+  }
+  function fromStore() {
     try { return localStorage.getItem(KEY) } catch (e) { return null }
+  }
+  function current() {
+    var v = fromCookie() || fromStore()
+    return v === 'dark' ? 'dark' : 'light'
+  }
+  function save(mode) {
+    try { localStorage.setItem(KEY, mode) } catch (e) {}
+    // One cookie for thegodstool.com and app.thegodstool.com, so both sites share the choice.
+    document.cookie = 'gt-theme=' + mode + ';path=/;max-age=31536000;SameSite=Lax' +
+      (shared ? ';domain=.thegodstool.com' : '') + (location.protocol === 'https:' ? ';Secure' : '')
   }
   function apply(mode) {
     root.classList.toggle('gt-light', mode === 'light')
     root.style.colorScheme = mode === 'light' ? 'light' : 'dark'
   }
-  apply(saved())
+  function isLight() { return root.classList.contains('gt-light') }
+  function toggle() {
+    var next = isLight() ? 'dark' : 'light'
+    apply(next)
+    save(next)
+    window.dispatchEvent(new Event('gt-theme-change'))
+  }
+  window.gtTheme = { isLight: isLight, toggle: toggle }
+  apply(current())
+  // Another tab, or the other site, changed the choice: follow it when this tab is used again.
+  window.addEventListener('focus', function () {
+    var m = current()
+    if ((m === 'light') !== isLight()) {
+      apply(m)
+      window.dispatchEvent(new Event('gt-theme-change'))
+    }
+  })
 
   var css =
     'html.gt-light{filter:invert(1) hue-rotate(180deg);background:#07050f}' +
@@ -20,6 +52,7 @@
     'justify-content:center;padding:0;box-shadow:0 4px 16px rgba(0,0,0,.35)}' +
     '#gt-theme-btn:hover{background:#1d1840}#gt-theme-btn:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}' +
     '#gt-theme-btn svg{width:20px;height:20px}' +
+    'body:has(.gt-theme-inline) #gt-theme-btn{display:none}' +
     '@media print{#gt-theme-btn{display:none}}'
   var st = document.createElement('style')
   st.textContent = css
@@ -39,12 +72,8 @@
       b.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode')
       b.title = light ? 'Dark mode' : 'Light mode'
     }
-    b.addEventListener('click', function () {
-      var next = root.classList.contains('gt-light') ? 'dark' : 'light'
-      apply(next)
-      try { localStorage.setItem(KEY, next) } catch (e) {}
-      paint()
-    })
+    b.addEventListener('click', toggle)
+    window.addEventListener('gt-theme-change', paint)
     paint()
     document.body.appendChild(b)
   }

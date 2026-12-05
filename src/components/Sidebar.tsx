@@ -7,6 +7,7 @@ import { API_BASE } from '../config'
 import { usePermissions, ROLE_LABELS } from '../usePermissions'
 import WorkspaceSwitcher from './WorkspaceSwitcher'
 import CreditsBadge from './CreditsBadge'
+import ThemeToggle from './ThemeToggle'
 function SidebarIcon({ name, size = 19, active = false }: { name: string; size?: number; active?: boolean }) {
   const paths: Record<string, JSX.Element> = {
     home: (
@@ -199,6 +200,8 @@ export default function Sidebar({ onOpenNotif, unread, isExpanded, onToggleExpan
             </p>
           </div>
         )}
+
+        <ThemeToggle expanded={isExpanded} />
 
         {/* Logout */}
         <button
