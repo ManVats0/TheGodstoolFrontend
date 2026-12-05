@@ -116,9 +116,11 @@
 <tr><td>REST API (local test API, 250 nested records over 3 pages): all rows once each, nested fields flattened, missing key gives a clear error, a page that fails or a page cap is reported as partial</td><td class="n good">8 of 8 passed</td></tr>
 <tr><td>MongoDB-compatible server (FerretDB 1.24): read 5,000 documents, replace, append, a replace that fails halfway leaves the old collection in place</td><td class="n good">8 of 8 passed</td></tr>
 <tr><td>AWS S3 and DynamoDB (on a local AWS emulator): 60,000-row file flagged as partial, replace leaves exactly the new items, numbers stay numbers, numeric keys work</td><td class="n good">8 of 8 passed</td></tr>
+<tr><td>Google Cloud Storage (local GCS emulator, sign-in step replaced): a 100,000-row CSV read complete and identical, missing file gives a clear error, replace, append, new folder path</td><td class="n good">5 of 5 passed</td></tr>
+<tr><td>Amazon Redshift writer (run against PostgreSQL 16 as a stand-in): a table with number columns is written, 300 of 300 rows</td><td class="n good">1 of 1 passed</td></tr>
 <tr><td>Secure tunnel with the real connector program: it connects with its token, a table is read through it, it refuses a write when writes are off, a wrong token is rejected</td><td class="n good">4 of 4 passed</td></tr>
 </tbody></table></div>
-<p>These runs found more problems, all fixed before publishing. MongoDB replace dropped the collection first, so a failed insert took the old data with it: a test collection went from 5,050 documents to 2. It now loads into a temporary collection and drops the old one only after every document is in. DynamoDB replace removed only the first 1 MB page of old items, so a table of 3,000 items kept 1,845 stale ones; it also saved numbers as text and failed on tables with a numeric key. Reading a CSV from S3 silently stopped at 50,000 rows; it now says so. MySQL and PostgreSQL on AWS RDS had the same table-dropping writer we fixed earlier and now use the safe one.</p>
+<p>These runs found more problems, all fixed before publishing. MongoDB replace dropped the collection first, so a failed insert took the old data with it: a test collection went from 5,050 documents to 2. It now loads into a temporary collection and drops the old one only after every document is in. DynamoDB replace removed only the first 1 MB page of old items, so a table of 3,000 items kept 1,845 stale ones; it also saved numbers as text and failed on tables with a numeric key. Reading a CSV from S3 silently stopped at 50,000 rows; it now says so. The Redshift writer sent every value as text, which failed on number columns after the old table was dropped; it now sends numbers as numbers. MySQL and PostgreSQL on AWS RDS had the same table-dropping writer we fixed earlier and now use the safe one.</p>
 <p><strong>Google Sheets was tested against a simulated Google, not a live account.</strong> The checks below ran the real code against an in-memory copy of the Sheets service. They show the logic is right. They do not show how a live Google Sheet behaves, and we have not yet run them on one.</p>
 <div class="scroll"><table>
 <thead><tr><th>Check (simulated Google Sheets)</th><th>Result</th></tr></thead>
@@ -135,7 +137,7 @@
 <tr><td>A failed write leaves the original data untouched</td><td class="n good">Pass</td></tr>
 <tr><td>An empty tab gets no pointless copy; a tab name with an apostrophe works</td><td class="n good">Pass</td></tr>
 </tbody></table></div>
-<p>Not tested: BigQuery, Databricks, Google Cloud Storage, Amazon Redshift, and live accounts at Google, AWS or MongoDB. MongoDB and AWS were tested on compatible stand-ins, not the real services. Those need accounts we do not have.</p>
+<p>Not tested: BigQuery and Databricks (no stand-in exists that we could run), and live Google Sheets. MongoDB, AWS, Google Cloud Storage and Redshift were tested on stand-ins, not on the real services. A live check needs accounts we do not have, and we will add it here when it is done.</p>
 
 <h2>What it still gets wrong</h2>
 <p>These came out of small hand-made cases. We would rather you read them here than discover them in your own file.</p>
