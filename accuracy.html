@@ -139,6 +139,21 @@
 </tbody></table></div>
 <p>Not tested: BigQuery and Databricks (no stand-in exists that we could run), and live Google Sheets. MongoDB, AWS, Google Cloud Storage and Redshift were tested on stand-ins, not on the real services. A live check needs accounts we do not have, and we will add it here when it is done.</p>
 
+<h2>Privacy test (Private Mode)</h2>
+<p>We planted known names, emails, phone numbers, amounts and account numbers in test files, ran the AI cleaning path, and searched everything sent to the AI for those values. The same checks ran on the code before and after the fixes below.</p>
+<div class="scroll"><table>
+<thead><tr><th>Check</th><th>Before fixes</th><th>After fixes</th></tr></thead>
+<tbody>
+<tr><td>Private Mode: none of 9 planted English names, emails, phones, amounts or account numbers are sent</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Private Mode: none of 4 planted Hindi, Chinese or accented names are sent</td><td class="n">Fail</td><td class="n good">Pass</td></tr>
+<tr><td>Private Mode: only the instruction, column names and a structure summary are sent</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Private Mode: a file with no header row does not send its first row</td><td class="n">Fail</td><td class="n good">Pass</td></tr>
+<tr><td>Share-samples mode (an admin must turn it on): at most 5 rows are sent</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Code written by the AI cannot read files, import modules or use eval-style tricks (6 attempts)</td><td class="n good">6 of 6 blocked</td><td class="n good">6 of 6 blocked</td></tr>
+</tbody></table></div>
+<p>The test found two leaks, both now fixed. The structure summary showed the shape of each value, and it kept non-English letters, so a Hindi or Chinese name could appear as typed. And a file with no header row used its first data row as column names, so that whole row was sent. Letters are now masked in every language, and column names that look like data (emails, long numbers, web addresses) are replaced with "column 3". We also checked that the free file check and the bank statement reader contain no AI calls, and ran them on test files with no AI client created and no network connection opened.</p>
+<p>Limits. A header-less file whose first row is plain words, such as a name, looks like a normal header and cannot be told apart. Column names you chose are sent as they are, so do not put personal data in them. The share-samples setting does send up to 5 real rows, by design. What Anthropic keeps is set by their terms, not by this test. These ran on generated data, not customer files.</p>
+
 <h2>What it still gets wrong</h2>
 <p>These came out of small hand-made cases. We would rather you read them here than discover them in your own file.</p>
 <div class="scroll"><table>
