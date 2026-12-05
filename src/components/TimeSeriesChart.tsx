@@ -1,6 +1,6 @@
 // Chart for the Time Series tab of Analyse / Clean. It receives the date column, value column and points.
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface Props {
   chartData: {
@@ -14,11 +14,37 @@ interface Props {
 
 declare const Plotly: any
 
+// Plotly was never loaded anywhere, so opening the Time Series tab threw "Plotly is not defined".
+// Load it the first time a chart is shown, and only once.
+const PLOTLY_URL = 'https://cdn.plot.ly/plotly-2.35.2.min.js'
+let plotlyLoading: Promise<void> | null = null
+function loadPlotly(): Promise<void> {
+  if (typeof (window as any).Plotly !== 'undefined') return Promise.resolve()
+  if (!plotlyLoading) {
+    plotlyLoading = new Promise((resolve, reject) => {
+      const el = document.createElement('script')
+      el.src = PLOTLY_URL
+      el.async = true
+      el.onload = () => resolve()
+      el.onerror = () => {
+        plotlyLoading = null
+        reject(new Error('Could not load the chart library'))
+      }
+      document.head.appendChild(el)
+    })
+  }
+  return plotlyLoading
+}
+
 export default function TimeSeriesChart({ chartData }: Props) {
   const ref = useRef<HTMLDivElement>(null)
 
+  const [failed, setFailed] = useState(false)
+
   useEffect(() => {
     if (!ref.current || !chartData) return
+    let cancelled = false
+    const node = ref.current
 
     const layout = {
       paper_bgcolor: 'rgba(0,0,0,0)',
@@ -54,15 +80,30 @@ export default function TimeSeriesChart({ chartData }: Props) {
       hovertemplate: `<b>%{x}</b><br>${chartData.value_col}: %{y}<extra></extra>`,
     }
 
-    Plotly.newPlot(ref.current, [trace], layout, {
-      responsive: true,
-      displayModeBar: false,
-    })
+    loadPlotly()
+      .then(() => {
+        if (cancelled) return
+        Plotly.newPlot(node, [trace], layout, { responsive: true, displayModeBar: false })
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true)
+      })
 
     return () => {
-      if (ref.current) Plotly.purge(ref.current)
+      cancelled = true
+      try {
+        if (typeof (window as any).Plotly !== 'undefined') Plotly.purge(node)
+      } catch {
+        /* chart was never drawn */
+      }
     }
   }, [chartData])
 
+  if (failed)
+    return (
+      <p className="text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
+        The chart could not load. Check your connection and reopen this tab.
+      </p>
+    )
   return <div ref={ref} style={{ width: '100%', height: '320px' }} />
 }
