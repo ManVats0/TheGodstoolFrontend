@@ -288,6 +288,13 @@ export function FaqSection() {
           <details key={it.q} className="hm-faq" {...{ name: 'faq' }}>
             <summary>{it.q}</summary>
             <p>{it.a}</p>
+            {'proofHref' in it && it.proofHref && (
+              <p>
+                <a className="hm-priv-link" href={it.proofHref}>
+                  {it.proofLink} →
+                </a>
+              </p>
+            )}
           </details>
         ))}
       </div>
@@ -312,6 +319,10 @@ export function BankSection() {
           <a className="hm-priv-link" href={b.href}>
             {b.link} →
           </a>
+          <br />
+          <a className="hm-priv-link" href={b.proofHref}>
+            {b.proofLink} →
+          </a>
         </div>
       </div>
     </section>
@@ -334,6 +345,10 @@ export function PrivacySection() {
           </ul>
           <a className="hm-priv-link" href={p.href}>
             {p.link} →
+          </a>
+          <br />
+          <a className="hm-priv-link" href={p.proofHref}>
+            {p.proofLink} →
           </a>
         </div>
         <div className="hm-priv-fig">
