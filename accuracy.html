@@ -103,9 +103,12 @@
 <tr><td>A broken file does not damage the existing table</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
 <tr><td>A replace that fails halfway (duplicate key) leaves the original rows in place</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
 <tr><td>Whole numbers that arrive as 5.0 load as 5</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>A new table gets a real date column for YYYY-MM-DD data</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
+<tr><td>Replace with changed columns: the new table is swapped in and no temporary tables are left</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
 <tr><td>Writing an empty result does not crash</td><td class="n good">Pass</td><td class="n good">Pass</td></tr>
 </tbody></table></div>
-<p>The first run found problems, and we fixed them before publishing these results. Writing a table with number columns to PostgreSQL failed, and "replace" on both databases dropped the table and with it its primary key, indexes and date types. Replace now keeps the table when the columns are unchanged and runs in one transaction, so a failed write leaves the original rows in place.</p>
+<p>The first run found problems, and we fixed them before publishing these results. Writing a table with number columns to PostgreSQL failed, and "replace" on both databases dropped the table and with it its primary key, indexes and date types. Replace now keeps the table when the columns are unchanged and runs in one transaction, so a failed write leaves the original rows in place. When cleaning changes the columns, MySQL builds the new table under a temporary name and swaps it in only after every row is loaded.</p>
+<p><strong>Other connections we tested.</strong> PostgreSQL over an encrypted (SSL) connection: read, write and read-back all passed, and a server whose certificate we did not trust was refused. REST APIs, against a local test API with 250 nested records over three pages: all 250 rows arrived once each, nested fields were flattened, a missing key gave a clear error, and a server that failed on page 3 now returns the 200 rows already loaded marked as partial, with a warning, instead of passing them off as the whole result. 8 of 8 checks passed.</p>
 <p><strong>Google Sheets was tested against a simulated Google, not a live account.</strong> The checks below ran the real code against an in-memory copy of the Sheets service. They show the logic is right. They do not show how a live Google Sheet behaves, and we have not yet run them on one.</p>
 <div class="scroll"><table>
 <thead><tr><th>Check (simulated Google Sheets)</th><th>Result</th></tr></thead>
@@ -122,7 +125,7 @@
 <tr><td>A failed write leaves the original data untouched</td><td class="n good">Pass</td></tr>
 <tr><td>An empty tab gets no pointless copy; a tab name with an apostrophe works</td><td class="n good">Pass</td></tr>
 </tbody></table></div>
-<p>Not tested: MongoDB, BigQuery, Databricks, AWS, Google Cloud Storage, REST sources, secure tunnel connections, and encrypted (SSL) database connections.</p>
+<p>Not tested: MongoDB, BigQuery, Databricks, AWS, Google Cloud Storage, secure tunnel connections, and MySQL over SSL. These either need an account we do not have or software we could not run in our test setup.</p>
 
 <h2>What it still gets wrong</h2>
 <p>These came out of small hand-made cases. We would rather you read them here than discover them in your own file.</p>
@@ -135,7 +138,7 @@
 <tr><td>Scanned statements, or statements with no running balance</td><td class="warn">Not supported. The reader reads text PDFs, and without a running balance rows cannot be proven.</td></tr>
 </tbody></table></div>
 
-<div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, a live Google Sheet, or MongoDB and the cloud warehouses, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
+<div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, a live Google Sheet, MongoDB or the cloud warehouses, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
 
 <h2>Check it yourself</h2>
 <p>Download the exact files we used, with the right answers, and run them through our free try or any other tool.</p>
