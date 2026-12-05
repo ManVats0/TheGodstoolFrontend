@@ -3,13 +3,30 @@
 // The server only accepts AI previews that start with "PROFILE:".
 
 export function valueShape(v: unknown): string {
-  return String(v ?? '')
-    .trim()
-    .slice(0, 40)
-    .replace(/[A-Z]/g, 'A')
-    .replace(/[a-z]/g, 'a')
-    .replace(/\d/g, '9')
-    .replace(/(.)\1{4,}/g, (_m, c) => c.repeat(4) + '+')
+  let out = ''
+  for (const ch of String(v ?? '').trim().slice(0, 40)) {
+    if (ch >= 'A' && ch <= 'Z') out += 'A'
+    else if (ch >= 'a' && ch <= 'z') out += 'a'
+    else if (ch >= '0' && ch <= '9') out += '9'
+    else if (/\p{Lu}/u.test(ch)) out += 'A'
+    else if (/\p{L}/u.test(ch)) out += 'a'
+    else if (/\p{N}/u.test(ch)) out += '9'
+    else if (/\s/.test(ch)) out += ' '
+    else if (ch.charCodeAt(0) < 128) out += ch
+    else out += '?'
+  }
+  return out.replace(/(.)\1{4,}/g, (_m, c) => c.repeat(4) + '+')
+}
+
+// True when column names look like a row of data (a file with no header row).
+export function headerLooksLikeData(cols: string[]): boolean {
+  return cols.some(c => {
+    const t = String(c).trim()
+    if (!t) return false
+    if (t.includes('@') || /^(https?:\/\/|www\.)/i.test(t)) return true
+    if ((t.match(/\d/g) || []).length >= 7) return true
+    return /^-?\d[\d,]*\.\d+$/.test(t)
+  })
 }
 
 function kindOf(vals: unknown[]): string {
@@ -32,7 +49,10 @@ export function profileFromRows(
 ): string {
   const cols = colInfo.length ? colInfo.map(c => c.column) : Object.keys(rows[0] || {})
   const lines = [`PROFILE:`, `Table preview: ${rows.length} sample rows (values are hidden), ${cols.length} columns.`]
-  for (const col of cols.slice(0, 60)) {
+  const hide = headerLooksLikeData(cols)
+  if (hide)
+    lines.push('The column names look like data (the file may have no header row), so they are hidden. Refer to columns by position, for example df.iloc[:, 0].')
+  for (const [pos, col] of cols.slice(0, 60).entries()) {
     const info = colInfo.find(c => c.column === col)
     const vals = rows.map(r => r[col])
     const shapes = new Map<string, number>()
@@ -50,7 +70,7 @@ export function profileFromRows(
       info?.null != null ? `${info.null} blanks in the full table` : '',
       top ? `value shapes ${top}` : '',
     ]
-    lines.push(`- ${JSON.stringify(col)}: ${parts.filter(Boolean).join('; ')}`)
+    lines.push(`- ${hide ? `column ${pos} (df.iloc[:, ${pos}])` : JSON.stringify(col)}: ${parts.filter(Boolean).join('; ')}`)
   }
   return lines.join('\n')
 }
