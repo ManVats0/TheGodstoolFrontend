@@ -126,6 +126,7 @@ export default function Sidebar({ onOpenNotif, unread, isExpanded, onToggleExpan
     <aside
       className={`fixed left-0 top-0 h-screen flex flex-col transition-all duration-300 z-40`}
       style={{
+        height: '100dvh', // 100vh is taller than the visible screen on phones, which hid Logout
         background: '#0d0a1a',
         borderRight: '1px solid rgba(255,255,255,0.08)',
         width: isExpanded ? '16rem' : '4rem',
@@ -152,7 +153,7 @@ export default function Sidebar({ onOpenNotif, unread, isExpanded, onToggleExpan
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 py-6 px-3 space-y-2 overflow-y-auto overflow-x-hidden">
+      <nav className="flex-1 min-h-0 py-6 px-3 space-y-2 overflow-y-auto overflow-x-hidden">
         {navItems.map(item => {
           // Highlight if current path matches, or if we are on root '/' and the item is '/dashboard'
           const isActive = location.pathname === item.path || (location.pathname === '/' && item.path === '/dashboard')
@@ -187,7 +188,7 @@ export default function Sidebar({ onOpenNotif, unread, isExpanded, onToggleExpan
       </nav>
 
       {/* Bottom Actions */}
-      <div className="p-3 border-t border-white/5 space-y-2">
+      <div className="p-3 border-t border-white/5 space-y-2 overflow-y-auto shrink" style={{ maxHeight: '45%' }}>
         {isExpanded && <WorkspaceSwitcher />}
         {isExpanded && <CreditsBadge />}
         {isExpanded && role && (
@@ -201,6 +202,10 @@ export default function Sidebar({ onOpenNotif, unread, isExpanded, onToggleExpan
           </div>
         )}
 
+      </div>
+
+      {/* Always visible: theme, logout, notifications */}
+      <div className="p-3 border-t border-white/5 space-y-1 shrink-0">
         <ThemeToggle expanded={isExpanded} />
 
         {/* Logout */}
