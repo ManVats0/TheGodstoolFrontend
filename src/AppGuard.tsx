@@ -1,7 +1,8 @@
 // AppGuard: light deterrents for the signed-in app only (never the public site).
 // - Blocks right-click, copying page text, "view source" and the DevTools shortcuts.
 // - Text boxes keep working normally (typing, paste, copy inside them).
-// - Shows a very faint watermark with the signed-in email on the screens that show customer data.
+// - Shows a faint watermark with the signed-in email on every signed-in screen, so a leaked screenshot can be traced.
+//   Grey, not white, so it can be read in both light and dark mode.
 // The founder account is exempt. These are deterrents, not locks: anyone technical can get around them.
 // Real protection lives on the server.
 import { useEffect } from 'react'
@@ -9,8 +10,6 @@ import { useLocation } from 'react-router-dom'
 
 const FOUNDER_EMAIL = 'vatsaman888@gmail.com'
 
-// Screens that show customer data get the watermark.
-const WATERMARK_PATHS = ['/sources', '/catalog', '/pdf', '/flow', '/analysis']
 
 // Reading pages where people legitimately copy text (docs, plans, receipts) stay open.
 const OPEN_PATHS = ['/docs', '/pricing', '/whats-new', '/billing', '/team']
@@ -71,12 +70,10 @@ export default function AppGuard() {
   }, [exempt, open])
 
   if (exempt || !email) return null
-  const show = WATERMARK_PATHS.some(p => pathname === p || pathname.startsWith(p + '/'))
-  if (!show) return null
 
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200">` +
-    `<text x="20" y="110" transform="rotate(-24 180 100)" font-family="Arial,sans-serif" font-size="15" fill="#ffffff" fill-opacity="0.05">${xmlEscape(email)}</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="170">` +
+    `<text x="12" y="95" transform="rotate(-24 170 85)" font-family="Arial,sans-serif" font-size="15" fill="#8a8aa6" fill-opacity="0.16">${xmlEscape(email)}</text></svg>`
   return (
     <div
       aria-hidden="true"

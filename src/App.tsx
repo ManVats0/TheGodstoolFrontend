@@ -349,6 +349,9 @@ export default function App() {
     const stored = localStorage.getItem('datapro_plan')
     return stored || 'none'
   })
+  // The "Continue Free" screen is shown once per account. Remember the choice by email, because the
+  // server still reports plan 'none' for free users and the sync below would bring the screen back.
+  const [freeAck, setFreeAck] = useState(() => localStorage.getItem('datapro_free_ack') || '')
   const [showLogin, setShowLogin] = useState(false)
   const [loginEmail, setLoginEmail] = useState('')
   const [loginPassword, setLoginPassword] = useState('')
@@ -1747,7 +1750,7 @@ export default function App() {
         )}
       </div>
     )
-  if (entered && userPlan === 'none')
+  if (entered && userPlan === 'none' && (!freeAck || freeAck !== (localStorage.getItem('datapro_email') || '').toLowerCase()))
     return (
       <div
         style={{
@@ -1847,6 +1850,9 @@ export default function App() {
               <button
                 onClick={() => {
                   localStorage.setItem('datapro_plan', 'free')
+                  const who = (localStorage.getItem('datapro_email') || '').toLowerCase()
+                  localStorage.setItem('datapro_free_ack', who)
+                  setFreeAck(who)
                   setUserPlan('free')
                 }}
                 style={{
