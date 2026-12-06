@@ -541,7 +541,7 @@
 }
 .hm2-hero-second {
   width: 82%;
-  justify-self: end;
+  justify-self: center;
 }
 
 /* Demo */
@@ -1251,3 +1251,8 @@
     display: none;
   }
 }
+
+@media (max-width: 700px) {
+  .hm2-hero-second { width: 100%; }
+}
+.hm2-hero-fig img { max-width: 100%; height: auto; display: block; }
