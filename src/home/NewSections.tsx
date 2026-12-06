@@ -9,7 +9,8 @@ import content from './content.json'
 import { LOGOS } from './logos'
 import { DiagramJourney } from '../blog/diagrams'
 import heroImg from './img/hero-analysis.webp'
-import pipelineImg from '../pipeline builder.png'
+import pipelineImg from './img/pipeline-builder.webp'
+import pipelineImgSmall from './img/pipeline-builder-667.webp'
 import featAnalysis from './img/feat-analysis.webp'
 import featPipeline from './img/feat-pipeline.webp'
 import featNl from './img/feat-nl.webp'
@@ -60,7 +61,7 @@ export function HeroVisual() {
       </div>
       <div className="hm2-hero-second">
         <Frame>
-          <img src={pipelineImg} alt="" width={1334} height={564} decoding="async" />
+          <img src={pipelineImg} srcSet={`${pipelineImgSmall} 667w, ${pipelineImg} 1334w`} sizes="(max-width: 700px) 92vw, 560px" alt="The pipeline builder screen of The God's Tool: pick a source, a destination, then add a transformation, schedule or alert" width={1334} height={564} loading="lazy" decoding="async" />
         </Frame>
       </div>
       <figcaption>{h.shotCaption}</figcaption>
