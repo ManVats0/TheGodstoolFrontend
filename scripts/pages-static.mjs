@@ -9,7 +9,7 @@
 // Each page is written as <address>/index.html (for example dist/pricing/index.html) and the web server is told which
 // address serves which file (end of this script).
 // Run it after vite build and BEFORE home-static.mjs, while dist/index.html is still the plain shell.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs'
 
 const content = JSON.parse(readFileSync('src/home/content.json', 'utf8'))
 const site = content.site
@@ -258,8 +258,16 @@ const appSrc = readFileSync('src/App.tsx', 'utf8')
 const appPaths = [...new Set([...appSrc.matchAll(/path="(\/[^"*]*)"/g)].map(m => m[1]).concat(['/auth/callback']))]
 const taken = new Set(staticPages.map(([s]) => s))
 // Pages made by this script are served by their own rules; a blog address not listed (a typo) is "not found".
-const appRules = appPaths.filter(p => !taken.has(p) && p !== '/blog/:slug').map(source => ({ source, destination: '/index.html' }))
+const appRules = appPaths.filter(p => !taken.has(p) && p !== '/blog/:slug').flatMap(source => [{ source, destination: '/app.html' }, ...(source === '/billing' ? [{ source: '/billing/**', destination: '/app.html' }] : [])])
 const keep = (cfg.rewrites || []).filter(r => r.source !== '/**' && !taken.has(r.source))
+// Private (signed-in) pages are served from app.html, a copy of the plain app shell, and that one file carries a
+// noindex header. (The server matches headers against the file served, not the address typed, so a per-address rule never fires.)
+cfg.headers = [
+  ...(cfg.headers || []).filter(h => h.source !== '/app.html'),
+  { source: '/app.html', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+]
+copyFileSync('dist/index.html', 'dist/app.html')
+staticPages.push(['/guides', '/guides.html'])
 cfg.rewrites = [...staticPages.map(([source, destination]) => ({ source, destination })), ...keep, ...appRules]
 writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n')
 

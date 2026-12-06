@@ -1,6 +1,12 @@
 /* Light / dark switch. Light is the default. The choice is saved in a cookie shared by thegodstool.com and app.thegodstool.com.
    Light mode flips the colours of the whole page (and re-flips photos and video). */
 (function () {
+  // The signed-in app (app.thegodstool.com) serves the same files as the main site. Keep all of it out of search.
+  if (/^app\./.test(location.hostname)) {
+    var m = document.querySelector('meta[name="robots"]') || document.head.appendChild(document.createElement('meta'))
+    m.setAttribute('name', 'robots'); m.setAttribute('content', 'noindex, nofollow')
+    var c = document.querySelector('link[rel="canonical"]'); if (c) c.remove()
+  }
   var KEY = 'gt-theme-v2'
   var root = document.documentElement
   var host = location.hostname
