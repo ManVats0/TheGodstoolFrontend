@@ -200,14 +200,12 @@ export function FeatureCards({ Icon }: { Icon: IconType }) {
         {f.items.map(it => {
           const shot = 'img' in it && it.img ? FEATURE_IMG[it.img] : undefined
           return (
-            <article key={it.title} className="hm2-fcard">
-              <div className={`hm2-fshot${shot ? '' : ' ph'}`}>
-                {shot ? (
+            <article key={it.title} className={`hm2-fcard${shot ? '' : ' plain'}`}>
+              {shot && (
+                <div className="hm2-fshot">
                   <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
-                ) : (
-                  <Icon name={it.icon} size={56} />
-                )}
-              </div>
+                </div>
+              )}
               <div className="hm2-fbody">
                 <span className="hm-icon">
                   <Icon name={it.icon} size={24} />
