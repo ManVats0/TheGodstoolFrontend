@@ -1,21 +1,12 @@
+# Signed-in app pages are marked noindex (header + tag). They are left crawlable on purpose so the noindex can be seen.
 User-agent: *
 Allow: /
-Disallow: /sources
-Disallow: /catalog
-Disallow: /flow
-Disallow: /analysis
-Disallow: /audit
-Disallow: /docs
-Disallow: /tunneling
-Disallow: /dashboard
-Disallow: /reset-password
 Disallow: /auth/callback
+Disallow: /reset-password
 
 # AI search and assistant crawlers are welcome on the public pages.
 User-agent: GPTBot
 Allow: /
-Disallow: /sources
-Disallow: /dashboard
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: ChatGPT-User

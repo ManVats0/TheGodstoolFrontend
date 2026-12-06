@@ -47,6 +47,9 @@
       // Homepage-only tags are for "/" alone. Other routes get their own from the app.
       if (location.pathname !== '/' && location.pathname !== '/try' && location.pathname !== '/try.html') {
         document.documentElement.classList.add('app-route'); // add, never overwrite: theme.js may have set gt-light
+        var pub = /^\/(pricing|contact|blog|faq|terms|accuracy)(\/|$)/.test(location.pathname);
+        var rm = document.querySelector('meta[name="robots"]');
+        if (rm && !pub) rm.setAttribute('content', 'noindex, nofollow');
         document.querySelectorAll('script[type="application/ld+json"], link[rel="canonical"]').forEach(function (n) { n.remove(); });
       }
     </script>
