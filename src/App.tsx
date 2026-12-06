@@ -31,6 +31,7 @@ import tryContent from './home/try-content.json'
 import BlogPost from './pages/BlogPost'
 import Feedback from './pages/Feedback'
 import Updates from './pages/Updates'
+import Outreach from './pages/Outreach'
 import { API_BASE } from './config'
 import content from './home/content.json'
 import { EstimateSection } from './home/EstimateSection'
@@ -2064,6 +2065,7 @@ export default function App() {
             <Route path="/billing/:id" element={<Billing />} />
             <Route path="/docs" element={<Documentation />} />
             <Route path="/whats-new" element={<Updates />} />
+            <Route path="/outreach" element={<Outreach />} />
             <Route path="/tunneling" element={<Tunneling />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/pricing" element={<Pricing />} />
