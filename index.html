@@ -46,7 +46,7 @@
     <script>
       // Homepage-only tags are for "/" alone. Other routes get their own from the app.
       if (location.pathname !== '/' && location.pathname !== '/try' && location.pathname !== '/try.html') {
-        document.documentElement.className = 'app-route';
+        document.documentElement.classList.add('app-route'); // add, never overwrite: theme.js may have set gt-light
         document.querySelectorAll('script[type="application/ld+json"], link[rel="canonical"]').forEach(function (n) { n.remove(); });
       }
     </script>
