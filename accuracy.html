@@ -121,6 +121,20 @@
 <tr><td>Amazon Redshift writer (run against PostgreSQL 16 as a stand-in): a table with number columns is written, 300 of 300 rows</td><td class="n good">1 of 1 passed</td></tr>
 <tr><td>Secure tunnel with the real connector program: it connects with its token, a table is read through it, it refuses a write when writes are off, a wrong token is rejected</td><td class="n good">4 of 4 passed</td></tr>
 </tbody></table></div>
+<h3>Whole pipelines, run by hand and on a schedule</h3>
+<p>The checks above read and write one connection at a time. These run a complete saved pipeline the way the app does: read the source, clean it (remove duplicates and empty rows), write to the destination, record the run. The service's own run and scheduler code ran against a Mongo-compatible app database and local stand-ins for each source. Each source row was 465 rows in, with 60 duplicates and 5 empty rows, and 400 clean rows had to come out exactly.</p>
+<div class="scroll"><table>
+<thead><tr><th>Pipeline</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>CSV file to MySQL, MySQL to PostgreSQL, PostgreSQL to MongoDB, MongoDB to MySQL</td><td class="n good">4 of 4 passed</td></tr>
+<tr><td>AWS S3 file to PostgreSQL, MySQL to S3, DynamoDB to MySQL (all items read)</td><td class="n good">3 of 3 passed</td></tr>
+<tr><td>Google Cloud Storage file to PostgreSQL, MySQL to Google Cloud Storage</td><td class="n good">2 of 2 passed</td></tr>
+<tr><td>REST API to PostgreSQL, MySQL to REST API (400 rows posted)</td><td class="n good">2 of 2 passed</td></tr>
+<tr><td>No destination: a cleaned file is produced for download. A wrong password fails with a clear error and a failed run is logged. Append mode adds the rows once per run.</td><td class="n good">3 of 3 passed</td></tr>
+<tr><td>Scheduled: a pipeline set to repeat starts by itself and writes the right rows. After 3 new rows are added at the source, the next run picks them up. Runs are logged as scheduled, and are spaced by the chosen interval.</td><td class="n good">5 of 5 passed</td></tr>
+<tr><td>Scheduled: a pipeline that is switched off, has a start date in the future, or is waiting for approval does not run</td><td class="n good">3 of 3 passed</td></tr>
+</tbody></table></div>
+<p>22 of 22 passed, repeated three times with the same result. Two limits: the scheduler ran with a 5 second interval so the test could finish, and the database's automatic cleanup of old run locks could not be tested on this stand-in. <strong>Not run as pipelines:</strong> BigQuery, Databricks, Google Analytics, Google Sheets, Redshift and Cloud SQL, because no stand-in exists that we could run and we have no live accounts for them. Their separate read and write checks are listed here, but a full scheduled run on each is still untested.</p>
 <p>These runs found more problems, all fixed before publishing. MongoDB replace dropped the collection first, so a failed insert took the old data with it: a test collection went from 5,050 documents to 2. It now loads into a temporary collection and drops the old one only after every document is in. DynamoDB replace removed only the first 1 MB page of old items, so a table of 3,000 items kept 1,845 stale ones; it also saved numbers as text and failed on tables with a numeric key. Reading a CSV from S3 silently stopped at 50,000 rows; it now says so. The Redshift writer sent every value as text, which failed on number columns after the old table was dropped; it now sends numbers as numbers. MySQL and PostgreSQL on AWS RDS had the same table-dropping writer we fixed earlier and now use the safe one.</p>
 <p><strong>Google Sheets was tested against a simulated Google, not a live account.</strong> The checks below ran the real code against an in-memory copy of the Sheets service. They show the logic is right. They do not show how a live Google Sheet behaves, and we have not yet run them on one.</p>
 <div class="scroll"><table>
