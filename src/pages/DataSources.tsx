@@ -2766,8 +2766,7 @@ export default function DataSources() {
               >
                 <p className="text-xs font-bold text-white mb-1">SSL/TLS · Connection pool · Health check</p>
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                  Credentials are saved in your browser only. Other users on this tool connect with their own MySQL.
-                  Your database is never shared.
+                  Saved encrypted on our server so scheduled runs can reconnect. Only your workspace can use it.
                 </p>
               </div>
 
@@ -3162,7 +3161,7 @@ export default function DataSources() {
               </div>
 
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · credentials stay in your browser only
+                Test must pass first · credentials are saved encrypted
               </p>
             </div>
           </div>
@@ -3232,7 +3231,7 @@ export default function DataSources() {
               >
                 <p className="text-xs font-bold text-white mb-1">SSL/TLS · Connection pool · Health check</p>
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                  Credentials are saved in your browser only. Your database is never shared with other users.
+                  Saved encrypted on our server so scheduled runs can reconnect. Only your workspace can use it.
                 </p>
               </div>
 
@@ -3613,7 +3612,7 @@ export default function DataSources() {
               </div>
 
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · credentials stay in your browser only
+                Test must pass first · credentials are saved encrypted
               </p>
             </div>
           </div>
@@ -3689,7 +3688,7 @@ export default function DataSources() {
                 <p className="text-xs font-bold text-white mb-1">Service Account JSON Key</p>
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
                   In Google Cloud Console → IAM → Service Accounts → create key (JSON). The service account needs
-                  BigQuery Data Viewer + BigQuery Job User roles. Key is saved in your browser only.
+                  BigQuery Data Viewer + BigQuery Job User roles. The key is saved encrypted on our server.
                 </p>
               </div>
 
@@ -4062,7 +4061,7 @@ export default function DataSources() {
               </div>
 
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · key stays in your browser only
+                Test must pass first · key is saved encrypted
               </p>
             </div>
           </div>
@@ -4133,7 +4132,7 @@ export default function DataSources() {
                 <p className="text-xs font-bold text-white mb-1">Connection URI · Health check</p>
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
                   Get this from MongoDB Atlas → Install MongoDB Atlas → Connect → Drivers. Format:
-                  mongodb+srv://user:pass@cluster.mongodb.net/. Credentials stay in your browser only.
+                  mongodb+srv://user:pass@cluster.mongodb.net/. Credentials are saved encrypted on our server.
                 </p>
               </div>
 
@@ -4429,7 +4428,7 @@ export default function DataSources() {
               </div>
 
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · URI stays in your browser only
+                Test must pass first · URI is saved encrypted
               </p>
             </div>
           </div>
@@ -4485,7 +4484,7 @@ export default function DataSources() {
                 <div>
                   <h3 className="font-bold text-white text-sm">Connect AWS</h3>
                   <p className="text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                    IAM credentials · saved in browser only
+                    IAM credentials · saved encrypted
                   </p>
                 </div>
               </div>
@@ -4518,8 +4517,7 @@ export default function DataSources() {
                   In AWS Console → IAM → Users → your user → Security credentials → Create access key. The IAM user
                   needs: <strong style={{ color: '#FF9900' }}>AmazonRDSReadOnlyAccess</strong> (for RDS/Redshift),
                   <strong style={{ color: '#FF9900' }}> AmazonS3ReadOnlyAccess</strong> (for S3), or{' '}
-                  <strong style={{ color: '#FF9900' }}>AmazonDynamoDBReadOnlyAccess</strong> (for DynamoDB). Keys are
-                  saved in your browser only and never shared.
+                  <strong style={{ color: '#FF9900' }}>AmazonDynamoDBReadOnlyAccess</strong> (for DynamoDB). Keys are saved encrypted on our server.
                 </p>
               </div>
 
@@ -5261,7 +5259,7 @@ export default function DataSources() {
                 </button>
               </div>
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · credentials stay in your browser only
+                Test must pass first · credentials are saved encrypted
               </p>
             </div>
           </div>
@@ -5329,7 +5327,7 @@ export default function DataSources() {
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
                   Your IAM user needs <strong style={{ color: '#FF9900' }}>ce:GetCostAndUsage</strong> permission. In
                   AWS Console → IAM → attach a policy with that action on resource{' '}
-                  <code style={{ color: '#FF9900' }}>*</code>. Keys are saved in your browser only.
+                  <code style={{ color: '#FF9900' }}>*</code>. Keys are saved encrypted on our server.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -5604,7 +5602,7 @@ export default function DataSources() {
                 </button>
               </div>
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Cost data is converted to CSV and loaded locally · keys stay in your browser only
+                Cost data is converted to CSV and loaded locally · keys are saved encrypted
               </p>
             </div>
           </div>
@@ -5961,7 +5959,7 @@ export default function DataSources() {
                 </button>
               </div>
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · key stays in your browser only
+                Test must pass first · key is saved encrypted
               </p>
             </div>
           </div>
@@ -6025,7 +6023,7 @@ export default function DataSources() {
                 <p className="text-xs font-bold text-white mb-1">Cloud SQL Connection</p>
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
                   Use the public IP of your Cloud SQL instance (enable it in GCP Console → Cloud SQL → Connections →
-                  Public IP). Add your IP to Authorized Networks. Credentials stay in browser only.
+                  Public IP). Add your IP to Authorized Networks. Credentials are saved encrypted on our server.
                 </p>
               </div>
               <div className="flex gap-2">
@@ -6381,7 +6379,7 @@ export default function DataSources() {
                 </button>
               </div>
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · credentials stay in your browser only
+                Test must pass first · credentials are saved encrypted
               </p>
             </div>
           </div>
@@ -6463,7 +6461,7 @@ export default function DataSources() {
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
                   In Databricks → User Settings → Access Tokens → Generate token. Host is your workspace URL e.g.{' '}
                   <strong style={{ color: '#FF4600' }}>adb-xxxx.azuredatabricks.net</strong>. HTTP path is in SQL
-                  Warehouses → your warehouse → Connection details. Token stays in your browser only.
+                  Warehouses → your warehouse → Connection details. The token is saved encrypted on our server.
                 </p>
               </div>
 
@@ -6800,7 +6798,7 @@ export default function DataSources() {
               </div>
 
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · token stays in your browser only
+                Test must pass first · token is saved encrypted
               </p>
             </div>
           </div>
@@ -6878,8 +6876,7 @@ export default function DataSources() {
               >
                 <p className="text-xs font-bold text-white mb-1">REST API Connection</p>
                 <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                  Connect any REST API endpoint. Supports Bearer token, API key, or no auth. Credentials stay in your
-                  browser only.
+                  Connect any REST API endpoint. Supports Bearer token, API key, or no auth. Credentials are saved encrypted on our server.
                 </p>
               </div>
 
@@ -7275,7 +7272,7 @@ export default function DataSources() {
                 </button>
               </div>
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Test must pass first · credentials stay in your browser only
+                Test must pass first · credentials are saved encrypted
               </p>
             </div>
           </div>
@@ -7349,7 +7346,7 @@ export default function DataSources() {
                   <br />
                   3. Find your Property ID in GA4: Admin → Property Settings (format: 123456789)
                   <br />
-                  Key stays in your browser only. Never shared. Date ranges are selected during analysis.
+                  The key is saved encrypted on our server. Date ranges are selected during analysis.
                 </p>
               </div>
 
@@ -7659,7 +7656,7 @@ export default function DataSources() {
                 </button>
               </div>
               <p className="text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Read-only · key stays in your browser only
+                Read-only · key is saved encrypted
               </p>
             </div>
           </div>

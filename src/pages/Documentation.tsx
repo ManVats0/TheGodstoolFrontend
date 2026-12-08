@@ -153,25 +153,25 @@ const DOCS: Record<
     sections: [
       {
         heading: 'Overview',
-        body: 'A team workspace lets several people use the same sources and pipelines. The person who creates it is the Owner. Everyone else is invited by email and given a role. Invitations that have not been accepted yet show up as pending until the person signs in.',
+        body: 'A team workspace lets several people share the same sources and pipelines. Whoever creates it is the Owner. Everyone else gets an email invite and a role, and until they sign in and accept, the invitation shows as pending.',
       },
       {
         heading: 'The four roles',
-        body: 'Admin: manages members, policies and tunnel tokens, and can do everything below. Data Steward: runs analysis, builds pipelines and approves pipelines made by others. Editor: adds sources, builds and runs pipelines, but pipelines they build or change can wait for approval. Viewer: can look at results and saved analyses, and cannot run new ones or change anything.',
+        body: 'Admin runs the workspace: members, policies, tunnel tokens, everything below. Data Steward runs analysis, builds pipelines and approves the ones other people build. Editor adds sources and builds and runs pipelines, though what they build can be held for approval. Viewer looks at results and saved analyses. That is all a Viewer can do.',
         tip: 'Give most people Editor. Keep Admin for one or two people.',
       },
       {
         heading: 'Approval policy',
-        body: 'Turn on "Require approval for pipelines" under Workspace policies in Team settings. From then on, pipelines built or changed by Editors wait for a Data Steward, Admin or Owner. A pipeline that is waiting cannot be run by hand or by its schedule until someone approves it. Every approval is written to Audit Logs with who did it and when.',
+        body: 'Turn on "Require approval for pipelines" under Workspace policies in Team settings. After that, a pipeline an Editor builds or changes waits for a Data Steward, Admin or Owner. Until someone approves it, it cannot run, by hand or on its schedule. Every approval lands in Audit Logs with the name and the time.',
       },
       {
         heading: 'Restricted sources',
-        body: 'A source can be marked Restricted so only the people you pick can use it. Other members see a Restricted badge on it and need to be added before they can use it. Use this for sources that hold personal or confidential data.',
-        note: 'A source added while you were signed out stays in your browser only. It cannot be shared, restricted or erased centrally. Re-add it while signed in to share it.',
+        body: 'Mark a source Restricted and only the people you pick can use it. Everyone else sees a Restricted badge and has to be added first. Worth doing for any source that holds personal or confidential data.',
+        note: 'A source added while you were signed out lives in your browser only, so it cannot be shared, restricted or erased centrally. Sign in and add it again if you want your team to have it.',
       },
       {
         heading: 'Seats and logins',
-        body: 'The Free plan is single user. Pro allows 5 concurrent logins and Team allows 15. If you need more seats, request a custom quote from the homepage.',
+        body: 'The Free plan is for one person. Pro includes 5 concurrent logins and Team includes 15. Need more seats? Ask for a custom quote on the homepage.',
       },
     ],
   },
@@ -191,7 +191,7 @@ const DOCS: Record<
       },
       {
         heading: 'Receipts and invoices',
-        body: 'Every payment creates a receipt you can open and print from Billing. If you added a GSTIN, the document is titled Tax invoice. Credit purchases show the balance after the top-up.',
+        body: 'Every payment makes a receipt you can open and print from Billing. Add a GSTIN and it becomes a Tax invoice. For a credit top-up, the receipt also shows your balance afterwards.',
       },
       {
         heading: 'Refunds',
@@ -211,8 +211,8 @@ const DOCS: Record<
     sections: [
       {
         heading: 'Overview',
-        body: 'Data Sources is the ingestion layer of the platform. It accepts CSV files, live relational databases, cloud data warehouses, document stores, and Google Sheets. Every source registered here becomes available across Analysis, Data Catalog, and Pipeline Flow without re-uploading.',
-        note: 'Sources added while you are signed in belong to your account, so they can be shared with a team. Sources added while signed out stay in your browser only. Credentials are never sent to third parties.',
+        body: 'Data Sources is where everything starts. Add a CSV, a Google Sheet, or a live database, warehouse or document store. Whatever you add here shows up in Analysis, Data Catalog and Pipeline Flow, with no second upload.',
+        note: 'Sources added while you are signed in belong to your account, so a team can share them. Sources added while signed out stay in your browser only. Credentials are never passed to third parties.',
       },
       {
         heading: 'Supported source types',
@@ -317,7 +317,7 @@ const DOCS: Record<
       },
       {
         heading: 'CSV upload',
-        body: 'Drag any .csv file onto the drop zone on the Add New tab, or click to open the file browser. The file is uploaded and saved to your workspace as a source, where it stays until you remove it. Once confirmed, the app navigates to Analyse / Clean and begins profiling automatically.',
+        body: 'Drag a .csv file onto the drop zone on the Add New tab, or click the zone to browse. The file is saved to your workspace as a source and stays there until you remove it. Once you confirm, the app opens Analyse / Clean and starts profiling the file.',
         tip: 'Use the Analyse / Clean button on a source to see what is wrong and fix it. A source you just added from a PDF is highlighted so you can find it.',
         code: '// Accepted format\ncontent-type: text/csv\nencoding: UTF-8\nmax size: 50 MB (5 MB on the free plan)',
         codeLanguage: 'bash',
@@ -340,7 +340,7 @@ const DOCS: Record<
             name: 'password',
             type: 'string',
             required: true,
-            description: 'MySQL password. Stored in localStorage, never transmitted to third parties.',
+            description: 'MySQL password. Saved encrypted on our server and never passed to third parties.',
           },
           { name: 'database', type: 'string', required: true, description: 'Target database name.' },
           {
@@ -414,17 +414,17 @@ const DOCS: Record<
         ],
         tip: 'The service account only needs two roles: BigQuery Data Viewer + BigQuery Job User. You can create a dedicated service account just for this tool with read-only access. No write permissions needed.',
         warning:
-          'BigQuery charges your GCP project for each query. This platform fetches up to 50,000 rows per table per run. Check your billing at console.cloud.google.com/billing before running large analyses.',
+          'BigQuery bills your GCP project for every query. We fetch up to 50,000 rows per table per run. Look at your billing page (console.cloud.google.com/billing) before you run anything large.',
       },
       {
         heading: 'Google Cloud Storage (GCS)',
-        body: 'GCS lets you connect CSV files stored in a Cloud Storage bucket directly as a source. You use the same service account approach as BigQuery.\n\nStep 1: Open console.cloud.google.com/iam-admin/serviceaccounts and create a service account.\n\nStep 2: Grant it the role "Storage Object Viewer" on the bucket you want to read.\n\nStep 3: Create a JSON key (Keys tab → Add Key → JSON) and download it.\n\nStep 4: Click the Cloud Storage tile in Data Sources, paste the JSON key, enter your Project ID and bucket name, optionally set a folder prefix, and click Test Connection. All CSV files in that bucket/folder will load for you to select.',
+        body: 'GCS lets you use CSV files in a Cloud Storage bucket as a source. It works like BigQuery: you connect with a service account.\n\nStep 1: Open console.cloud.google.com/iam-admin/serviceaccounts and create a service account.\n\nStep 2: Grant it the role "Storage Object Viewer" on the bucket you want to read.\n\nStep 3: Create a JSON key (Keys tab → Add Key → JSON) and download it.\n\nStep 4: Click the Cloud Storage tile in Data Sources, paste the JSON key, enter your Project ID and bucket name, optionally set a folder prefix, and click Test Connection. All CSV files in that bucket/folder will load for you to select.',
         tip: 'You can restrict the service account to a specific bucket by granting the role at the bucket level in console.cloud.google.com/storage rather than at the project level.',
         note: 'Only .csv files in the bucket are shown. Other file types (Parquet, JSON, Avro) are not currently supported.',
       },
       {
         heading: 'Cloud SQL',
-        body: "Cloud SQL is Google's managed MySQL and PostgreSQL service. It connects the same way as a regular MySQL or PostgreSQL server, using a host, port, username, and password.\n\nStep 1: Open console.cloud.google.com/sql and open your Cloud SQL instance.\n\nStep 2: Go to Connections → Networking and enable a Public IP if you don't already have one. Add your current IP address to the Authorized Networks list.\n\nStep 3: Note the Public IP address shown on the instance overview page.\n\nStep 4: Click the Cloud SQL tile in Data Sources, enter the Public IP as the host, your database username and password, the database name, and click Test Connection.",
+        body: "Cloud SQL is Google's managed MySQL and PostgreSQL. You connect to it like any other MySQL or PostgreSQL server, with a host, port, username and password.\n\nStep 1: Open console.cloud.google.com/sql and open your Cloud SQL instance.\n\nStep 2: Go to Connections → Networking and enable a Public IP if you don't already have one. Add your current IP address to the Authorized Networks list.\n\nStep 3: Note the Public IP address shown on the instance overview page.\n\nStep 4: Click the Cloud SQL tile in Data Sources, enter the Public IP as the host, your database username and password, the database name, and click Test Connection.",
         tip: 'If you do not want to expose a public IP, you can use the Secure Tunneling agent instead. Run agent.py on a machine inside your GCP VPC that can reach the Cloud SQL private IP.',
         warning:
           'Always add only your specific IP to the Authorized Networks list, not 0.0.0.0/0 (all IPs). Leaving Cloud SQL open to all IPs is a security risk.',
@@ -447,7 +447,7 @@ const DOCS: Record<
       },
       {
         heading: 'AWS. RDS, S3, Redshift, DynamoDB',
-        body: "AWS sources connect using IAM access keys. A key ID and secret that identify a specific IAM user. This tool never stores these on any server; they stay in your browser only.\n\nStep 1: Open the AWS Console → IAM → Users (console.aws.amazon.com/iam/home#/users). Create a new user or select an existing one.\n\nStep 2: Attach the permissions your source needs:\n  • RDS MySQL / PostgreSQL: AmazonRDSReadOnlyAccess\n  • Amazon S3: AmazonS3ReadOnlyAccess\n  • Redshift: AmazonRedshiftReadOnlyAccess\n  • DynamoDB: AmazonDynamoDBReadOnlyAccess\n  • Cost Explorer: attach a custom policy with ce:GetCostAndUsage\n\nStep 3: Go to the user's Security credentials tab → Create access key. Copy the Access Key ID and Secret Access Key.\n\nStep 4: Click the AWS tile in Data Sources, select your service (RDS MySQL, RDS PostgreSQL, S3, Redshift, DynamoDB, or Cost Explorer), enter your Access Key ID and Secret, fill in the service-specific fields (host/port for RDS, bucket name for S3, table name for DynamoDB), and click Test Connection.",
+        body: "AWS sources connect with IAM access keys: a key ID and a secret that belong to one IAM user. They are saved encrypted on our server so scheduled runs can reconnect.\n\nStep 1: Open the AWS Console → IAM → Users (console.aws.amazon.com/iam/home#/users). Create a new user or select an existing one.\n\nStep 2: Attach the permissions your source needs:\n  • RDS MySQL / PostgreSQL: AmazonRDSReadOnlyAccess\n  • Amazon S3: AmazonS3ReadOnlyAccess\n  • Redshift: AmazonRedshiftReadOnlyAccess\n  • DynamoDB: AmazonDynamoDBReadOnlyAccess\n  • Cost Explorer: attach a custom policy with ce:GetCostAndUsage\n\nStep 3: Go to the user's Security credentials tab → Create access key. Copy the Access Key ID and Secret Access Key.\n\nStep 4: Click the AWS tile in Data Sources, select your service (RDS MySQL, RDS PostgreSQL, S3, Redshift, DynamoDB, or Cost Explorer), enter your Access Key ID and Secret, fill in the service-specific fields (host/port for RDS, bucket name for S3, table name for DynamoDB), and click Test Connection.",
         params: [
           {
             name: 'Access Key ID',
@@ -499,7 +499,7 @@ const DOCS: Record<
       },
       {
         heading: 'AWS Cost Explorer',
-        body: 'Cost Explorer pulls your AWS billing and usage data as a dataset you can analyze and clean.\n\nStep 1: Make sure Cost Explorer is enabled for your account. Go to console.aws.amazon.com/cost-management/home and click "Enable Cost Explorer" if you see that option.\n\nStep 2: Create an IAM user with a policy that includes ce:GetCostAndUsage (or attach the AWS managed policy AWSBillingReadOnlyAccess).\n\nStep 3: Generate an access key for that user (IAM → Users → Security credentials → Create access key).\n\nStep 4: Click the Cost Explorer tile, enter your Access Key ID and Secret, choose a date range, granularity (Daily or Monthly), and grouping (by Service, Region, or Usage Type), then click Fetch Cost Data. The data loads as a CSV source ready for analysis.',
+        body: 'Cost Explorer brings your AWS billing and usage data in as a dataset you can analyze and clean.\n\nStep 1: Make sure Cost Explorer is enabled for your account. Go to console.aws.amazon.com/cost-management/home and click "Enable Cost Explorer" if you see that option.\n\nStep 2: Create an IAM user with a policy that includes ce:GetCostAndUsage (or attach the AWS managed policy AWSBillingReadOnlyAccess).\n\nStep 3: Generate an access key for that user (IAM → Users → Security credentials → Create access key).\n\nStep 4: Click the Cost Explorer tile, enter your Access Key ID and Secret, choose a date range, granularity (Daily or Monthly), and grouping (by Service, Region, or Usage Type), then click Fetch Cost Data. The data loads as a CSV source ready for analysis.',
         tip: 'Cost Explorer data is available from the date you enabled it. Historical data before that date is not available.',
         note: 'Cost Explorer API calls have a small cost ($0.01 per 1,000 requests). Each fetch in this tool counts as one request.',
       },
@@ -616,12 +616,12 @@ const DOCS: Record<
           },
         ],
         tip: 'For APIs that return paginated data, connect the base list endpoint (e.g. /api/v1/orders). The backend fetches the first page and uses it as the data sample for analysis.',
-        note: 'Source names are stored as rest:hostname/endpoint (e.g. rest:api.example.com/api/v1/users). Credentials stay in your browser localStorage only. Never sent to any third-party server.',
+        note: 'Source names are stored as rest:hostname/endpoint, for example rest:api.example.com/api/v1/users. Credentials are saved encrypted on our server and are never passed to a third party.',
         errors: [
           {
             code: 'Health check failed',
             cause: 'The test path returned a non-2xx status or the host is unreachable.',
-            fix: 'Verify the base URL and test path. Confirm the API is publicly accessible or the backend can reach it. Try /api or / if /health does not exist.',
+            fix: 'Check the base URL and the test path. Our server has to be able to reach the API, so a private address will not work. If /health does not exist, try /api or /.',
           },
           {
             code: 'SSL verification failed',
@@ -668,7 +668,7 @@ const DOCS: Record<
         tip: 'Common metrics: sessions, activeUsers, newUsers, screenPageViews, bounceRate, averageSessionDuration, conversions. Common dimensions: date, country, city, deviceCategory, sessionDefaultChannelGroup, pagePath, browser.',
         note: 'Date ranges are not set during connection. The connection stores a wide default window (365 days) internally; the actual date range you want to analyze is selected in the Analysis view after connection. Exactly like Looker Studio GA4 connectors.',
         warning:
-          'The service account must be granted Viewer access inside the GA4 property itself (not just in GCP IAM). Without this step the health check will fail with a permission error even if the JSON key is valid.',
+          'The service account needs Viewer access inside the GA4 property itself, and a role in GCP IAM is not enough. Skip that step and the health check fails with a permission error, even when the JSON key is valid.',
         errors: [
           {
             code: 'Permission denied',
@@ -689,13 +689,13 @@ const DOCS: Record<
       },
       {
         heading: 'Removing a source',
-        body: 'Click the ✕ button on any source card in the Connected Sources tab. The source is removed from the app state immediately. For MySQL, PostgreSQL, BigQuery, and MongoDB sources, the saved connection record is also deleted from localStorage. The connection will not attempt to reconnect on the next page load.',
+        body: 'Click the ✕ on a source card in the Connected Sources tab and the source disappears at once. If it was saved to your account, the saved connection and its stored credentials are deleted too, and nothing tries to reconnect.',
         warning:
           'Removing a source does not delete any data from the underlying database. It only removes the connection configuration from the browser.',
       },
       {
         heading: 'Data governance: retention & erasure',
-        body: 'Every connected source (any source with a saved backend connection. MySQL, PostgreSQL, MongoDB, BigQuery, AWS, GCS, Cloud SQL, or Databricks) exposes a ⚙ governance panel. Click the ⚙ button on a source card to expand it. Plain CSV uploads do not have a backend connection and show an explanatory note instead of controls.',
+        body: 'Every source with a saved connection (MySQL, PostgreSQL, MongoDB, BigQuery, AWS, GCS, Cloud SQL or Databricks) has a ⚙ governance panel. Click the ⚙ on its card to open it. Plain CSV uploads have no connection behind them, so they show a short note instead of the controls.',
         params: [
           {
             name: 'Retention (days)',
@@ -1105,7 +1105,7 @@ const DOCS: Record<
             type: 'Default',
             required: false,
             description:
-              'The destination is fully overwritten on every run. Previous data is not preserved. Use for idempotent daily refreshes.',
+              'Replace overwrites the destination on every run, and the old rows are gone. That suits a daily refresh.',
             anchorTarget: 'pipeline-run-logs',
           },
           {
@@ -1153,7 +1153,7 @@ const DOCS: Record<
           },
         ],
         warning:
-          'Schedules run inside the browser tab using setInterval. If the tab is closed or the computer sleeps, scheduled runs are skipped. For persistent scheduling, use PM2 or a server cron job to call the backend API directly.',
+          'Scheduled pipelines run on our server, so they keep going when you close the tab or the computer goes to sleep.',
         code: '# Run backend with PM2 for persistent scheduling\npm2 start "uvicorn main:app --host 0.0.0.0 --port 8000" --name datapro-backend',
         codeLanguage: 'bash',
       },
@@ -1324,7 +1324,7 @@ const DOCS: Record<
       },
       {
         heading: 'Problems tab',
-        body: 'Filter by issue type (Missing value, Duplicate row, Outlier) and by column. The table shows row number, primary key value, column name, issue type, and the raw value. Click "Fullscreen" for a full-page view of thousands of rows.',
+        body: 'Filter by issue type (Missing value, Duplicate row, Outlier) or by column. Each row of the table gives the row number, the primary key value, the column, the type of issue and the raw value. "Fullscreen" opens it full page, which helps with thousands of rows.',
       },
       {
         heading: 'PII masking in previews',
@@ -1417,7 +1417,7 @@ const DOCS: Record<
     sections: [
       {
         heading: 'Why you might need it',
-        body: 'If your database sits behind a firewall or on a private network, the app cannot reach it directly. A small program called the agent runs on a computer that can reach the database and makes an outbound connection to us. You do not open any inbound ports or change firewall rules.',
+        body: 'If your database sits behind a firewall or on a private network, our server cannot reach it directly. So you run a small program, the agent, on a computer that can. It connects out to us. You open no inbound ports and change no firewall rules.',
       },
       {
         heading: 'Two ways to set it up',
@@ -1439,7 +1439,7 @@ const DOCS: Record<
       },
       {
         heading: 'Which databases One click covers',
-        body: 'One click works for MySQL, PostgreSQL, MongoDB and Redshift. BigQuery, Databricks and REST APIs need a key file, token or API settings, so they use "Follow the steps". On the Tunneling page, choose your database in the "Which database are you connecting?" row. If it needs the step-by-step setup, a notice tells you and takes you to the right guide.',
+        body: 'One click covers MySQL, PostgreSQL, MongoDB and Redshift. BigQuery, Databricks and REST APIs need a key file, a token or API settings, so they use "Follow the steps". On the Tunneling page, pick your database in the "Which database are you connecting?" row. If it needs the longer setup, a notice says so and links to the right guide.',
       },
       {
         heading: 'Start automatically when the computer starts',
@@ -1452,7 +1452,7 @@ const DOCS: Record<
       },
       {
         heading: 'Two computers, one database',
-        body: 'Only one connected computer can serve a given database name and host at a time. If a second one tries, it stops with a message naming the first. Disconnect the first in the app, or give the second a different host name, then start it again.',
+        body: 'Only one connected computer can serve a given database name and host at a time. A second one stops with a message that names the first. Disconnect the first in the app, or give the second a different host name, and start it again.',
       },
       {
         heading: 'Connected computers',
@@ -1464,7 +1464,7 @@ const DOCS: Record<
       },
       {
         heading: 'Who can create connectors',
-        body: 'Everyone with tunnel access can use connectors that are online. Pairing a new computer and disconnecting one needs an Admin. Each connector belongs to your workspace only. Other workspaces cannot see it or send queries through it.',
+        body: 'Anyone with tunnel access can use the connectors that are online. Pairing a new computer, or disconnecting one, needs an Admin. A connector belongs to your workspace alone: other workspaces cannot see it or send queries through it.',
       },
       {
         heading: 'Moving over from an older agent',

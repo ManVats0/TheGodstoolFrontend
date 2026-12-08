@@ -25,7 +25,7 @@ const EMPTY_STATE_TOUR: TourStep[] = [
 const MAIN_TOUR: TourStep[] = [
   {
     title: 'Welcome to Pipeline Builder!',
-    body: "You've got a data source connected. Let's take a 60-second tour so you know exactly how to turn it into clean, automated output.",
+    body: "Your first source is in. This 60-second tour shows how to turn it into clean output you can re-run.",
   },
   {
     target: '[data-tour="tour-source-select"]',
@@ -53,7 +53,7 @@ const MAIN_TOUR: TourStep[] = [
   },
   {
     title: "You're all set!",
-    body: 'Build your pipeline, save it, and DataPipe will keep your data clean automatically. On whatever schedule you choose.',
+    body: 'Build your pipeline, save it, and The God\'s Tool re-runs it for you on whatever schedule you pick.',
   },
 ]
 

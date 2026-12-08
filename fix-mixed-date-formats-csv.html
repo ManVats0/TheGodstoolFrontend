@@ -132,7 +132,7 @@ pd.to_datetime(s, format="%m/%d/%Y")      # raises an error on 13/04/2026</pre>
 <p>Upload the CSV and it lists the date problems it finds, column by column. You then say what you want in plain English, for example "the dates are day first, write them as YYYY-MM-DD". It shows you the result before anything changes. You can save the step and run it again on next month's file.</p>
 <div class="box warn">
 <h3>What it cannot do</h3>
-<p>It cannot know whether <code>03/04/2026</code> means March or April if the file gives no proof. You tell it the order, and you should look at the preview rows, especially any value with both numbers at 12 or below. It also cannot repair a file that was already saved with flipped dates.</p>
+<p>If nothing in the file proves the order, it cannot know whether <code>03/04/2026</code> is March or April. You tell it. Then check the preview, above all the rows where both numbers are 12 or lower. A file that was already saved with flipped dates is beyond repair.</p>
 </div>
 
 

@@ -313,7 +313,7 @@ export default function DataCatalog() {
           </div>
           <h1 className="text-3xl font-bold text-white">Data Catalog</h1>
         </div>
-        <p className="text-white/40">Browse, search, and manage your connected enterprise metadata and schemas.</p>
+        <p className="text-white/40">Browse and search your connected sources, and keep notes on their tables and columns.</p>
       </div>
 
       {/* ── SEARCH + FILTERS ── */}

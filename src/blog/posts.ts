@@ -199,7 +199,7 @@ export const PUBLISHED: Post[] = [
       },
       {
         type: 'p',
-        text: `Step one is you, typing in plain English. Step two is our server looking at your table and writing a short description of each column. Step three is the only time the AI is involved: it reads your sentence and that description, then writes a small set of cleaning instructions, a recipe. Step four is us checking the recipe and running it on your full file. Step five is you downloading the result.`,
+        text: `First, you type what you want in plain English. Our server then looks at your table and writes a short description of each column. Only now does the AI get involved: it reads your sentence and that description, and writes a small set of cleaning instructions, a recipe. We check the recipe and run it on your full file. Then you download the result.`,
       },
       { type: 'h', text: 'Where your file actually goes' },
       {
@@ -209,7 +209,7 @@ export const PUBLISHED: Post[] = [
       { type: 'diagram', id: 'journey', caption: 'Green is your full data. Pink is the only thing the AI receives.' },
       {
         type: 'p',
-        text: `The AI sits at the bottom of that picture for a reason. It's a helper that writes the recipe. The cooking, meaning the actual cleaning of your rows, happens on our side.`,
+        text: `The AI sits at the bottom of that picture for a reason: all it does is write the recipe. The cooking, meaning the actual cleaning of your rows, happens on our side.`,
       },
       { type: 'h', text: 'What "a description of your columns" really means' },
       {
