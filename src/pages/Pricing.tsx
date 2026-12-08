@@ -799,8 +799,7 @@ export default function Pricing() {
               fontFamily: 'inherit',
             }}
           >
-            Add credits on your own terms. No subscription, no lock-in. Built for freelancers covering a single project,
-            agencies managing multiple clients, and corporate teams needing ad-hoc budget without a procurement cycle.
+            Add credits when you need them. No subscription, no lock-in. Handy for a one-off project, or for a team that cannot wait on a procurement cycle.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>

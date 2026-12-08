@@ -1078,8 +1078,7 @@ function AIChatClean({
         <div>
           <p className="text-xs font-bold text-white mb-0.5">AI-Powered Natural Language Cleaning</p>
           <p className="text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>
-            Describe what you want in plain English. The AI understands your dataset schema and generates ready-to-run
-            Python & SQL code.
+            Say what you want in plain English. The AI looks at your column names and writes the Python and SQL for you to run.
           </p>
         </div>
       </div>
