@@ -646,9 +646,41 @@ function applyTransforms(
 
 const getAuthToken = () => localStorage.getItem('datapro_token') || ''
 
+async function resolveSheetsConnectionId(name: string, config: any, sessionId: string): Promise<string | null> {
+  const token = getAuthToken()
+  const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
+  try {
+    const existing = await (await fetch(`${API_BASE}/api/connections`, { headers })).json()
+    if (Array.isArray(existing)) {
+      const match = existing.find(
+        (c: any) => c.type === 'sheets' && (c.config?.sheetId ? c.config.sheetId === config?.sheetId : c.name === name)
+      )
+      if (match?._id) return match._id
+    }
+    const res = await fetch(`${API_BASE}/api/connections/google-sheets`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ sheetId: config?.sheetId, sheetName: config?.sheetName || name, sessionId }),
+    })
+    const data = await res.json()
+    if (data?._id) return data._id
+    alert(
+      `Could not link this Google Sheet for server and scheduled runs. ${data?.error || ''}\n\nSign in with Google again from the destination box, then save the pipeline again.`
+    )
+    return null
+  } catch (e) {
+    console.error('resolveSheetsConnectionId failed:', e)
+    return null
+  }
+}
+
 async function resolveConnectionId(name: string, type: string, config: any, credentials: any): Promise<string | null> {
   const token = getAuthToken()
   if (!token) return null
+  // A Google Sheet destination picked in Flow only knows the browser's Google login.
+  // The server (Run on Server, schedules) needs a saved "sheets" connection with a long-lasting
+  // Google permission, the same one the Sources page makes. Find it or create it here.
+  if (type === 'google_sheets') return resolveSheetsConnectionId(name, config, credentials?.sessionId || '')
   try {
     const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
     const existingRes = await fetch(`${API_BASE}/api/connections`, { headers })
@@ -3320,6 +3352,9 @@ export default function Flow() {
             rowsOut,
             rowsAffected: rowsIn - rowsOut,
             mode: pipeline.destinationMode,
+            ...(useStore.getState().gsheetsDestination?.sheetName === pipeline.destinationName
+              ? { destinationType: 'sheets', sheetId: useStore.getState().gsheetsDestination?.sheetId || undefined }
+              : {}),
           })
 
           // No destination connection was linked → backend returns a CSV
