@@ -1,6 +1,7 @@
 // Flow: the cleaning and pipeline builder. Build steps, preview, save as a pipeline, run now or on a schedule, download or send the result.
 // Very large file. Search for runPipeline and runPipelineViaBackend to find how a pipeline runs.
 
+import { lookerStudioUrl } from '../lookerStudio'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store'
@@ -3131,6 +3132,7 @@ export default function Flow() {
     rowsAffected: number
     mode: string
     destinationType?: string
+    sheetId?: string
   } | null>(null)
   const [postRunPreview, setPostRunPreview] = useState<{ columns: string[]; rows: any[] } | null>(null)
   // Save modal schedule state
@@ -4418,6 +4420,7 @@ export default function Flow() {
           rowsOut: actualRowsOut,
           rowsAffected: actualRowsIn - actualRowsOut,
           mode: pipeline.destinationMode,
+          sheetId: activeGsheets?.sheetId || undefined,
           destinationType: isGsheets
             ? 'sheets'
             : activeMysqlDest
@@ -8062,6 +8065,18 @@ export default function Flow() {
                 </p>
               </div>
             </div>
+            {lastRunResult.destinationType === 'sheets' && lastRunResult.sheetId && (
+              <a
+                href={lookerStudioUrl(lastRunResult.sheetId, lastRunResult.pipelineName)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Opens a new Looker Studio report with this sheet as its data. Needs a Google account that can open the sheet."
+                className="text-xs font-semibold rounded-lg px-3 py-2"
+                style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.35)', color: '#34d399', textDecoration: 'none' }}
+              >
+                Open in Looker Studio
+              </a>
+            )}
             <button
               onClick={() => setLastRunResult(null)}
               style={{
