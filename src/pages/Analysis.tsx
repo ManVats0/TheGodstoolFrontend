@@ -10,6 +10,7 @@ import { useStore, sourceKeyOf, isServerSource } from '../store'
 import { usePermissions } from '../usePermissions'
 import TimeSeriesChart from '../components/TimeSeriesChart'
 import { API_BASE } from '../config'
+import { lookerStudioUrl } from '../lookerStudio'
 import { checkAiAllowance, refreshCredits } from '../credits'
 
 const IMPUTATION_METHODS = [
@@ -378,6 +379,93 @@ function SaveToSourceButton({
           style={{ color: saveMsg.startsWith('Saved') ? '#4ade80' : '#f87171' }}
         >
           {saveMsg}
+        </p>
+      )}
+    </div>
+  )
+}
+
+// Sends a copy of the data to a NEW Google Sheet in the user's own Google account,
+// then opens Looker Studio on it. Free for the user. Never touches an existing sheet.
+function LookerStudioCard({ csvUrl, name, isCleaned }: { csvUrl: string; name: string; isCleaned: boolean }) {
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const [links, setLinks] = useState<{ looker: string; sheet: string } | null>(null)
+  const go = async () => {
+    if (!csvUrl || busy) return
+    setBusy(true)
+    setMsg('')
+    // Open the tab now (a tap), fill it in later. Phones block tabs opened after a wait.
+    const tab = window.open('', '_blank')
+    try {
+      const csv = await (await fetch(`${API_BASE}${csvUrl}`, { credentials: 'include', headers: analysisAuthHeaders() })).text()
+      const sid = localStorage.getItem('datapro_session') || ''
+      const res = await fetch(`${API_BASE}/api/google/create-sheet`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...analysisAuthHeaders(), ...(sid ? { 'X-Session-ID': sid } : {}) },
+        body: JSON.stringify({ name: `${name} (The God's Tool)`, csvData: csv, sessionId: sid }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.sheetId) {
+        tab?.close()
+        setMsg(
+          res.status === 401
+            ? 'Connect Google first: go to Sources, add Google Sheets, sign in, then try again.'
+            : data.error || 'Could not make the Google Sheet. Try again.'
+        )
+        return
+      }
+      const looker = lookerStudioUrl(data.sheetId, name, data.worksheetId || '0')
+      setLinks({ looker, sheet: data.url })
+      if (tab) tab.location.href = looker
+      else window.location.href = looker
+    } catch {
+      tab?.close()
+      setMsg('Something went wrong. Check your connection and try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div
+      className="mt-4 p-4 rounded-xl"
+      style={{ background: 'rgba(52,211,153,0.06)', border: '1px solid rgba(52,211,153,0.25)' }}
+    >
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <p className="font-bold text-white text-sm">Visualise with Looker Studio</p>
+          <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.5)' }}>
+            {isCleaned
+              ? 'Sends your cleaned data to a new Google Sheet in your Google account, then opens Looker Studio (free, from Google).'
+              : 'Sends this file as it is now (not cleaned yet) to a new Google Sheet in your Google account, then opens Looker Studio. Clean first for better charts.'}
+          </p>
+        </div>
+        <button
+          onClick={go}
+          disabled={busy || !csvUrl}
+          className="px-4 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-50"
+          style={{ background: 'rgba(52,211,153,0.15)', border: '1px solid rgba(52,211,153,0.4)', color: '#34d399' }}
+        >
+          {busy ? 'Making your sheet...' : 'Visualise'}
+        </button>
+      </div>
+      {msg && (
+        <p className="text-xs mt-2" style={{ color: '#f87171' }}>
+          {msg}
+        </p>
+      )}
+      {links && (
+        <p className="text-xs mt-2" style={{ color: 'rgba(255,255,255,0.6)' }}>
+          Done. If Looker Studio did not open,{' '}
+          <a href={links.looker} target="_blank" rel="noopener noreferrer" style={{ color: '#34d399' }}>
+            tap here
+          </a>
+          . Your copy is saved in Google Drive:{' '}
+          <a href={links.sheet} target="_blank" rel="noopener noreferrer" style={{ color: '#34d399' }}>
+            open the sheet
+          </a>
+          .
         </p>
       )}
     </div>
@@ -3181,6 +3269,9 @@ export default function Analysis() {
               Back to Analysis
             </button>
           </div>
+          <div className="text-left">
+            <LookerStudioCard csvUrl={result.download_url || ''} name={activeSourceName || 'My data'} isCleaned />
+          </div>
         </div>
 
         {previewData.length > 0 && (
@@ -4633,6 +4724,11 @@ export default function Analysis() {
               )}
             </button>
           </div>
+          <LookerStudioCard
+            csvUrl={result?.download_url || analysis?.original_file || ''}
+            name={activeSourceName || 'My data'}
+            isCleaned={!!result?.download_url}
+          />
         </div>
       </div>
     </div>
