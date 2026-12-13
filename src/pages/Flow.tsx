@@ -26,7 +26,7 @@ const EMPTY_STATE_TOUR: TourStep[] = [
 const MAIN_TOUR: TourStep[] = [
   {
     title: 'Welcome to Pipeline Builder!',
-    body: "Your first source is in. This 60-second tour shows how to turn it into clean output you can re-run.",
+    body: 'Your first source is in. This 60-second tour shows how to turn it into clean output you can re-run.',
   },
   {
     target: '[data-tour="tour-source-select"]',
@@ -54,7 +54,7 @@ const MAIN_TOUR: TourStep[] = [
   },
   {
     title: "You're all set!",
-    body: 'Build your pipeline, save it, and The God\'s Tool re-runs it for you on whatever schedule you pick.',
+    body: "Build your pipeline, save it, and The God's Tool re-runs it for you on whatever schedule you pick.",
   },
 ]
 
@@ -8107,7 +8107,12 @@ export default function Flow() {
                 rel="noopener noreferrer"
                 title="Opens a new Looker Studio report with this sheet as its data. Needs a Google account that can open the sheet."
                 className="text-xs font-semibold rounded-lg px-3 py-2"
-                style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.35)', color: '#34d399', textDecoration: 'none' }}
+                style={{
+                  background: 'rgba(52,211,153,0.12)',
+                  border: '1px solid rgba(52,211,153,0.35)',
+                  color: '#34d399',
+                  textDecoration: 'none',
+                }}
               >
                 Open in Looker Studio
               </a>

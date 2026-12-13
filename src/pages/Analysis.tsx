@@ -398,12 +398,18 @@ function LookerStudioCard({ csvUrl, name, isCleaned }: { csvUrl: string; name: s
     // Open the tab now (a tap), fill it in later. Phones block tabs opened after a wait.
     const tab = window.open('', '_blank')
     try {
-      const csv = await (await fetch(`${API_BASE}${csvUrl}`, { credentials: 'include', headers: analysisAuthHeaders() })).text()
+      const csv = await (
+        await fetch(`${API_BASE}${csvUrl}`, { credentials: 'include', headers: analysisAuthHeaders() })
+      ).text()
       const sid = localStorage.getItem('datapro_session') || ''
       const res = await fetch(`${API_BASE}/api/google/create-sheet`, {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json', ...analysisAuthHeaders(), ...(sid ? { 'X-Session-ID': sid } : {}) },
+        headers: {
+          'Content-Type': 'application/json',
+          ...analysisAuthHeaders(),
+          ...(sid ? { 'X-Session-ID': sid } : {}),
+        },
         body: JSON.stringify({ name: `${name} (The God's Tool)`, csvData: csv, sessionId: sid }),
       })
       const data = await res.json().catch(() => ({}))
@@ -1166,7 +1172,8 @@ function AIChatClean({
         <div>
           <p className="text-xs font-bold text-white mb-0.5">AI-Powered Natural Language Cleaning</p>
           <p className="text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>
-            Say what you want in plain English. The AI looks at your column names and writes the Python and SQL for you to run.
+            Say what you want in plain English. The AI looks at your column names and writes the Python and SQL for you
+            to run.
           </p>
         </div>
       </div>
