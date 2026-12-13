@@ -133,26 +133,34 @@ export default function TeamSettings() {
 
   const handleRoleChange = async (member: OrgMember, newRole: string) => {
     try {
-      await fetch(`${API_BASE}/api/org/members/${member.userId}/role`, {
+      const res = await fetch(`${API_BASE}/api/org/members/${member.userId}/role`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', ...authHeaders() },
         body: JSON.stringify({ roleKey: newRole }),
       })
+      const body = await res.json().catch(() => ({}))
       await load()
-    } catch {}
+      if (!res.ok || body?.error) setError(body?.error || 'Could not change the role.')
+    } catch {
+      setError('Could not reach the server.')
+    }
   }
 
   const handleRemove = async (member: OrgMember) => {
     if (!window.confirm(`Remove this member from the organization?`)) return
     try {
-      await fetch(`${API_BASE}/api/org/members/${member.userId}`, {
+      const res = await fetch(`${API_BASE}/api/org/members/${member.userId}`, {
         method: 'DELETE',
         credentials: 'include',
         headers: authHeaders(),
       })
+      const body = await res.json().catch(() => ({}))
       await load()
-    } catch {}
+      if (!res.ok || body?.error) setError(body?.error || 'Could not remove this member.')
+    } catch {
+      setError('Could not reach the server.')
+    }
   }
 
   const handleRevokeInvite = async (invite: OrgInvite) => {
