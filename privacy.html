@@ -20,7 +20,7 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="date">Last updated: December 2026</p>
+  <p class="date">Last updated: 15 December 2026</p>
   <p>Welcome to The God's Tool ("we", "our", or "us"). This Privacy Policy explains how we collect, use, and protect your information when you use our platform at thegodstool.com.</p>
   <h2>1. Information We Collect</h2>
   <p>We collect the following information when you use our service:</p>
@@ -29,6 +29,9 @@
     <li>Data you upload or connect (CSV files, Google Sheets, database connections)</li>
     <li>Usage data such as features used and AI transform counts</li>
     <li>Payment information processed securely through Razorpay</li>
+    <li>Workspace details: the names and email addresses of teammates you invite, their roles, and an activity log of actions in the workspace (for example who added or deleted a data source, ran a pipeline or changed a role). The log holds names and actions, not the contents of your files.</li>
+    <li>Technical data: your IP address (to limit abuse and enforce free-try limits), and sign-in session details (to apply the device limit on your plan)</li>
+    <li>Usage statistics through Google Analytics, such as which feature was used or which plan or source type was chosen. We do not send file contents, file names, email addresses or anything you type to Google Analytics.</li>
   </ul>
   <h2>2. How We Use Your Information</h2>
   <ul>
@@ -39,17 +42,25 @@
   </ul>
   <h2>3. Google Data</h2>
   <p>If you connect Google Sheets, we access only the sheets you explicitly select via Google's file picker. We do not store your Google account credentials (password). Access tokens are used solely to read and process the spreadsheet data you request, and are never shared with third parties, sold, or used for advertising purposes.</p>
+  <p>The permissions we ask Google for are: read and write spreadsheets, create files that the app makes or that you open with it, and see your email address. Google's spreadsheet permission is wider than one file, so we limit ourselves in the app: we open only the Sheets you pick, and we do not browse the rest of your Drive. We do not use Google user data to train AI models.</p>
   <p>Sheet data is not sent to our AI provider in the default private mode (see 3.2). If a workspace admin turns on sample sharing, up to five sample rows may be sent to Anthropic to perform the specific cleaning feature you request. Data sent this way is not used to train, develop, or improve any AI/ML models, and is not retained by our AI provider beyond what is required to complete your request.</p>
 
   <h3>3.1 Limited Use Compliance</h3>
   <p>The God's Tool's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
   <h3>3.2 AI features, powered by Claude</h3>
-  <p>The AI features (Clean with AI, AI Custom Rule and AI-assisted analysis) use <strong>Claude</strong>, an AI model made by <strong>Anthropic</strong>. By default these features run in <strong>private mode</strong>: we send Anthropic the plain-English instruction you typed, your column names, and a structural summary of each column (its type, what kind of data it looks like, and the pattern of its values, for example "999-AA"). We do not send your rows or cell values. Claude replies with a cleaning step, and our own servers run that step on your data.</p>
+  <p>The AI features (Clean with AI, AI Custom Rule and AI-assisted analysis) use <strong>Claude</strong>, an AI model made by <strong>Anthropic</strong>. By default these features run in <strong>private mode</strong>: we send Anthropic the plain-English instruction you typed, your column names, and a structural summary of each column (its type, what kind of data it looks like, and the pattern of its values, for example "999-AA"). We do not send your rows or cell values. Letters outside the English alphabet are replaced with generic marks in those patterns, and if the first row of a file looks like data instead of headings, we hide the column names too and refer to columns by position. Claude replies with a cleaning step, and our own servers run that step on your data.</p>
   <p>Anything you type into the instruction box is sent as written, so avoid putting personal data in it. Column names are also sent, so avoid naming columns after sensitive details. Under Anthropic's commercial API terms, data sent through the API is not used to train Anthropic's models, and we do not use it to train models either. You can also use the cleaning steps that do not use AI.</p>
   <p>A workspace Admin or Owner can choose to switch on <strong>sample sharing</strong> from the AI window. When it is on, a few sample rows are also sent so the AI can handle value-based fixes such as typos. It is off by default and can be switched off again at any time.</p>
+  <h3>3.3 Looker Studio and new Google Sheets</h3>
+  <p>If you choose "Visualise with Looker Studio", we create a new Google Sheet in your own Google Drive that holds the cleaned table, then open Looker Studio (a Google service) with a link to that Sheet. We do not see or store what you build in Looker Studio. Google handles that under its own terms. The new Sheet is yours: you can delete it in Google Drive at any time.</p>
+
+  <h3>3.4 Google Sheets in a team workspace</h3>
+  <p>A Google Sheet saved as a data source belongs to the workspace. The Google permission of the person who connected it is kept encrypted and is used by our servers when a teammate with a suitable role opens the Sheet or runs a pipeline on it. Teammates never see the permission itself. If that person is removed from the workspace, we clear the stored permission and the source is marked as needing reconnection until an owner or admin reconnects it. Nothing else is deleted.</p>
   <h2>4. Data Storage</h2>
-  <p>Your account data is stored securely in MongoDB Atlas. A CSV you add as a source is saved in our database until you remove it. When you load or run a CSV, Google Sheet or database table, a working copy is written to our server's temporary storage and stays there until that storage is cleared (for example when the service restarts or is updated). Google refresh tokens for connected Sheets are stored encrypted. PDFs you convert are read in memory and are not stored; only a table you choose to save is kept, as a CSV source. You can ask us to delete your data at contact@thegodstool.com.</p>
+  <p>Your account data is stored securely in MongoDB Atlas. A CSV you add as a source is saved in our database until you remove it. When you load or run a CSV, Google Sheet or database table, a working copy is written to our server's temporary storage and stays there until that storage is cleared (for example when the service restarts or is updated). Google refresh tokens for connected Sheets are stored encrypted. PDFs you convert are read in memory and are not stored; only a table you choose to save is kept, as a CSV source. Cleaned files you download get a long random web address. Anyone who has that exact address can open the file, so do not share it. You can ask us to delete your data at contact@thegodstool.com.</p>
+  <h3>4.1 Teams and shared sources</h3>
+  <p>In a team workspace, data sources and pipelines belong to the workspace, not to one person. Every member sees the sources that their role allows, and an owner or admin can restrict a source to chosen people. A restricted source is hidden from other members. Roles decide what each member may do: viewers can look, editors and stewards can add and run, admins can manage members and access, and the owner manages the workspace. Members see each other's names and email addresses on the Team page. Invitations are sent by email through Resend. Someone outside your workspace cannot see its sources, pipelines, run history or analysis results. Workspaces keep an activity log that owners, admins and stewards can read.</p>
   <p>Free try (no sign-up): if you use the free try page, your file is read in memory to show the problems and the first 20 rows cleaned, and is not saved. To enforce the hourly limit we keep a short-lived count of tries against your IP address in memory. We record that a try happened, the file type and the result type in our analytics, never the file's contents. The free try does not use AI.</p>
   <p>Website chat: the support chat on our public pages sends the questions you type to our AI provider (Anthropic) so it can write a reply from the text of our website. We do not save the conversation, and it cannot see your files, rows or account. We keep only short-lived counts per IP address in memory to limit abuse. Please do not type passwords or personal data into it.</p>
   <h2>5. Third-Party Services</h2>
@@ -58,15 +69,17 @@
     <li>Razorpay - payment processing</li>
     <li>Resend - transactional email delivery</li>
     <li>Google OAuth - sign-in authentication</li>
+    <li>Google Analytics - usage statistics, which set cookies in your browser (see section 1 for what is and is not sent)</li>
+    <li>Google (Sheets, Drive, Looker Studio, BigQuery, Cloud Storage) - only when you connect or use them</li>
     <li>Anthropic (Claude): AI model that turns your plain-English instructions into cleaning steps</li>
     <li>Railway - cloud hosting infrastructure</li>
   </ul>
   <h2>6. Data Sharing</h2>
   <p>We do not sell, rent, or share your personal data, including Google user data, with any third parties for marketing, advertising, or lending purposes. Data may be processed by our infrastructure and AI providers listed above, solely to deliver app functionality, under terms that prohibit further use or sharing.</p>
   <h2>7. Security</h2>
-  <p>We use industry-standard encryption and security practices to protect your data, including encryption in transit (HTTPS/TLS). Passwords are hashed and never stored in plain text.</p>
+  <p>We use industry-standard encryption and security practices to protect your data, including encryption in transit (HTTPS/TLS). Passwords are hashed and never stored in plain text. Database and connector passwords, keys and Google permissions that you save are encrypted before they are stored, and are decrypted only when a pipeline you set up needs to run. Sign-in uses signed tokens, and your plan limits how many devices can be signed in at once. Signed-in screens show a faint watermark with your own email address, so a leaked screenshot can be traced. Databases behind a firewall can be reached through a tunnel; the one-click tunnel is read-only unless an admin allows writes.</p>
   <h2>8. Your Rights</h2>
-  <p>You may disconnect your Google account at any time from within the app, and may request deletion of your account and associated data (including any connected Google data) at any time by contacting us at contact@thegodstool.com.</p>
+  <p>You may disconnect your Google account at any time from within the app, and may erase the data of any connected source from the Data Sources panel with its "Right to Erasure" control. You can also set a retention window on a source so its data is erased automatically after a number of days. Removing a connection deletes its saved credentials. You may request deletion of your account and associated data (including any connected Google data) at any time by contacting us at contact@thegodstool.com.</p>
   <h2>9. Changes to This Policy</h2>
   <p>We may update this policy from time to time. Changes will be posted on this page with an updated date.</p>
   <h2>10. Contact</h2>
