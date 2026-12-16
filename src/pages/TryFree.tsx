@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { API_BASE } from '../config'
 import { signInUrl } from '../hosts'
 import tryContent from '../home/try-content.json'
 import { trim, dropEmpty, dedupe, numbers, dates } from './PdfTables'
 import type { Grid } from './PdfTables'
+import { standardizeText, fillMissing, capOutliers } from '../tryClean'
 
 // The free try: one small PDF or CSV, no account needed for the preview (cleaning and downloading every row needs one). The server reads it, counts what is wrong and returns the first
 // 20 rows. The cleaning shown here happens in the browser on those 20 rows only. Nothing is stored.
@@ -74,17 +75,57 @@ function markUsed() {
   document.cookie = 'gt_try=1; max-age=31536000; path=/; SameSite=Lax'
 }
 
-function cleanAll(g: Grid): { grid: Grid; notes: string[] } {
+// The fixes a person can tick. All run in the browser and none uses AI. The first five are on by default (the old
+// one-click clean). The last three change values, so they start off and the person chooses them.
+type FixKey = 'trim' | 'empty' | 'dupes' | 'numbers' | 'dates' | 'text' | 'fill' | 'outliers'
+const FIXES: { key: FixKey; label: string; desc: string; on: boolean }[] = [
+  { key: 'trim', label: 'Trim extra spaces', desc: 'Remove spaces at the edges and doubled spaces', on: true },
+  { key: 'empty', label: 'Remove empty rows and columns', desc: 'Delete lines with nothing in them', on: true },
+  { key: 'dupes', label: 'Remove duplicate rows', desc: 'Delete rows that repeat in every column', on: true },
+  { key: 'numbers', label: 'Make text numbers plain', desc: '1,234.50 and (500) become 1234.50 and -500', on: true },
+  { key: 'dates', label: 'Fix dates', desc: 'Write dates as YYYY-MM-DD', on: true },
+  { key: 'text', label: 'Standardize text', desc: 'Lowercase and trim the text columns', on: false },
+  { key: 'fill', label: 'Fill blank cells', desc: 'Median for numbers, most common value for text', on: false },
+  {
+    key: 'outliers',
+    label: 'Cap extreme numbers',
+    desc: 'Pull very high or low values back to the normal range',
+    on: false,
+  },
+]
+type Picks = Record<FixKey, boolean>
+const defaultPicks = (): Picks => Object.fromEntries(FIXES.map(f => [f.key, f.on])) as Picks
+
+function runFix(key: FixKey, g: Grid, dayFirst: boolean): { grid: Grid; note: string } {
+  switch (key) {
+    case 'trim':
+      return trim(g)
+    case 'empty':
+      return dropEmpty(g)
+    case 'dupes':
+      return dedupe(g)
+    case 'numbers':
+      return numbers(g)
+    case 'dates':
+      return dates(g, dayFirst)
+    case 'text':
+      return standardizeText(g)
+    case 'fill':
+      return fillMissing(g)
+    default:
+      return capOutliers(g)
+  }
+}
+
+function cleanWith(g: Grid, picks: Picks, dayFirst: boolean): { grid: Grid; notes: string[] } {
   const notes: string[] = []
   let grid = g
-  for (const step of [trim, dropEmpty, dedupe, numbers]) {
-    const r = step(grid)
+  for (const f of FIXES) {
+    if (!picks[f.key]) continue
+    const r = runFix(f.key, grid, dayFirst)
     grid = r.grid
     if (!/^No /.test(r.note)) notes.push(r.note)
   }
-  const d = dates(grid, true)
-  grid = d.grid
-  if (!/^No /.test(d.note)) notes.push(d.note)
   return { grid, notes }
 }
 
@@ -154,6 +195,8 @@ export default function TryFree() {
   const [drag, setDrag] = useState(false)
   const [segment, setSegment] = useState('')
   const [locked, setLocked] = useState(() => usedBefore())
+  const [picks, setPicks] = useState<Picks>(defaultPicks)
+  const [dayFirst, setDayFirst] = useState(true)
 
   const run = async (f: File, isSample = false) => {
     if (usedBefore() && !isSample) {
@@ -200,7 +243,12 @@ export default function TryFree() {
   }
 
   const full = res ? (res.fullRows ?? res.rows) : null
-  const cleaned = full ? cleanAll(full) : null
+  const cleaned = full ? cleanWith(full, picks, dayFirst) : null
+  // What each fix would do on its own, so the person sees the effect before ticking it.
+  const effects = useMemo(
+    () => (full ? Object.fromEntries(FIXES.map(f => [f.key, runFix(f.key, full, dayFirst).note])) : {}),
+    [full, dayFirst]
+  ) as Record<FixKey, string>
   const fullCount = full ? full.length - 1 : 0
   const cap = res?.fullTruncated ? `-first-${fullCount}-rows` : ''
   const base = (
@@ -508,6 +556,60 @@ export default function TryFree() {
               )}
             </div>
 
+            <div style={{ ...card, marginTop: 16 }}>
+              <div style={{ fontWeight: 800, fontSize: '1.02rem' }}>Choose your fixes</div>
+              <p style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, margin: '4px 0 12px' }}>
+                Tick what you want. The preview and the download change with your choice. No AI is used here.
+              </p>
+              <div style={{ display: 'grid', gap: 8 }}>
+                {FIXES.map(f => (
+                  <label key={f.key} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={picks[f.key]}
+                      onChange={e => {
+                        setPicks(p => ({ ...p, [f.key]: e.target.checked }))
+                        track('try_fix_toggle', { fix: f.key, on: e.target.checked })
+                      }}
+                      style={{ marginTop: 3 }}
+                    />
+                    <span style={{ fontSize: '0.88rem', lineHeight: 1.45 }}>
+                      <strong>{f.label}</strong>
+                      <span style={{ color: muted }}> · {f.desc}</span>
+                      <span
+                        style={{
+                          display: 'block',
+                          color: /^No /.test(effects[f.key] || '') ? muted : '#fde68a',
+                          fontSize: '0.8rem',
+                        }}
+                      >
+                        {effects[f.key]}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              {picks.dates && (
+                <div style={{ marginTop: 12, fontSize: '0.84rem', color: muted }}>
+                  Dates like 03/04/2026 mean:{' '}
+                  <select
+                    value={dayFirst ? 'dmy' : 'mdy'}
+                    onChange={e => setDayFirst(e.target.value === 'dmy')}
+                    style={{
+                      background: '#15102a',
+                      color: 'white',
+                      border: '1px solid rgba(255,255,255,0.25)',
+                      borderRadius: 8,
+                      padding: '4px 8px',
+                    }}
+                  >
+                    <option value="dmy">3 April (day first)</option>
+                    <option value="mdy">March 4 (month first)</option>
+                  </select>
+                </div>
+              )}
+            </div>
+
             <div
               style={{
                 ...card,
@@ -573,14 +675,13 @@ export default function TryFree() {
               }}
             >
               <Table rows={res.rows} label={`Before (first ${res.shown} of ${res.totalRows.toLocaleString()} rows)`} />
-              <Table rows={cleaned.grid.slice(0, res.shown + 1)} label="After a one-click clean (first rows shown)" />
+              <Table rows={cleaned.grid.slice(0, res.shown + 1)} label="After your fixes (first rows shown)" />
             </div>
             <div style={{ color: muted, fontSize: '0.82rem', marginTop: 8, lineHeight: 1.5 }}>
               {cleaned.notes.length
                 ? `On all ${fullCount.toLocaleString()} rows: ${cleaned.notes.join(' ')}`
                 : `Nothing on these ${fullCount.toLocaleString()} rows needed changing.`}{' '}
-              Dates were read day first. Only the first rows are shown on screen, the download has every row listed
-              above.
+              Only the first rows are shown on screen, the download has every row listed above.
             </div>
 
             <div style={{ ...card, marginTop: 18 }}>
@@ -621,8 +722,8 @@ export default function TryFree() {
             </div>
 
             {nextSteps(
-              'Want to go further than a one-click clean?',
-              'An account lets you describe fixes in plain English, save the steps and run them again on the next file.'
+              'Want to go further than these fixes?',
+              'An account lets you describe any fix in plain English with AI, save the steps and run them again on the next file.'
             )}
           </>
         )}
