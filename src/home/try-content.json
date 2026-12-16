@@ -1,11 +1,11 @@
 {
   "path": "/try.html",
-  "title": "Free PDF Table and CSV Check, No Sign-up Preview",
-  "description": "See what is wrong in a PDF table or CSV and the first 20 rows cleaned. No sign-up for the preview. Cleaning the whole file needs a free account.",
-  "ogTitle": "Free PDF table and CSV check, no sign-up preview",
-  "h1": "Free PDF table and CSV check, no sign-up preview",
-  "answer": "Drop a PDF that has a table in it, or a CSV, on this page and see the table, a count of what is wrong with it, and the first 20 rows cleaned. You do not need an account for that, and the file is not stored. Cleaning and downloading every row needs a free account. It reads text PDFs up to 5 MB, not scans or photos.",
-  "badge": "No sign-up for the preview. No card.",
+  "title": "Free PDF Table to CSV and CSV Cleaner, No Sign-up",
+  "description": "Drop a PDF table or CSV, see what is wrong and download it cleaned, up to 5,000 rows. No sign-up, not stored, up to 5 MB. Text PDFs only, not scans.",
+  "ogTitle": "Free PDF table to CSV and CSV cleaner, no sign-up",
+  "h1": "Free PDF table to CSV and CSV cleaner, no sign-up",
+  "answer": "Drop a PDF that has a table in it, or a CSV, on this page. You see the table and a count of what is wrong with it, and you can download it cleaned as a CSV, up to 5,000 rows. You do not need an account, and the file is not stored. It reads text PDFs up to 5 MB, not scans or photos.",
+  "badge": "No sign-up. No login. No card.",
   "how": {
     "h2": "How the free try works",
     "items": [
@@ -18,25 +18,25 @@
         "body": "You get the size of the table and a count of problems: blank cells, duplicate rows, empty rows, extra spaces, numbers stored as text and dates in mixed formats."
       },
       {
-        "title": "Compare the first 20 rows",
+        "title": "Compare the first rows",
         "body": "The first 20 rows are shown before and after a one-click clean: spaces trimmed, empty and duplicate rows removed, numbers made plain, dates written as YYYY-MM-DD."
       },
       {
-        "title": "Clean the whole file if you want",
-        "body": "The free try stops at 20 rows. To clean every row and download it, create an account. The 14-day trial has every feature and needs no card."
+        "title": "Download the cleaned file",
+        "body": "The one-click clean is applied to every row, up to 5,000, and you can download it as a CSV with no account. To go further (plain-English fixes, saved steps, bigger files), start the 14-day trial, buy credits or pick a monthly plan."
       }
     ]
   },
   "limits": {
     "h2": "What the free try cannot do",
-    "body": "It shows only the first 20 rows and the first table of a PDF. It cannot read scanned pages or photos, because there is no text in them to read. Table reading is a best effort, and merged cells or unusual layouts can come out wrong, so check the result against your file. The counts are simple checks, not a full analysis. Dates are read day first in the preview. The file is read on our server without AI and is not stored. The clean on this page runs in your browser."
+    "body": "The on-screen preview shows only the first 20 rows, and the download covers up to 5,000 rows and the first table of a PDF. It cannot read scanned pages or photos, because there is no text in them to read. Table reading is a best effort, and merged cells or unusual layouts can come out wrong, so check the result against your file. The counts are simple checks, not a full analysis. Dates are read day first. The file is read on our server without AI and is not stored. The clean on this page runs in your browser."
   },
   "faq": {
     "h2": "Questions people ask",
     "items": [
       {
         "q": "Can I convert a PDF table to CSV for free without signing up?",
-        "a": "You can try it without signing up. Drop a text-based PDF up to 5 MB and you will see the table, what is wrong with it, and the first 20 rows cleaned. To clean every row and download the result you create an account, and the 14-day trial includes PDF to data with no card."
+        "a": "Yes. Drop a text-based PDF up to 5 MB and you will see the table, what is wrong with it, and you can download it cleaned as a CSV, up to 5,000 rows, with no account. For plain-English fixes, saved steps, bigger files and Google Sheets or databases you create an account, and the 14-day trial needs no card."
       },
       {
         "q": "Is my file stored or sent to an AI?",
@@ -93,7 +93,7 @@
   ],
   "account": {
     "h2": "What you can do with an account",
-    "intro": "The free try shows you the problems. An account lets you fix them across the whole file, and keep the fix.",
+    "intro": "The free try shows you the problems and gives you the cleaned file. An account lets you go further: describe fixes in plain English, keep the steps, and run them again.",
     "tiers": [
       {
         "name": "Free plan",
@@ -135,16 +135,16 @@
       "title": "Without an account",
       "items": [
         "See what is wrong in your file",
-        "Compare the first 20 rows before and after a clean",
+        "Download it cleaned as a CSV, up to 5,000 rows",
         "Nothing is stored"
       ]
     },
     "account": {
-      "title": "With a free account",
+      "title": "With an account",
       "items": [
-        "Clean every row, not just 20",
-        "Download the cleaned file",
-        "Save the steps and re-run them on the next file"
+        "Describe fixes in plain English and save the steps",
+        "Re-run them on the next file, or on a schedule",
+        "Google Sheets, databases and bigger files"
       ]
     }
   }

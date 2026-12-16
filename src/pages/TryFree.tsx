@@ -16,6 +16,8 @@ type Ok = {
   totalRows: number
   cols: number
   rows: string[][]
+  fullRows?: string[][] // header plus up to 5,000 rows, for the free download (older servers do not send it)
+  fullTruncated?: boolean
   shown: number
   problems: { total: number; items: Prob[] }
   triesLeft: number
@@ -33,6 +35,16 @@ const card: CSSProperties = {
 }
 const muted = 'rgba(255,255,255,0.6)'
 const grad = 'linear-gradient(135deg,#7c3aed,#a78bfa)'
+const planLink: CSSProperties = {
+  display: 'inline-block',
+  border: '1px solid rgba(167,139,250,0.6)',
+  color: '#e9d5ff',
+  borderRadius: 10,
+  padding: '10px 16px',
+  fontWeight: 700,
+  fontSize: '0.9rem',
+  textDecoration: 'none',
+}
 
 const track = (name: string, params?: Record<string, unknown>) => {
   try {
@@ -54,6 +66,21 @@ function cleanAll(g: Grid): { grid: Grid; notes: string[] } {
   grid = d.grid
   if (!/^No /.test(d.note)) notes.push(d.note)
   return { grid, notes }
+}
+
+// A CSV the person can open in Excel. The BOM keeps accents and symbols right. Everything is built in the browser
+// from the rows already on screen, so nothing is uploaded again and nothing is stored.
+function downloadCsv(rows: string[][], fileName: string) {
+  const q = (v: string) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
+  const text = '\uFEFF' + rows.map(r => r.map(c => q(String(c ?? ''))).join(',')).join('\r\n') + '\r\n'
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 2000)
 }
 
 function Table({ rows, label }: { rows: string[][]; label: string }) {
@@ -140,7 +167,16 @@ export default function TryFree() {
     }
   }
 
-  const cleaned = res ? cleanAll(res.rows) : null
+  const full = res ? (res.fullRows ?? res.rows) : null
+  const cleaned = full ? cleanAll(full) : null
+  const fullCount = full ? full.length - 1 : 0
+  const cap = res?.fullTruncated ? `-first-${fullCount}-rows` : ''
+  const base = (
+    name
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^\w.-]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'file'
+  ).slice(0, 60)
   const useSample = async () => {
     track('try_sample_click')
     setError('')
@@ -350,40 +386,59 @@ export default function TryFree() {
               )}
             </div>
 
-            {res.totalRows > res.shown && (
-              <div
-                style={{
-                  ...card,
-                  marginTop: 16,
-                  padding: '12px 16px',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: 12,
-                  borderColor: 'rgba(167,139,250,0.4)',
-                }}
-              >
-                <span style={{ flex: '1 1 260px', fontSize: '0.9rem' }}>
-                  This preview needed no account. It shows {res.shown.toLocaleString()} of{' '}
-                  {res.totalRows.toLocaleString()} rows. To clean and download all of them, create a free account.
-                </span>
+            <div
+              style={{
+                ...card,
+                marginTop: 16,
+                borderColor: 'rgba(52,211,153,0.45)',
+                background: 'rgba(52,211,153,0.07)',
+              }}
+            >
+              <div style={{ fontWeight: 800, fontSize: '1.02rem' }}>Your cleaned file is ready</div>
+              <p style={{ color: muted, fontSize: '0.88rem', lineHeight: 1.55, margin: '4px 0 12px' }}>
+                {res.fullTruncated
+                  ? `Free, no account. Your file has ${res.totalRows.toLocaleString()} rows. The free download has the first ${fullCount.toLocaleString()}.`
+                  : `Free, no account. All ${fullCount.toLocaleString()} rows, cleaned in your browser.`}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <button
-                  onClick={signUp}
+                  onClick={() => {
+                    track('try_download_cleaned', { rows: cleaned.grid.length })
+                    downloadCsv(cleaned.grid, `${base}-cleaned${cap}.csv`)
+                  }}
                   style={{
                     background: grad,
                     border: 'none',
                     color: 'white',
                     borderRadius: 10,
-                    padding: '9px 16px',
+                    padding: '11px 18px',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    fontSize: '0.86rem',
+                    fontSize: '0.9rem',
                   }}
                 >
-                  Start the 14-day trial
+                  Download the cleaned file (CSV)
+                </button>
+                <button
+                  onClick={() => {
+                    track('try_download_original', { rows: (full || []).length })
+                    downloadCsv(full || [], `${base}-as-read${cap}.csv`)
+                  }}
+                  style={{
+                    background: 'transparent',
+                    border: '1px solid rgba(167,139,250,0.6)',
+                    color: '#e9d5ff',
+                    borderRadius: 10,
+                    padding: '11px 18px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    fontSize: '0.9rem',
+                  }}
+                >
+                  Download the rows as read (CSV)
                 </button>
               </div>
-            )}
+            </div>
             <div
               style={{
                 display: 'grid',
@@ -392,14 +447,15 @@ export default function TryFree() {
                 marginTop: 14,
               }}
             >
-              <Table rows={res.rows} label={`Before (first ${res.shown} rows)`} />
-              <Table rows={cleaned.grid} label="After a one-click clean (same rows)" />
+              <Table rows={res.rows} label={`Before (first ${res.shown} of ${res.totalRows.toLocaleString()} rows)`} />
+              <Table rows={cleaned.grid.slice(0, res.shown + 1)} label="After a one-click clean (first rows shown)" />
             </div>
             <div style={{ color: muted, fontSize: '0.82rem', marginTop: 8, lineHeight: 1.5 }}>
               {cleaned.notes.length
-                ? `On these rows: ${cleaned.notes.join(' ')}`
-                : 'Nothing on these rows needed changing.'}{' '}
-              Dates were read day first. The clean is only applied to the rows shown here.
+                ? `On all ${fullCount.toLocaleString()} rows: ${cleaned.notes.join(' ')}`
+                : `Nothing on these ${fullCount.toLocaleString()} rows needed changing.`}{' '}
+              Dates were read day first. Only the first rows are shown on screen, the download has every row listed
+              above.
             </div>
 
             <div style={{ ...card, marginTop: 18 }}>
@@ -439,56 +495,64 @@ export default function TryFree() {
               </div>
             </div>
 
-            <div
-              style={{
-                ...card,
-                marginTop: 18,
-                borderColor: 'rgba(167,139,250,0.45)',
-                background: 'rgba(124,58,237,0.1)',
-              }}
-            >
-              <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>
-                Clean all {res.totalRows.toLocaleString()} rows and download the result
-              </div>
-              <p style={{ color: muted, lineHeight: 1.6, margin: '6px 0 14px', fontSize: '0.92rem' }}>
-                Create an account and the whole file is cleaned the same way. Then you can describe fixes in plain
-                English, save the steps and run them again on the next file.
+            <div style={{ marginTop: 22 }}>
+              <div style={{ fontWeight: 800, fontSize: '1.1rem' }}>Want to go further than a one-click clean?</div>
+              <p style={{ color: muted, lineHeight: 1.6, margin: '4px 0 14px', fontSize: '0.92rem' }}>
+                An account lets you describe fixes in plain English, save the steps and run them again on the next file.
               </p>
-              <button
-                onClick={signUp}
+              <div
                 style={{
-                  background: grad,
-                  border: 'none',
-                  color: 'white',
-                  borderRadius: 12,
-                  padding: '12px 22px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  fontSize: '0.95rem',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,250px),1fr))',
+                  gap: 12,
                 }}
               >
-                Start the 14-day trial
-              </button>
-              <span style={{ color: muted, fontSize: '0.8rem', marginLeft: 12 }}>
-                No card needed. The free plan stays after the trial.
-              </span>
-              <div style={{ marginTop: 12 }}>
-                <a
-                  href="/pricing"
-                  onClick={() => track('try_pricing_click')}
-                  style={{
-                    display: 'inline-block',
-                    border: '1px solid rgba(167,139,250,0.6)',
-                    color: '#e9d5ff',
-                    borderRadius: 12,
-                    padding: '10px 18px',
-                    fontWeight: 700,
-                    fontSize: '0.9rem',
-                    textDecoration: 'none',
-                  }}
-                >
-                  See plans and credits
-                </a>
+                <div style={{ ...card, borderColor: 'rgba(167,139,250,0.55)', background: 'rgba(124,58,237,0.12)' }}>
+                  <div style={{ fontWeight: 800 }}>Sign up free</div>
+                  <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>
+                    14 days, no card needed
+                  </div>
+                  <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
+                    Every feature unlocked: Google Sheets, databases, saved pipelines and PDF to data. Then the free
+                    plan stays.
+                  </div>
+                  <button
+                    onClick={signUp}
+                    style={{
+                      background: grad,
+                      border: 'none',
+                      color: 'white',
+                      borderRadius: 10,
+                      padding: '10px 16px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      fontSize: '0.9rem',
+                    }}
+                  >
+                    Start the 14-day trial
+                  </button>
+                </div>
+                <div style={card}>
+                  <div style={{ fontWeight: 800 }}>Buy credits</div>
+                  <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>No subscription</div>
+                  <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
+                    About $0.03 for one AI action, from a $2 top-up. Credits never expire, so they suit occasional jobs.
+                  </div>
+                  <a href="/pricing" onClick={() => track('try_credits_click')} style={planLink}>
+                    See credits
+                  </a>
+                </div>
+                <div style={card}>
+                  <div style={{ fontWeight: 800 }}>Monthly plan</div>
+                  <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>From $19 a month</div>
+                  <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
+                    Every data source on every plan, with more AI actions a day on higher plans. 14-day money-back
+                    guarantee.
+                  </div>
+                  <a href="/pricing" onClick={() => track('try_pricing_click')} style={planLink}>
+                    See plans
+                  </a>
+                </div>
               </div>
             </div>
           </>
