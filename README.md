@@ -21,7 +21,7 @@ npx serve -s dist
 | `src/pages/` | One file per app screen (Flow, Analysis, Data Sources, Pricing, ...). |
 | `src/components/` | Shared pieces: Sidebar, ChatWidget, StatusBanner, ... |
 | `src/home/` | Homepage sections, price calculator and the words in `content.json`. |
-| `src/updates.json` | The "What's new" list shown to signed-in people and read by the support chat. |
+| `src/updates.json` | The "What's new" list shown to signed-in people and read by the support chat. Every user-facing change adds an entry with a plain "checked" line (what was tested and what was not). Upcoming work uses `"status": "planned"` and shows under "Coming next". |
 | `src/blog/` | Blog posts (`posts.ts`) and how they are drawn. |
 | `scripts/` | Build steps that write static pages for search engines. |
 | `*.html` at the top | Static pages (about, faq, guides, privacy, terms) that must work without JavaScript. |

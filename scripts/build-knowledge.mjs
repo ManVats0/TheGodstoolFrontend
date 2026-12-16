@@ -98,9 +98,7 @@ function appDocs() {
     console.warn('knowledge: could not read the in-app documentation (' + e.message + ')')
     return ''
   }
-  const out = [
-    `## How the app works (the in-app Documentation page, app.thegodstool.com/docs after signing in)`,
-  ]
+  const out = [`## How the app works (the in-app Documentation page, app.thegodstool.com/docs after signing in)`]
   for (const [path, d] of Object.entries(docs)) {
     out.push(`### ${d.title} (app page ${path})`)
     for (const sec of d.sections) {
@@ -115,10 +113,17 @@ const docsText = appDocs()
 if (docsText) parts.push(docsText)
 
 // Product updates (src/updates.json), newest first, so the chat can say what changed and when.
-const updates = JSON.parse(readFileSync('src/updates.json', 'utf8')).sort((a, b) => b.date.localeCompare(a.date))
+const updates = JSON.parse(readFileSync('src/updates.json', 'utf8'))
+  .filter(u => u.status !== 'planned') // upcoming items are not shipped yet, so the chat must not describe them as done
+  .sort((a, b) => b.date.localeCompare(a.date))
 parts.push(
   '## Product updates (newest first)\n' +
-    updates.map(u => `- ${u.date.slice(0, 10)}: ${u.title}. ${u.text} ${u.youCan}`).join('\n')
+    updates
+      .map(
+        u =>
+          `- ${u.date.slice(0, 10)}: ${u.title}. ${u.text} ${u.youCan}${u.checked ? ` How we checked: ${u.checked}` : ''}`
+      )
+      .join('\n')
 )
 
 const pages = [

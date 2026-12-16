@@ -16,12 +16,16 @@ export type UpdateEntry = {
   youCan: string // what the person can do about it now
   link?: string // a page inside the app, or a full address
   linkLabel?: string
+  checked?: string // how we tested it, in plain words, including what we have NOT tested
+  status?: 'planned' // upcoming work: listed on the full page under "Coming next", never on the Dashboard card
 }
 
 // Newest first.
-export const ALL_UPDATES: UpdateEntry[] = [...(updatesData as UpdateEntry[])].sort(
+const SORTED = [...(updatesData as UpdateEntry[])].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
 )
+export const ALL_UPDATES: UpdateEntry[] = SORTED.filter(u => u.status !== 'planned')
+export const PLANNED_UPDATES: UpdateEntry[] = SORTED.filter(u => u.status === 'planned').reverse()
 
 export function dateLabel(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -145,6 +149,11 @@ export default function WhatsNewCard() {
             <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>
               {u.youCan} <UpdateLink u={u} />
             </div>
+            {u.checked && (
+              <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.82rem', marginTop: 2 }}>
+                How we checked: {u.checked}
+              </div>
+            )}
           </div>
         ))}
       </div>
