@@ -387,6 +387,67 @@ function SaveToSourceButton({
 
 // Sends a copy of the data to a NEW Google Sheet in the user's own Google account,
 // then opens Looker Studio on it. Free for the user. Never touches an existing sheet.
+// Google sign-in for the Looker card, done right here: the tab we opened on the tap shows Google's page, and when
+// the person finishes we carry on. Returns the Google session id, or null if they closed it or it timed out.
+async function googleSignInInTab(tab: Window | null): Promise<string | null> {
+  let data: any = {}
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/google/url`, {
+      credentials: 'include',
+      headers: analysisAuthHeaders(),
+    })
+    data = await res.json()
+  } catch {
+    return null
+  }
+  if (!data?.url) return null
+  if (tab && !tab.closed) tab.location.href = data.url
+  else {
+    const pop = window.open(data.url, 'google-oauth', 'width=500,height=650,left=200,top=100')
+    if (!pop) return null
+    tab = pop
+  }
+  return new Promise(resolve => {
+    let done = false
+    let closedAt = 0
+    const started = Date.now()
+    const finish = (sid: string | null) => {
+      if (done) return
+      done = true
+      window.removeEventListener('message', onMsg)
+      clearInterval(timer)
+      resolve(sid)
+    }
+    const onMsg = (e: MessageEvent) => {
+      if (e.data?.type === 'GOOGLE_AUTH_SUCCESS') finish(e.data.sessionId || data.session_id || '')
+    }
+    window.addEventListener('message', onMsg)
+    const timer = setInterval(async () => {
+      if (Date.now() - started > 180000) return finish(null)
+      let closed = false
+      try {
+        closed = !tab || tab.closed
+      } catch {
+        closed = false
+      }
+      if (!closed) return
+      // The sign-in tab closes itself when Google is done. Check once it is gone.
+      if (!closedAt) closedAt = Date.now()
+      try {
+        const sid = data.session_id || ''
+        const st = await fetch(`${API_BASE}/api/auth/google/check`, {
+          credentials: 'include',
+          headers: { ...analysisAuthHeaders(), ...(sid ? { 'X-Session-ID': sid } : {}) },
+        }).then(r => r.json())
+        if (st?.authenticated) return finish(sid)
+      } catch {
+        /* try again on the next tick */
+      }
+      if (Date.now() - closedAt > 6000) finish(null)
+    }, 1200)
+  })
+}
+
 function LookerStudioCard({ csvUrl, name, isCleaned }: { csvUrl: string; name: string; isCleaned: boolean }) {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
@@ -395,37 +456,63 @@ function LookerStudioCard({ csvUrl, name, isCleaned }: { csvUrl: string; name: s
     if (!csvUrl || busy) return
     setBusy(true)
     setMsg('')
+    setLinks(null)
     // Open the tab now (a tap), fill it in later. Phones block tabs opened after a wait.
-    const tab = window.open('', '_blank')
+    let tab: Window | null = window.open('', '_blank')
     try {
       const csv = await (
         await fetch(`${API_BASE}${csvUrl}`, { credentials: 'include', headers: analysisAuthHeaders() })
       ).text()
-      const sid = localStorage.getItem('datapro_session') || ''
-      const res = await fetch(`${API_BASE}/api/google/create-sheet`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          ...analysisAuthHeaders(),
-          ...(sid ? { 'X-Session-ID': sid } : {}),
-        },
-        body: JSON.stringify({ name: `${name} (The God's Tool)`, csvData: csv, sessionId: sid }),
-      })
-      const data = await res.json().catch(() => ({}))
+      const makeSheet = async (sid: string) => {
+        const res = await fetch(`${API_BASE}/api/google/create-sheet`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            ...analysisAuthHeaders(),
+            ...(sid ? { 'X-Session-ID': sid } : {}),
+          },
+          body: JSON.stringify({ name: `${name} (The God's Tool)`, csvData: csv, sessionId: sid }),
+        })
+        const data = await res.json().catch(() => ({}))
+        return { res, data }
+      }
+      let sid = localStorage.getItem('datapro_session') || ''
+      let { res, data } = await makeSheet(sid)
+      // Not signed in to Google yet (or the sign-in expired): sign in here, then carry on.
+      const needsGoogle =
+        res.status === 401 || (res.status === 502 && /sign in with google again/i.test(data.error || ''))
+      let signedInHere = false
+      if (needsGoogle) {
+        setMsg('Sign in with Google in the tab that just opened. We will carry on here when you are done.')
+        const newSid = await googleSignInInTab(tab)
+        if (!newSid) {
+          tab?.close()
+          setMsg(
+            'Google sign-in did not finish. Tap Visualise to try again. If no tab opened, allow pop-ups for this site.'
+          )
+          return
+        }
+        signedInHere = true
+        sid = newSid
+        localStorage.setItem('datapro_session', sid)
+        setMsg('Signed in. Making your Google Sheet...')
+        ;({ res, data } = await makeSheet(sid))
+      }
       if (!res.ok || !data.sheetId) {
         tab?.close()
-        setMsg(
-          res.status === 401
-            ? 'Connect Google first: go to Sources, add Google Sheets, sign in, then try again.'
-            : data.error || 'Could not make the Google Sheet. Try again.'
-        )
+        setMsg(data.error || 'Could not make the Google Sheet. Try again.')
         return
       }
+      setMsg('')
       const looker = lookerStudioUrl(data.sheetId, name, data.worksheetId || '0')
       setLinks({ looker, sheet: data.url })
-      if (tab) tab.location.href = looker
-      else window.location.href = looker
+      if (tab && !tab.closed && !signedInHere) tab.location.href = looker
+      else {
+        // The sign-in tab closed itself. Try a new one; if the browser blocks it, the link below does the job.
+        const t2 = window.open(looker, '_blank')
+        if (!t2) setMsg('Your sheet is ready. Tap "Open Looker Studio" below.')
+      }
     } catch {
       tab?.close()
       setMsg('Something went wrong. Check your connection and try again.')
@@ -465,7 +552,7 @@ function LookerStudioCard({ csvUrl, name, isCleaned }: { csvUrl: string; name: s
         <p className="text-xs mt-2" style={{ color: 'rgba(255,255,255,0.6)' }}>
           Done. If Looker Studio did not open,{' '}
           <a href={links.looker} target="_blank" rel="noopener noreferrer" style={{ color: '#34d399' }}>
-            tap here
+            tap here to open Looker Studio
           </a>
           . Your copy is saved in Google Drive:{' '}
           <a href={links.sheet} target="_blank" rel="noopener noreferrer" style={{ color: '#34d399' }}>
