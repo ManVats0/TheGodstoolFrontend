@@ -143,5 +143,15 @@
     "text": "The PDF statement reader is checked row by row against each statement's own balances. We plan to test more layouts and publish which ones pass.",
     "youCan": "",
     "status": "planned"
+  },
+  {
+    "id": "pr-102",
+    "date": "2026-12-16T08:17:19Z",
+    "title": "Free try now gives you the cleaned file to download",
+    "text": "After you drop a PDF table or CSV on the free try page, you can download it cleaned as a CSV, up to 5,000 rows, with no account. The page then shows three next steps: the 14-day trial, credits, or a monthly plan.",
+    "youCan": "Drop a file on the try page and download the cleaned result.",
+    "checked": "Tested with pretend server answers on a phone-size screen (a small file and a 7,000-row file) and 7 checks on the server side. Not yet tried with a real file on the live site.",
+    "link": "/try.html",
+    "linkLabel": "Open the free try"
   }
 ]
