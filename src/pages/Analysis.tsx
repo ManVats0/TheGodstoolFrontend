@@ -12,6 +12,7 @@ import TimeSeriesChart from '../components/TimeSeriesChart'
 import { API_BASE } from '../config'
 import { lookerStudioUrl } from '../lookerStudio'
 import { checkAiAllowance, refreshCredits } from '../credits'
+import AiCostNote from '../components/AiCostNote'
 
 const IMPUTATION_METHODS = [
   { value: 'none', label: 'None', desc: 'Do not impute.' },
@@ -1363,6 +1364,7 @@ function AIChatClean({
       <div className="mt-2">
         <AiShareSwitch {...aiShare} />
       </div>
+      <AiCostNote className="text-center" />
       <p className="text-center" style={{ color: 'rgba(255,255,255,0.35)', fontSize: '11px', marginTop: 4 }}>
         AI by Claude (Anthropic).{' '}
         {aiShare.shared

@@ -10,6 +10,7 @@ import { runSQLPreviewWasm } from '../duckdbClient'
 import GuidedTour, { TourStep } from './FlowTutorial'
 import { usePermissions, forbiddenMessage } from '../usePermissions'
 import { checkAiAllowance } from '../credits'
+import AiCostNote from '../components/AiCostNote'
 import { profileFromRows } from '../privateProfile'
 import { useAiShare, AiShareSwitch } from '../aiShare'
 import toolLogo from '../../the_gods_tool_logo_3d.png'
@@ -2681,6 +2682,7 @@ If the instruction is unclear, ask ONE clarifying question instead, without the 
           </button>
         </div>
         <AiShareSwitch {...aiShare} />
+        <AiCostNote className="px-5 text-center flex-shrink-0" />
         <p
           className="px-5 pb-4 text-center flex-shrink-0"
           style={{ color: 'rgba(255,255,255,0.35)', fontSize: '11px' }}
