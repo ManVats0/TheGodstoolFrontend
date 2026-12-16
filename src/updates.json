@@ -173,5 +173,15 @@
     "checked": "Tested with a pretend server on a phone-size screen. Someone who clears their browser data can try once more, and a limit per network address on our server stops repeated use. Not yet tried on the live site.",
     "link": "/try.html",
     "linkLabel": "Open the free try"
+  },
+  {
+    "id": "pr-105",
+    "date": "2026-12-16T12:05:16Z",
+    "title": "Free try: choose your own fixes",
+    "text": "On the free try page you can now tick which fixes to apply (trim spaces, remove empty rows, remove duplicates, plain numbers, fix dates, lowercase text, fill blanks, cap extreme numbers), see a preview, and download the result. No AI is used there.",
+    "youCan": "Open the free try, tick the fixes you want and download the cleaned CSV.",
+    "checked": "8 checks on the new fixes and a phone-size browser test with a pretend server. These are simpler browser versions of the app's fixes. Not yet tried on the live site.",
+    "link": "/try.html",
+    "linkLabel": "Open the free try"
   }
 ]
