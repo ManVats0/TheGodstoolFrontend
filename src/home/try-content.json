@@ -1,11 +1,11 @@
 {
   "path": "/try.html",
-  "title": "Free PDF Table to CSV and CSV Cleaner, No Sign-up",
-  "description": "Drop a PDF table or a CSV and see what is wrong plus the first 20 rows cleaned. No sign-up, not stored, up to 5 MB. Text PDFs only, not scans.",
-  "ogTitle": "Free PDF table to CSV and CSV cleaner, no sign-up",
-  "h1": "Free PDF table to CSV and CSV cleaner, no sign-up",
-  "answer": "You can drop a PDF that has a table in it, or a CSV, on this page and see the table, a count of what is wrong with it, and the first 20 rows cleaned. You do not need an account, and the file is not stored. It reads text PDFs up to 5 MB, not scans or photos.",
-  "badge": "No sign-up. No login. No card.",
+  "title": "Free PDF Table and CSV Check, No Sign-up Preview",
+  "description": "See what is wrong in a PDF table or CSV and the first 20 rows cleaned. No sign-up for the preview. Cleaning the whole file needs a free account.",
+  "ogTitle": "Free PDF table and CSV check, no sign-up preview",
+  "h1": "Free PDF table and CSV check, no sign-up preview",
+  "answer": "Drop a PDF that has a table in it, or a CSV, on this page and see the table, a count of what is wrong with it, and the first 20 rows cleaned. You do not need an account for that, and the file is not stored. Cleaning and downloading every row needs a free account. It reads text PDFs up to 5 MB, not scans or photos.",
+  "badge": "No sign-up for the preview. No card.",
   "how": {
     "h2": "How the free try works",
     "items": [
@@ -129,5 +129,23 @@
     "note": "AI actions use Claude and, by default, never send your rows, only the instruction and a summary of each column. Paid plans have a 14-day money-back guarantee.",
     "cta": "Start the 14-day trial",
     "ctaNote": "No card needed. The free plan stays after the trial."
+  },
+  "split": {
+    "free": {
+      "title": "Without an account",
+      "items": [
+        "See what is wrong in your file",
+        "Compare the first 20 rows before and after a clean",
+        "Nothing is stored"
+      ]
+    },
+    "account": {
+      "title": "With a free account",
+      "items": [
+        "Clean every row, not just 20",
+        "Download the cleaned file",
+        "Save the steps and re-run them on the next file"
+      ]
+    }
   }
 }
