@@ -25,7 +25,7 @@
       "BigQuery",
       "and more databases"
     ],
-    "tryNote": "No sign-up needed to preview one file. Cleaning and downloading the whole file needs a free account. Your file is not stored.",
+    "tryNote": "No sign-up needed for the first try: see what is wrong and download it cleaned, up to 5,000 rows. Your file is not stored.",
     "privacyLine": "Private Mode is on by default: the AI sees column names and a summary, never your rows.",
     "founder": "Built by Aman Sharma, who has worked as a data analyst at a well-known Indian company.",
     "trial": "Start the 14-day trial",
@@ -361,7 +361,7 @@
     "body": "Free for 14 days with every feature. No card needed.",
     "privacyLine": "Private Mode is on by default: the AI sees column names and a summary, never your rows.",
     "button": "Get Started",
-    "secondary": "Or preview one file with no sign-up"
+    "secondary": "Or clean one file with no sign-up"
   },
   "estimate": {
     "id": "estimate",
@@ -413,7 +413,7 @@
       "\"View SQL\" shows the exact query that will run"
     ],
     "cta": "Try it on your own file",
-    "note": "Previewing one file needs no sign-up. Your file is not stored."
+    "note": "The first try needs no sign-up, and you can download the cleaned file. Your file is not stored."
   },
   "integrations": {
     "h2": "Works with the places your data already lives",

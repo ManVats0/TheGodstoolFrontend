@@ -31,7 +31,7 @@ const ld = [
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Free try: one file, first 20 rows, no account',
+      description: 'Free try: one file, download it cleaned (up to 5,000 rows), no account',
     },
     featureList: [
       'PDF table to rows and columns',
