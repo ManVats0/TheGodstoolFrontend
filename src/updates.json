@@ -119,5 +119,29 @@
     "checked": "A privacy test found it, and the fix is covered by a test. The accuracy page explains it.",
     "link": "https://www.thegodstool.com/accuracy.html",
     "linkLabel": "Read the accuracy page"
+  },
+  {
+    "id": "plan-privacy-summary",
+    "date": "2026-12-16T09:00:00Z",
+    "title": "A short privacy summary at the top of the privacy page",
+    "text": "A few plain lines before the full policy: what the AI sees, what we store, and how to delete your data.",
+    "youCan": "",
+    "status": "planned"
+  },
+  {
+    "id": "plan-real-service-checks",
+    "date": "2026-12-16T09:00:00Z",
+    "title": "Checks against real Google Sheets, BigQuery and Redshift",
+    "text": "So far we test these against stand-ins. We plan to run them against the real services and publish the results on the accuracy page, including anything that fails.",
+    "youCan": "",
+    "status": "planned"
+  },
+  {
+    "id": "plan-more-statements",
+    "date": "2026-12-16T09:00:00Z",
+    "title": "More bank statement layouts tested",
+    "text": "The PDF statement reader is checked row by row against each statement's own balances. We plan to test more layouts and publish which ones pass.",
+    "youCan": "",
+    "status": "planned"
   }
 ]
