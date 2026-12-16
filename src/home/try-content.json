@@ -4,7 +4,7 @@
   "description": "One free try: see what is wrong in a PDF table or CSV and download it cleaned, up to 5,000 rows. No sign-up for that first file. Text PDFs only.",
   "ogTitle": "Free PDF table to CSV and CSV cleaner, no sign-up",
   "h1": "Free PDF table to CSV and CSV cleaner, no sign-up",
-  "answer": "Drop a PDF that has a table in it, or a CSV, on this page. You see the table and a count of what is wrong with it, and you can download it cleaned as a CSV, up to 5,000 rows. Your first try needs no account, and the file is not stored. After that one try, a free account is needed to continue. It reads text PDFs up to 5 MB, not scans or photos.",
+  "answer": "Drop a PDF that has a table in it, or a CSV, on this page. You see the table and a count of what is wrong with it, pick which fixes to apply, and download it cleaned as a CSV, up to 5,000 rows. Your first try needs no account, and the file is not stored. After that one try, a free account is needed to continue. It reads text PDFs up to 5 MB, not scans or photos.",
   "badge": "Your first try: no sign-up, no card.",
   "how": {
     "h2": "How the free try works",
@@ -18,18 +18,18 @@
         "body": "You get the size of the table and a count of problems: blank cells, duplicate rows, empty rows, extra spaces, numbers stored as text and dates in mixed formats."
       },
       {
-        "title": "Compare the first rows",
-        "body": "The first 20 rows are shown before and after a one-click clean: spaces trimmed, empty and duplicate rows removed, numbers made plain, dates written as YYYY-MM-DD."
+        "title": "Choose your fixes and compare",
+        "body": "Tick the fixes you want: trim spaces, remove empty and duplicate rows, plain numbers, dates as YYYY-MM-DD, lowercase text, fill blanks, cap extreme numbers. The first 20 rows are shown before and after, and the preview changes as you tick."
       },
       {
         "title": "Download the cleaned file",
-        "body": "The one-click clean is applied to every row, up to 5,000, and you can download it as a CSV with no account. To go further (plain-English fixes, saved steps, bigger files), start the 14-day trial, buy credits or pick a monthly plan."
+        "body": "Your chosen fixes are applied to every row, up to 5,000, and you can download the result as a CSV with no account. To go further (plain-English fixes with AI, saved steps, bigger files), start the 14-day trial, buy credits or pick a monthly plan."
       }
     ]
   },
   "limits": {
     "h2": "What the free try cannot do",
-    "body": "The on-screen preview shows only the first 20 rows, and the download covers up to 5,000 rows and the first table of a PDF. It cannot read scanned pages or photos, because there is no text in them to read. Table reading is a best effort, and merged cells or unusual layouts can come out wrong, so check the result against your file. The counts are simple checks, not a full analysis. Dates are read day first. The free try is one file per person. The file is read on our server without AI and is not stored. The clean on this page runs in your browser."
+    "body": "The on-screen preview shows only the first 20 rows, and the download covers up to 5,000 rows and the first table of a PDF. It cannot read scanned pages or photos, because there is no text in them to read. Table reading is a best effort, and merged cells or unusual layouts can come out wrong, so check the result against your file. The counts are simple checks, not a full analysis. Dates are read day first. The free try is one file per person. The file is read on our server without AI and is not stored. The fixes on this page run in your browser, use no AI, and are simpler versions of the ones in the app."
   },
   "faq": {
     "h2": "Questions people ask",
@@ -135,15 +135,15 @@
       "title": "Without an account",
       "items": [
         "See what is wrong in your file",
-        "Download it cleaned as a CSV, up to 5,000 rows",
+        "Choose your fixes, preview them and download, up to 5,000 rows",
         "Nothing is stored"
       ]
     },
     "account": {
       "title": "With an account",
       "items": [
-        "Describe fixes in plain English and save the steps",
-        "Re-run them on the next file, or on a schedule",
+        "Describe any fix in plain English with AI",
+        "Save the steps and re-run them on the next file, or on a schedule",
         "Google Sheets, databases and bigger files"
       ]
     }
