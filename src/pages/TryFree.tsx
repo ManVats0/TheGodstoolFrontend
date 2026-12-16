@@ -6,7 +6,7 @@ import tryContent from '../home/try-content.json'
 import { trim, dropEmpty, dedupe, numbers, dates } from './PdfTables'
 import type { Grid } from './PdfTables'
 
-// The free try: one small PDF or CSV, no account. The server reads it, counts what is wrong and returns the first
+// The free try: one small PDF or CSV, no account needed for the preview (cleaning and downloading every row needs one). The server reads it, counts what is wrong and returns the first
 // 20 rows. The cleaning shown here happens in the browser on those 20 rows only. Nothing is stored.
 
 type Prob = { label: string; count: number }
@@ -244,6 +244,28 @@ export default function TryFree() {
         </div>
 
         {!res && !busy && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))',
+              gap: 12,
+              marginTop: 12,
+            }}
+          >
+            {[tryContent.split.free, tryContent.split.account].map(b => (
+              <div key={b.title} style={{ ...card, padding: '12px 16px' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{b.title}</div>
+                <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: muted, fontSize: '0.84rem', lineHeight: 1.6 }}>
+                  {b.items.map(i => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {!res && !busy && (
           <p style={{ color: muted, fontSize: '0.9rem', margin: '12px 0 0', textAlign: 'center' }}>
             No file handy?{' '}
             <button
@@ -342,8 +364,8 @@ export default function TryFree() {
                 }}
               >
                 <span style={{ flex: '1 1 260px', fontSize: '0.9rem' }}>
-                  Showing {res.shown.toLocaleString()} of {res.totalRows.toLocaleString()} rows. Create an account to
-                  clean all of them.
+                  This preview needed no account. It shows {res.shown.toLocaleString()} of{' '}
+                  {res.totalRows.toLocaleString()} rows. To clean and download all of them, create a free account.
                 </span>
                 <button
                   onClick={signUp}
