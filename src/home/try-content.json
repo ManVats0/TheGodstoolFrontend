@@ -1,11 +1,11 @@
 {
   "path": "/try.html",
   "title": "Free PDF Table to CSV and CSV Cleaner, No Sign-up",
-  "description": "Drop a PDF table or CSV, see what is wrong and download it cleaned, up to 5,000 rows. No sign-up, not stored, up to 5 MB. Text PDFs only, not scans.",
+  "description": "One free try: see what is wrong in a PDF table or CSV and download it cleaned, up to 5,000 rows. No sign-up for that first file. Text PDFs only.",
   "ogTitle": "Free PDF table to CSV and CSV cleaner, no sign-up",
   "h1": "Free PDF table to CSV and CSV cleaner, no sign-up",
-  "answer": "Drop a PDF that has a table in it, or a CSV, on this page. You see the table and a count of what is wrong with it, and you can download it cleaned as a CSV, up to 5,000 rows. You do not need an account, and the file is not stored. It reads text PDFs up to 5 MB, not scans or photos.",
-  "badge": "No sign-up. No login. No card.",
+  "answer": "Drop a PDF that has a table in it, or a CSV, on this page. You see the table and a count of what is wrong with it, and you can download it cleaned as a CSV, up to 5,000 rows. Your first try needs no account, and the file is not stored. After that one try, a free account is needed to continue. It reads text PDFs up to 5 MB, not scans or photos.",
+  "badge": "Your first try: no sign-up, no card.",
   "how": {
     "h2": "How the free try works",
     "items": [
@@ -29,14 +29,14 @@
   },
   "limits": {
     "h2": "What the free try cannot do",
-    "body": "The on-screen preview shows only the first 20 rows, and the download covers up to 5,000 rows and the first table of a PDF. It cannot read scanned pages or photos, because there is no text in them to read. Table reading is a best effort, and merged cells or unusual layouts can come out wrong, so check the result against your file. The counts are simple checks, not a full analysis. Dates are read day first. The file is read on our server without AI and is not stored. The clean on this page runs in your browser."
+    "body": "The on-screen preview shows only the first 20 rows, and the download covers up to 5,000 rows and the first table of a PDF. It cannot read scanned pages or photos, because there is no text in them to read. Table reading is a best effort, and merged cells or unusual layouts can come out wrong, so check the result against your file. The counts are simple checks, not a full analysis. Dates are read day first. The free try is one file per person. The file is read on our server without AI and is not stored. The clean on this page runs in your browser."
   },
   "faq": {
     "h2": "Questions people ask",
     "items": [
       {
         "q": "Can I convert a PDF table to CSV for free without signing up?",
-        "a": "Yes. Drop a text-based PDF up to 5 MB and you will see the table, what is wrong with it, and you can download it cleaned as a CSV, up to 5,000 rows, with no account. For plain-English fixes, saved steps, bigger files and Google Sheets or databases you create an account, and the 14-day trial needs no card."
+        "a": "Yes. Drop a text-based PDF up to 5 MB and you will see the table, what is wrong with it, and you can download it cleaned as a CSV, up to 5,000 rows, with no account for your first try. For plain-English fixes, saved steps, bigger files and Google Sheets or databases you create an account, and the 14-day trial needs no card."
       },
       {
         "q": "Is my file stored or sent to an AI?",
@@ -48,7 +48,7 @@
       },
       {
         "q": "How many files can I try?",
-        "a": "Up to 5 tries an hour, with files up to 5 MB. For a PDF the first 10 pages are read, and the first table in them is shown."
+        "a": "One free try per person, with a file up to 5 MB. After that, create a free account to keep going. The sample file does not use up your try. For a PDF the first 10 pages are read, and the first table in them is shown."
       },
       {
         "q": "What problems does it look for?",
