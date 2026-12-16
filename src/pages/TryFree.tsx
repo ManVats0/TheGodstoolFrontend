@@ -54,6 +54,26 @@ const track = (name: string, params?: Record<string, unknown>) => {
   }
 }
 
+// One free try per person. We remember it in the browser (storage and a one-year cookie). A server limit per
+// network address is the backstop for people who clear their browser data.
+const USED_KEY = 'gt_free_try_used'
+function usedBefore(): boolean {
+  try {
+    if (localStorage.getItem(USED_KEY)) return true
+  } catch {
+    /* storage can be blocked */
+  }
+  return /(?:^|;\s*)gt_try=1/.test(document.cookie)
+}
+function markUsed() {
+  try {
+    localStorage.setItem(USED_KEY, String(Date.now()))
+  } catch {
+    /* storage can be blocked */
+  }
+  document.cookie = 'gt_try=1; max-age=31536000; path=/; SameSite=Lax'
+}
+
 function cleanAll(g: Grid): { grid: Grid; notes: string[] } {
   const notes: string[] = []
   let grid = g
@@ -133,8 +153,14 @@ export default function TryFree() {
   const [name, setName] = useState('')
   const [drag, setDrag] = useState(false)
   const [segment, setSegment] = useState('')
+  const [locked, setLocked] = useState(() => usedBefore())
 
-  const run = async (f: File) => {
+  const run = async (f: File, isSample = false) => {
+    if (usedBefore() && !isSample) {
+      setLocked(true)
+      track('try_blocked_used')
+      return
+    }
     if (!/\.(pdf|csv|tsv|txt)$/i.test(f.name) && f.type !== 'application/pdf') {
       setError('The free try reads PDF and CSV files.')
       return
@@ -154,10 +180,16 @@ export default function TryFree() {
       const r = await fetch(`${API_BASE}/api/public/try`, { method: 'POST', body: fd, credentials: 'omit' })
       const j: Ok | Fail = await r.json().catch(() => ({ ok: false, error: `Something went wrong (${r.status}).` }))
       if (!j.ok) {
+        if ((j as Fail).code === 'used') {
+          setLocked(true)
+          track('try_blocked_used', { by: 'server' })
+          return
+        }
         setError(j.error || `Something went wrong (${r.status}).`)
         track('try_failed', { code: (j as Fail).code || r.status })
         return
       }
+      if (!isSample) markUsed() // the sample file does not use up the person's one try
       setRes(j)
       track('try_result', { kind: j.kind, problems: j.problems.total, rows: j.totalRows })
     } catch {
@@ -183,7 +215,7 @@ export default function TryFree() {
     try {
       const r = await fetch('/sample-orders.pdf')
       if (!r.ok) throw new Error('missing')
-      run(new File([await r.blob()], 'sample-orders.pdf', { type: 'application/pdf' }))
+      run(new File([await r.blob()], 'sample-orders.pdf', { type: 'application/pdf' }), true)
     } catch {
       setError('Could not load the sample file. Please try your own file, or reload the page.')
     }
@@ -196,6 +228,65 @@ export default function TryFree() {
     track('try_signup_click', { problems: res?.problems.total ?? 0, segment: segment || 'unanswered' })
     window.location.assign(signInUrl({ register: true, after: '/pdf' }))
   }
+
+  const nextSteps = (title: string, intro: string) => (
+    <div style={{ marginTop: 22 }}>
+      <div style={{ fontWeight: 800, fontSize: '1.1rem' }}>{title}</div>
+      <p style={{ color: muted, lineHeight: 1.6, margin: '4px 0 14px', fontSize: '0.92rem' }}>{intro}</p>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,250px),1fr))',
+          gap: 12,
+        }}
+      >
+        <div style={{ ...card, borderColor: 'rgba(167,139,250,0.55)', background: 'rgba(124,58,237,0.12)' }}>
+          <div style={{ fontWeight: 800 }}>Sign up free</div>
+          <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>14 days, no card needed</div>
+          <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
+            Every feature unlocked: Google Sheets, databases, saved pipelines and PDF to data. Then the free plan stays.
+          </div>
+          <button
+            onClick={signUp}
+            style={{
+              background: grad,
+              border: 'none',
+              color: 'white',
+              borderRadius: 10,
+              padding: '10px 16px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              fontSize: '0.9rem',
+            }}
+          >
+            Start the 14-day trial
+          </button>
+        </div>
+        <div style={card}>
+          <div style={{ fontWeight: 800 }}>Buy credits</div>
+          <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>No subscription</div>
+          <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
+            About $0.03 for one AI action, from a $2 top-up. Credits never expire, so they suit occasional jobs.
+          </div>
+          <a href="/pricing" onClick={() => track('try_credits_click')} style={planLink}>
+            See credits
+          </a>
+        </div>
+        <div style={card}>
+          <div style={{ fontWeight: 800 }}>Monthly plan</div>
+          <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>From $19 a month</div>
+          <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
+            Every data source on every plan, with more AI actions a day on higher plans. 14-day money-back guarantee.
+          </div>
+          <a href="/pricing" onClick={() => track('try_pricing_click')} style={planLink}>
+            See plans
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+
+  const showDrop = !locked && !(res && usedBefore())
 
   return (
     <div
@@ -230,106 +321,137 @@ export default function TryFree() {
         <h1 style={{ fontSize: 'clamp(1.6rem,4vw,2.3rem)', fontWeight: 800, margin: '12px 0 8px' }}>{tryContent.h1}</h1>
         <p style={{ color: muted, lineHeight: 1.6, maxWidth: 720, margin: '0 0 20px' }}>{tryContent.answer}</p>
 
-        <div
-          onDragOver={e => {
-            e.preventDefault()
-            setDrag(true)
-          }}
-          onDragLeave={() => setDrag(false)}
-          onDrop={e => {
-            e.preventDefault()
-            setDrag(false)
-            const f = e.dataTransfer.files?.[0]
-            if (f) run(f)
-          }}
-          onClick={() => fileRef.current?.click()}
-          style={{
-            ...card,
-            borderStyle: 'dashed',
-            borderColor: drag ? '#a78bfa' : 'rgba(255,255,255,0.22)',
-            textAlign: 'center',
-            cursor: 'pointer',
-            padding: res ? 14 : 40,
-          }}
-        >
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/pdf,.pdf,.csv,.tsv,.txt,text/csv"
-            style={{ display: 'none' }}
-            onChange={e => {
-              const f = e.target.files?.[0]
-              if (f) run(f)
-              e.target.value = ''
+        {locked && (
+          <div
+            style={{
+              ...card,
+              marginTop: 8,
+              borderColor: 'rgba(251,191,36,0.5)',
+              background: 'rgba(251,191,36,0.07)',
             }}
-          />
-          {busy ? (
-            <div style={{ color: '#c4b5fd', fontWeight: 600 }}>Reading {name}…</div>
-          ) : (
-            <div>
-              <div style={{ fontWeight: 700 }}>
-                {res ? `Read ${name}. Drop another file to try again` : 'Drop a PDF or CSV here, or click to choose'}
-              </div>
-              {!res && (
-                <div style={{ color: muted, fontSize: '0.84rem', marginTop: 6 }}>
-                  Up to 5 MB and the first 10 PDF pages. 5 tries an hour. Not stored. PDFs are read without AI.
+          >
+            <div style={{ fontWeight: 800, fontSize: '1.15rem' }}>You have used your free try</div>
+            <p style={{ color: muted, lineHeight: 1.6, margin: '6px 0 0', fontSize: '0.92rem' }}>
+              The first file needs no account. To keep going, create a free account. It takes a minute, and the 14-day
+              trial needs no card.
+            </p>
+          </div>
+        )}
+        {locked &&
+          nextSteps(
+            'Pick how you want to continue',
+            'Sign up first. You can buy credits or a plan later, from inside the app.'
+          )}
+
+        {showDrop && (
+          <>
+            <div
+              onDragOver={e => {
+                e.preventDefault()
+                setDrag(true)
+              }}
+              onDragLeave={() => setDrag(false)}
+              onDrop={e => {
+                e.preventDefault()
+                setDrag(false)
+                const f = e.dataTransfer.files?.[0]
+                if (f) run(f)
+              }}
+              onClick={() => fileRef.current?.click()}
+              style={{
+                ...card,
+                borderStyle: 'dashed',
+                borderColor: drag ? '#a78bfa' : 'rgba(255,255,255,0.22)',
+                textAlign: 'center',
+                cursor: 'pointer',
+                padding: res ? 14 : 40,
+              }}
+            >
+              <input
+                ref={fileRef}
+                type="file"
+                accept="application/pdf,.pdf,.csv,.tsv,.txt,text/csv"
+                style={{ display: 'none' }}
+                onChange={e => {
+                  const f = e.target.files?.[0]
+                  if (f) run(f)
+                  e.target.value = ''
+                }}
+              />
+              {busy ? (
+                <div style={{ color: '#c4b5fd', fontWeight: 600 }}>Reading {name}…</div>
+              ) : (
+                <div>
+                  <div style={{ fontWeight: 700 }}>
+                    {res
+                      ? `Read ${name}. Drop another file to try again`
+                      : 'Drop a PDF or CSV here, or click to choose'}
+                  </div>
+                  {!res && (
+                    <div style={{ color: muted, fontSize: '0.84rem', marginTop: 6 }}>
+                      Up to 5 MB and the first 10 PDF pages. One free try per person. Not stored. PDFs are read without
+                      AI.
+                    </div>
+                  )}
                 </div>
               )}
             </div>
-          )}
-        </div>
 
-        {!res && !busy && (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))',
-              gap: 12,
-              marginTop: 12,
-            }}
-          >
-            {[tryContent.split.free, tryContent.split.account].map(b => (
-              <div key={b.title} style={{ ...card, padding: '12px 16px' }}>
-                <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{b.title}</div>
-                <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: muted, fontSize: '0.84rem', lineHeight: 1.6 }}>
-                  {b.items.map(i => (
-                    <li key={i}>{i}</li>
-                  ))}
-                </ul>
+            {!res && !busy && (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))',
+                  gap: 12,
+                  marginTop: 12,
+                }}
+              >
+                {[tryContent.split.free, tryContent.split.account].map(b => (
+                  <div key={b.title} style={{ ...card, padding: '12px 16px' }}>
+                    <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{b.title}</div>
+                    <ul
+                      style={{ margin: '6px 0 0', paddingLeft: 18, color: muted, fontSize: '0.84rem', lineHeight: 1.6 }}
+                    >
+                      {b.items.map(i => (
+                        <li key={i}>{i}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        )}
+            )}
 
-        {!res && !busy && (
-          <p style={{ color: muted, fontSize: '0.9rem', margin: '12px 0 0', textAlign: 'center' }}>
-            No file handy?{' '}
-            <button
-              onClick={useSample}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#c4b5fd',
-                fontWeight: 700,
-                textDecoration: 'underline',
-                cursor: 'pointer',
-                font: 'inherit',
-                padding: 0,
-              }}
-            >
-              Try it on a sample PDF
-            </button>{' '}
-            (made-up orders with a few problems in it), or{' '}
-            <a
-              href="/sample-orders.pdf"
-              download
-              onClick={() => track('try_sample_download')}
-              style={{ color: '#c4b5fd' }}
-            >
-              download the sample
-            </a>
-            .
-          </p>
+            {!res && !busy && (
+              <p style={{ color: muted, fontSize: '0.9rem', margin: '12px 0 0', textAlign: 'center' }}>
+                No file handy?{' '}
+                <button
+                  onClick={useSample}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#c4b5fd',
+                    fontWeight: 700,
+                    textDecoration: 'underline',
+                    cursor: 'pointer',
+                    font: 'inherit',
+                    padding: 0,
+                  }}
+                >
+                  Try it on a sample PDF
+                </button>{' '}
+                (made-up orders with a few problems in it), or{' '}
+                <a
+                  href="/sample-orders.pdf"
+                  download
+                  onClick={() => track('try_sample_download')}
+                  style={{ color: '#c4b5fd' }}
+                >
+                  download the sample
+                </a>
+                .
+              </p>
+            )}
+          </>
         )}
 
         {error && (
@@ -399,6 +521,9 @@ export default function TryFree() {
                 {res.fullTruncated
                   ? `Free, no account. Your file has ${res.totalRows.toLocaleString()} rows. The free download has the first ${fullCount.toLocaleString()}.`
                   : `Free, no account. All ${fullCount.toLocaleString()} rows, cleaned in your browser.`}
+                {usedBefore()
+                  ? ' This was your free try, so download it now. If you leave or reload, the next upload asks you to sign up.'
+                  : ''}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <button
@@ -495,66 +620,10 @@ export default function TryFree() {
               </div>
             </div>
 
-            <div style={{ marginTop: 22 }}>
-              <div style={{ fontWeight: 800, fontSize: '1.1rem' }}>Want to go further than a one-click clean?</div>
-              <p style={{ color: muted, lineHeight: 1.6, margin: '4px 0 14px', fontSize: '0.92rem' }}>
-                An account lets you describe fixes in plain English, save the steps and run them again on the next file.
-              </p>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,250px),1fr))',
-                  gap: 12,
-                }}
-              >
-                <div style={{ ...card, borderColor: 'rgba(167,139,250,0.55)', background: 'rgba(124,58,237,0.12)' }}>
-                  <div style={{ fontWeight: 800 }}>Sign up free</div>
-                  <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>
-                    14 days, no card needed
-                  </div>
-                  <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
-                    Every feature unlocked: Google Sheets, databases, saved pipelines and PDF to data. Then the free
-                    plan stays.
-                  </div>
-                  <button
-                    onClick={signUp}
-                    style={{
-                      background: grad,
-                      border: 'none',
-                      color: 'white',
-                      borderRadius: 10,
-                      padding: '10px 16px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      fontSize: '0.9rem',
-                    }}
-                  >
-                    Start the 14-day trial
-                  </button>
-                </div>
-                <div style={card}>
-                  <div style={{ fontWeight: 800 }}>Buy credits</div>
-                  <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>No subscription</div>
-                  <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
-                    About $0.03 for one AI action, from a $2 top-up. Credits never expire, so they suit occasional jobs.
-                  </div>
-                  <a href="/pricing" onClick={() => track('try_credits_click')} style={planLink}>
-                    See credits
-                  </a>
-                </div>
-                <div style={card}>
-                  <div style={{ fontWeight: 800 }}>Monthly plan</div>
-                  <div style={{ color: '#c4b5fd', fontSize: '0.8rem', margin: '2px 0 8px' }}>From $19 a month</div>
-                  <div style={{ color: muted, fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 12 }}>
-                    Every data source on every plan, with more AI actions a day on higher plans. 14-day money-back
-                    guarantee.
-                  </div>
-                  <a href="/pricing" onClick={() => track('try_pricing_click')} style={planLink}>
-                    See plans
-                  </a>
-                </div>
-              </div>
-            </div>
+            {nextSteps(
+              'Want to go further than a one-click clean?',
+              'An account lets you describe fixes in plain English, save the steps and run them again on the next file.'
+            )}
           </>
         )}
 
