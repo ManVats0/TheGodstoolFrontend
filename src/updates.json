@@ -153,5 +153,15 @@
     "checked": "Tested with pretend server answers on a phone-size screen (a small file and a 7,000-row file) and 7 checks on the server side. Not yet tried with a real file on the live site.",
     "link": "/try.html",
     "linkLabel": "Open the free try"
+  },
+  {
+    "id": "pr-103",
+    "date": "2026-12-16T08:18:44Z",
+    "title": "AI inputs now say what an AI action costs",
+    "text": "Under the AI box on Analyse and Flow, a short line now says each AI action uses one of your plan's daily actions and then 1 credit, shows your credits, and links to top up or see plans.",
+    "youCan": "Check your credits before you ask the AI, and top up from the link.",
+    "checked": "The build passes. Not yet looked at with a signed-in account on the live site.",
+    "link": "/pricing",
+    "linkLabel": "See plans and credits"
   }
 ]
