@@ -409,7 +409,6 @@ async function googleSignInInTab(tab: Window | null): Promise<string | null> {
   }
   return new Promise(resolve => {
     let done = false
-    let closedAt = 0
     const started = Date.now()
     const finish = (sid: string | null) => {
       if (done) return
@@ -432,7 +431,6 @@ async function googleSignInInTab(tab: Window | null): Promise<string | null> {
       }
       if (!closed) return
       // The sign-in tab closes itself when Google is done. Check once it is gone.
-      if (!closedAt) closedAt = Date.now()
       try {
         const sid = data.session_id || ''
         const st = await fetch(`${API_BASE}/api/auth/google/check`, {
@@ -443,7 +441,7 @@ async function googleSignInInTab(tab: Window | null): Promise<string | null> {
       } catch {
         /* try again on the next tick */
       }
-      if (Date.now() - closedAt > 6000) finish(null)
+      // Some browsers report a Google tab as closed while the person is still signing in, so keep checking until the time limit.
     }, 1200)
   })
 }
