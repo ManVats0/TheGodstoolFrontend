@@ -25,5 +25,123 @@
     "youCan": "Ask it how a feature works, or open the full documentation.",
     "link": "/docs",
     "linkLabel": "Open the documentation"
+  },
+  {
+    "id": "looker-signin-in-place",
+    "date": "2026-12-16T09:00:00Z",
+    "title": "Looker Studio asks you to sign in with Google on the spot",
+    "text": "The Visualise with Looker Studio button used to tell you to go to Sources and connect Google first. Now it opens Google sign-in right there, then makes your sheet and opens Looker Studio.",
+    "youCan": "Tap Visualise on any Analyse result. If Google needs you to sign in, do it in the tab that opens.",
+    "checked": "We tested the sign-in steps with a simulated browser (4 cases: success, tab closed and signed in, tab closed and not signed in, no sign-in link). A click test with real Google is still to be done.",
+    "link": "/analysis",
+    "linkLabel": "Open Analyse"
+  },
+  {
+    "id": "privacy-update",
+    "date": "2026-12-15T09:00:00Z",
+    "title": "Privacy policy brought up to date",
+    "text": "The policy now covers teams and shared sources, Looker Studio and new Google Sheets, the Google permissions we ask for, Analytics, download links, how long we keep data, and security details.",
+    "youCan": "Read the policy and tell us if anything is unclear.",
+    "checked": "Checked against what the app does today. It is a plain-language description, not a legal certification.",
+    "link": "https://www.thegodstool.com/privacy.html",
+    "linkLabel": "Read the privacy policy"
+  },
+  {
+    "id": "team-access-checks",
+    "date": "2026-12-13T09:00:00Z",
+    "title": "Team access tested, and four gaps closed",
+    "text": "We tested owners, admins, stewards, editors, viewers and outsiders on shared and restricted sources. We fixed: download files now get unguessable names, role changes and removals show the real error, and saved database and cloud sources respect your plan after it ends.",
+    "youCan": "If you run a team, check Team settings and your roles.",
+    "checked": "122 team access checks and 15 plan and seat checks pass, on a test copy of the app with no real Google or customer data.",
+    "link": "/team",
+    "linkLabel": "Open Team settings"
+  },
+  {
+    "id": "bigquery-requirements",
+    "date": "2026-12-13T09:00:00Z",
+    "title": "BigQuery sources: a missing piece added",
+    "text": "BigQuery needs two extra libraries that were missing on the server. They are now installed.",
+    "youCan": "If a BigQuery source failed before, try it again.",
+    "checked": "32 checks for Google Sheets, BigQuery and Redshift pass against stand-ins that imitate them. Real BigQuery and Redshift are not yet tested by us."
+  },
+  {
+    "id": "looker-analyse",
+    "date": "2026-12-10T09:00:00Z",
+    "title": "Visualise with Looker Studio on the Analyse page",
+    "text": "Before or after cleaning, you can send your data to a new Google Sheet and open it in Looker Studio in one tap.",
+    "youCan": "Open Analyse and use the Visualise card.",
+    "checked": "The sheet maker and Analyse were tested on all 8 source types with test data.",
+    "link": "/analysis",
+    "linkLabel": "Open Analyse"
+  },
+  {
+    "id": "analyse-no-leak",
+    "date": "2026-12-10T09:00:00Z",
+    "title": "Analyse never shows another person's upload",
+    "text": "If you asked Analyse for a source name that did not exist, it could return the newest upload of someone else. It now returns nothing.",
+    "youCan": "Nothing to do. Your files were not reachable by name guessing in normal use.",
+    "checked": "A test now covers this case."
+  },
+  {
+    "id": "sheets-server-runs",
+    "date": "2026-12-09T09:00:00Z",
+    "title": "Google Sheets destinations work with Run on Server and schedules",
+    "text": "A Google Sheet used as a pipeline destination is now linked as a connection, so server runs and schedules can write to it. Flow also has an Open in Looker Studio button after a run that wrote to Sheets.",
+    "youCan": "Pick a Google Sheet as the destination and schedule it.",
+    "checked": "Tested with a stand-in for Google Sheets. A real Google run is still to be done by us.",
+    "link": "/flow",
+    "linkLabel": "Open Flow"
+  },
+  {
+    "id": "faster-dates",
+    "date": "2026-12-08T09:00:00Z",
+    "title": "Date fixing is faster, and the SQL step is locked down",
+    "text": "Fixing dates skips text columns that cannot be dates, about 12 times faster on 500,000 rows. The SQL step can no longer read server files, and a failed cleaning step now stops the run.",
+    "youCan": "Run your date-heavy files again.",
+    "checked": "Output is checked to be the same as before. 56 end to end checks pass."
+  },
+  {
+    "id": "safer-writes",
+    "date": "2026-12-05T09:00:00Z",
+    "title": "Safer writes to Google Sheets and databases",
+    "text": "Writing to a Sheet keeps extra columns, names blank headings and keeps a copy of a tab before the first overwrite. Database writes happen in one transaction. Redshift numbers are sent as numbers. Warnings now appear when a REST API or S3 file loaded only partly.",
+    "youCan": "If you see a partial load warning, check the source limit.",
+    "checked": "Round trip tests for every source type pass. Our accuracy page lists the results.",
+    "link": "https://www.thegodstool.com/accuracy.html",
+    "linkLabel": "See accuracy results"
+  },
+  {
+    "id": "private-mode-fix",
+    "date": "2026-12-05T09:00:00Z",
+    "title": "Private mode no longer leaks non-English letters",
+    "text": "Non-English letters and first rows without headers could reach the AI summary. They are now masked, and data-like column names are hidden.",
+    "youCan": "Nothing to do. Private mode still sends the AI only your instruction, column names and a structure summary.",
+    "checked": "A privacy test found it, and the fix is covered by a test. The accuracy page explains it.",
+    "link": "https://www.thegodstool.com/accuracy.html",
+    "linkLabel": "Read the accuracy page"
+  },
+  {
+    "id": "plan-privacy-summary",
+    "date": "2026-12-16T09:00:00Z",
+    "title": "A short privacy summary at the top of the privacy page",
+    "text": "A few plain lines before the full policy: what the AI sees, what we store, and how to delete your data.",
+    "youCan": "",
+    "status": "planned"
+  },
+  {
+    "id": "plan-real-service-checks",
+    "date": "2026-12-16T09:00:00Z",
+    "title": "Checks against real Google Sheets, BigQuery and Redshift",
+    "text": "So far we test these against stand-ins. We plan to run them against the real services and publish the results on the accuracy page, including anything that fails.",
+    "youCan": "",
+    "status": "planned"
+  },
+  {
+    "id": "plan-more-statements",
+    "date": "2026-12-16T09:00:00Z",
+    "title": "More bank statement layouts tested",
+    "text": "The PDF statement reader is checked row by row against each statement's own balances. We plan to test more layouts and publish which ones pass.",
+    "youCan": "",
+    "status": "planned"
   }
 ]
