@@ -143,15 +143,5 @@
     "text": "The PDF statement reader is checked row by row against each statement's own balances. We plan to test more layouts and publish which ones pass.",
     "youCan": "",
     "status": "planned"
-  },
-  {
-    "id": "pr-101",
-    "date": "2026-12-16T07:30:40Z",
-    "title": "The free try now says clearly what needs no account",
-    "text": "The try page and homepage now say you can preview your file without signing up, and that cleaning and downloading every row needs a free account.",
-    "youCan": "Drop a file on the try page and see what is wrong, with no account.",
-    "checked": "Checked on a phone-size screen before and after an upload, using a pretend upload result. Not yet checked with a real file on the live site.",
-    "link": "/try.html",
-    "linkLabel": "Open the free try"
   }
 ]
