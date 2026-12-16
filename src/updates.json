@@ -163,5 +163,15 @@
     "checked": "The build passes. Not yet looked at with a signed-in account on the live site.",
     "link": "/pricing",
     "linkLabel": "See plans and credits"
+  },
+  {
+    "id": "pr-104",
+    "date": "2026-12-16T08:26:37Z",
+    "title": "The free try is one file per person",
+    "text": "You can try one file free with no sign-up. After that, the try page asks you to create a free account and shows the 14-day trial, credits and monthly plans.",
+    "youCan": "Use your free try now, and download the cleaned file before you leave the page.",
+    "checked": "Tested with a pretend server on a phone-size screen. Someone who clears their browser data can try once more, and a limit per network address on our server stops repeated use. Not yet tried on the live site.",
+    "link": "/try.html",
+    "linkLabel": "Open the free try"
   }
 ]
