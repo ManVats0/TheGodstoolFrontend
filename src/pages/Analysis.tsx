@@ -388,6 +388,60 @@ function SaveToSourceButton({
 
 // Sends a copy of the data to a NEW Google Sheet in the user's own Google account,
 // then opens Looker Studio on it. Free for the user. Never touches an existing sheet.
+// The loading screen for Analyse. Shown from the first moment a source is chosen, so the page is never blank.
+// The words change with time because big files and databases really can take a while, and a still screen
+// looks like a frozen app.
+function AnalyseLoading({ source, waiting }: { source: string; waiting?: string }) {
+  const [sec, setSec] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setSec(s => s + 1), 1000)
+    return () => clearInterval(t)
+  }, [])
+  const stage =
+    waiting ||
+    (sec < 3
+      ? 'Reading your data'
+      : sec < 8
+        ? 'Checking for duplicates, blanks and mixed formats'
+        : sec < 20
+          ? 'Looking for outliers and patterns'
+          : 'Still working. Large files and databases take longer. You can leave this page open.')
+  return (
+    <div
+      className="p-8 max-w-5xl mx-auto flex items-center justify-center"
+      style={{ minHeight: '60vh' }}
+      role="status"
+      aria-live="polite"
+    >
+      <div className="text-center">
+        <div
+          className="w-16 h-16 rounded-2xl mx-auto mb-6 flex items-center justify-center animate-spin"
+          style={{ background: 'linear-gradient(135deg, #7c3aed, #2563eb)' }}
+        >
+          <svg width="24" height="24" fill="none" stroke="white" strokeWidth="2.5" viewBox="0 0 24 24">
+            <path d="M3 3v18h18" />
+            <path d="M7 16l4-4 4 4 4-8" />
+          </svg>
+        </div>
+        <p className="text-white font-bold text-xl mb-2">Analyzing your data...</p>
+        {source && (
+          <p className="text-sm" style={{ color: 'rgba(255,255,255,0.35)' }}>
+            Source: <span style={{ color: '#a78bfa' }}>{source}</span>
+          </p>
+        )}
+        <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.55)' }}>
+          {stage}
+        </p>
+        {sec >= 3 && (
+          <p className="text-xs mt-3" style={{ color: 'rgba(255,255,255,0.3)' }}>
+            {sec} seconds
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}
+
 // Google sign-in for the Looker card, done right here: the tab we opened on the tap shows Google's page, and when
 // the person finishes we carry on. Returns the Google session id, or null if they closed it or it timed out.
 async function googleSignInInTab(tab: Window | null): Promise<string | null> {
@@ -2789,6 +2843,11 @@ export default function Analysis() {
     formData.append('alert_schema', String(alertConditions.schema))
     formData.append('alert_anomalies', String(alertConditions.anomalies))
     formData.append('alert_flow', String(alertConditions.flow))
+    // Ask for the previous result at the same time as the analysis, not after it. It is only used to show what
+    // changed since last time, and waiting for it one step later added a whole round trip to every analysis.
+    const prevPromise = fetchPreviousAnalysisResult(sourceObj2 ? sourceKeyOf(sourceObj2) : activeSourceName).catch(
+      () => null
+    )
     try {
       const res = await fetch(`${API_BASE}/api/analyze`, {
         method: 'POST',
@@ -2817,8 +2876,7 @@ export default function Analysis() {
       // machine); fall back to this browser's local cache if the backend
       // has nothing yet (first run, or not logged in).
       try {
-        const sourceKeyForPrev = sourceObj2 ? sourceKeyOf(sourceObj2) : activeSourceName
-        const backendPrev = await fetchPreviousAnalysisResult(sourceKeyForPrev)
+        const backendPrev = await prevPromise
         let prevData = backendPrev
         if (!prevData) {
           const prevRaw = localStorage.getItem(`analysis_cache_${activeSourceName}`)
@@ -3248,34 +3306,7 @@ export default function Analysis() {
     )
   }
 
-  if (analyzing) {
-    return (
-      <div className="p-8 max-w-5xl mx-auto flex items-center justify-center" style={{ minHeight: '60vh' }}>
-        <div className="text-center">
-          <div
-            className="w-16 h-16 rounded-2xl mx-auto mb-6 flex items-center justify-center animate-spin"
-            style={{ background: 'linear-gradient(135deg, #7c3aed, #2563eb)' }}
-          >
-            <svg width="24" height="24" fill="none" stroke="white" strokeWidth="2.5" viewBox="0 0 24 24">
-              <path d="M3 3v18h18" />
-              <path d="M7 16l4-4 4 4 4-8" />
-            </svg>
-          </div>
-          <p className="text-white font-bold text-xl mb-2">Analyzing your data...</p>
-          <p className="text-sm" style={{ color: 'rgba(255,255,255,0.35)' }}>
-            {activeSourceName && (
-              <span>
-                Source: <span style={{ color: '#a78bfa' }}>{activeSourceName}</span>
-              </span>
-            )}
-          </p>
-          <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.35)' }}>
-            Detecting issues, outliers, and patterns
-          </p>
-        </div>
-      </div>
-    )
-  }
+  if (analyzing) return <AnalyseLoading source={activeSourceName} />
 
   if (analysisTab === 'success' && result && result.original_shape && result.cleaned_shape) {
     const previewData = result.preview_data || []
@@ -3492,7 +3523,9 @@ export default function Analysis() {
         </div>
       )
     }
-    return null
+    // A source is chosen but the analysis has not started or returned yet (checking permissions, getting
+    // ready). Show the loading screen instead of an empty page.
+    return <AnalyseLoading source={activeSourceName} waiting={permsLoading ? 'Checking your access' : undefined} />
   }
 
   const info = analysis.dataset_info || {}

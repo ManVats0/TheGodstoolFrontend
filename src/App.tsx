@@ -1751,7 +1751,11 @@ export default function App() {
         )}
       </div>
     )
-  if (entered && userPlan === 'none' && (!freeAck || freeAck !== (localStorage.getItem('datapro_email') || '').toLowerCase()))
+  if (
+    entered &&
+    userPlan === 'none' &&
+    (!freeAck || freeAck !== (localStorage.getItem('datapro_email') || '').toLowerCase())
+  )
     return (
       <div
         style={{
@@ -2046,7 +2050,28 @@ export default function App() {
 
         <Suspense
           fallback={
-            <div style={{ padding: 40, color: 'rgba(255,255,255,0.5)', fontFamily: 'Inter, sans-serif' }}>
+            <div
+              role="status"
+              style={{
+                padding: 40,
+                color: 'rgba(255,255,255,0.55)',
+                fontFamily: 'Inter, sans-serif',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+              }}
+            >
+              <span
+                className="animate-spin"
+                style={{
+                  width: 18,
+                  height: 18,
+                  borderRadius: '50%',
+                  border: '2px solid rgba(167,139,250,0.3)',
+                  borderTopColor: '#a78bfa',
+                  display: 'inline-block',
+                }}
+              />
               Loading...
             </div>
           }
