@@ -25,9 +25,11 @@ async function fetchOrg(): Promise<OrgInfo | null> {
   const token = localStorage.getItem('datapro_token') || ''
   if (!token) return null
   try {
+    // A request that never answers used to leave pages waiting for ever. After 12 seconds give up and let the retry run.
     const res = await fetch(`${API_BASE}/api/org`, {
       credentials: 'include',
       headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(12000),
     })
     if (!res.ok) return null
     const data = await res.json()
