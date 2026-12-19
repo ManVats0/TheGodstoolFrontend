@@ -183,5 +183,15 @@
     "checked": "8 checks on the new fixes and a phone-size browser test with a pretend server. These are simpler browser versions of the app's fixes. Not yet tried on the live site.",
     "link": "/try.html",
     "linkLabel": "Open the free try"
+  },
+  {
+    "id": "pr-106",
+    "date": "2026-12-19T08:00:17Z",
+    "title": "Analyse shows a loading screen right away",
+    "text": "The Analyse page no longer sits blank while it gets ready. A loading screen appears at once, tells you what it is doing, and shows how many seconds have passed. The analysis also asks for your previous result at the same time, which saves a little time.",
+    "youCan": "Open Analyse and see progress straight away.",
+    "checked": "The build passes and the server was timed on test files (0.2 to 0.8 seconds). Not yet seen on the live site with a real signed-in account, so tell us if a long wait remains.",
+    "link": "/analysis",
+    "linkLabel": "Open Analyse"
   }
 ]
