@@ -193,5 +193,15 @@
     "checked": "The build passes and the server was timed on test files (0.2 to 0.8 seconds). Not yet seen on the live site with a real signed-in account, so tell us if a long wait remains.",
     "link": "/analysis",
     "linkLabel": "Open Analyse"
+  },
+  {
+    "id": "pr-107",
+    "date": "2026-12-19T08:30:48Z",
+    "title": "Faster first try, with a sample file",
+    "text": "The home page and the free try page are shorter and easier on a phone. A new \"Try a sample\" button runs the free try on a made-up file, so you can see the result before using your own.",
+    "youCan": "Tap \"No file? Try a sample\" on the home page to see the cleaning on a sample file in one tap. It does not use your free try.",
+    "checked": "Looked at both pages at phone size and ran the sample button end to end on a test build.",
+    "link": "/try.html?sample=1",
+    "linkLabel": "Improved"
   }
 ]
