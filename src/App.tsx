@@ -1260,8 +1260,8 @@ export default function App() {
                       fontWeight: 600,
                     }}
                     onClick={() => {
-                      track('hero_cta_click', { cta: 'watch_demo' })
-                      document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })
+                      track('hero_cta_click', { cta: 'try_sample' })
+                      window.location.assign('/try.html?sample=1')
                     }}
                   >
                     {content.hero.secondary}

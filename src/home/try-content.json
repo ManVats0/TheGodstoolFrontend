@@ -6,6 +6,7 @@
   "h1": "Free PDF table to CSV and CSV cleaner, no sign-up",
   "answer": "Drop a PDF that has a table in it, or a CSV, on this page. You see the table and a count of what is wrong with it, pick which fixes to apply, and download it cleaned as a CSV, up to 5,000 rows. Your first try needs no account, and the file is not stored. After that one try, a free account is needed to continue. It reads text PDFs up to 5 MB, not scans or photos.",
   "badge": "Your first try: no sign-up, no card.",
+  "short": "Upload a PDF table or a CSV. See what is wrong, pick the fixes, and download it cleaned. No account needed for your first file.",
   "how": {
     "h2": "How the free try works",
     "items": [
