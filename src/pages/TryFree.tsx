@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { API_BASE } from '../config'
 import { signInUrl } from '../hosts'
@@ -268,6 +268,15 @@ export default function TryFree() {
       setError('Could not load the sample file. Please try your own file, or reload the page.')
     }
   }
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (new URLSearchParams(window.location.search).get('sample') !== '1') return
+    if (usedBefore()) return
+    window.history.replaceState(null, '', window.location.pathname)
+    useSample()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const touch = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
   const pickSegment = (s: string) => {
     setSegment(s)
     track('try_segment', { segment: s })
@@ -367,7 +376,7 @@ export default function TryFree() {
           </span>
         </div>
         <h1 style={{ fontSize: 'clamp(1.6rem,4vw,2.3rem)', fontWeight: 800, margin: '12px 0 8px' }}>{tryContent.h1}</h1>
-        <p style={{ color: muted, lineHeight: 1.6, maxWidth: 720, margin: '0 0 20px' }}>{tryContent.answer}</p>
+        <p style={{ color: muted, lineHeight: 1.6, maxWidth: 720, margin: '0 0 20px' }}>{tryContent.short}</p>
 
         {locked && (
           <div
@@ -433,17 +442,52 @@ export default function TryFree() {
                   <div style={{ fontWeight: 700 }}>
                     {res
                       ? `Read ${name}. Drop another file to try again`
-                      : 'Drop a PDF or CSV here, or click to choose'}
+                      : touch
+                        ? 'Tap to choose a PDF or CSV'
+                        : 'Drop a PDF or CSV here, or click to choose'}
                   </div>
                   {!res && (
                     <div style={{ color: muted, fontSize: '0.84rem', marginTop: 6 }}>
-                      Up to 5 MB and the first 10 PDF pages. One free try per person. Not stored. PDFs are read without
-                      AI.
+                      Up to 5 MB. One free try per person. Not stored.
                     </div>
                   )}
                 </div>
               )}
             </div>
+
+            {!res && !busy && (
+              <div style={{ textAlign: 'center', marginTop: 12 }}>
+                <button
+                  onClick={useSample}
+                  style={{
+                    background: 'rgba(167,139,250,0.14)',
+                    border: '1px solid rgba(167,139,250,0.5)',
+                    color: '#ddd6fe',
+                    fontWeight: 700,
+                    borderRadius: 10,
+                    padding: '12px 20px',
+                    cursor: 'pointer',
+                    font: 'inherit',
+                    width: '100%',
+                    maxWidth: 420,
+                  }}
+                >
+                  No file handy? Try a sample
+                </button>
+                <p style={{ color: muted, fontSize: '0.82rem', margin: '8px 0 0' }}>
+                  Made-up orders with a few problems in them. It does not use your free try.{' '}
+                  <a
+                    href="/sample-orders.pdf"
+                    download
+                    onClick={() => track('try_sample_download')}
+                    style={{ color: '#c4b5fd' }}
+                  >
+                    Download the sample
+                  </a>
+                  .
+                </p>
+              </div>
+            )}
 
             {!res && !busy && (
               <div
@@ -470,35 +514,11 @@ export default function TryFree() {
             )}
 
             {!res && !busy && (
-              <p style={{ color: muted, fontSize: '0.9rem', margin: '12px 0 0', textAlign: 'center' }}>
-                No file handy?{' '}
-                <button
-                  onClick={useSample}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#c4b5fd',
-                    fontWeight: 700,
-                    textDecoration: 'underline',
-                    cursor: 'pointer',
-                    font: 'inherit',
-                    padding: 0,
-                  }}
-                >
-                  Try it on a sample PDF
-                </button>{' '}
-                (made-up orders with a few problems in it), or{' '}
-                <a
-                  href="/sample-orders.pdf"
-                  download
-                  onClick={() => track('try_sample_download')}
-                  style={{ color: '#c4b5fd' }}
-                >
-                  download the sample
-                </a>
-                .
+              <p style={{ color: muted, fontSize: '0.84rem', lineHeight: 1.6, maxWidth: 720, margin: '14px 0 0' }}>
+                {tryContent.answer}
               </p>
             )}
+
           </>
         )}
 
