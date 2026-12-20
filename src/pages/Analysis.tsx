@@ -267,7 +267,8 @@ function UseInPipelineButton({
           <button style={choice} disabled={busy} onClick={() => go('source')}>
             <strong>As the source</strong>
             <div style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12 }}>
-              Start from this cleaned data and add more steps.
+              Start from this cleaned data and add more steps. A copy of the file is saved in your workspace. You can
+              delete it in Sources.
             </div>
           </button>
           <button style={choice} disabled={busy} onClick={() => go('dest')}>
