@@ -3223,6 +3223,31 @@ export default function Flow() {
     }
   }, [selectedSourceId, activeSource?.name, destinationEdited])
 
+  // Handoff from the Analyse page ("Use in pipeline"): the cleaned file becomes the source,
+  // or the pipeline output name. Read once, then cleared.
+  const [handoffNote, setHandoffNote] = useState('')
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('gt_pipeline_handoff')
+      if (!raw) return
+      sessionStorage.removeItem('gt_pipeline_handoff')
+      const h = JSON.parse(raw)
+      if (h.role === 'source' && sources.some(s => s.name === h.name)) {
+        setSelectedSourceId(h.name)
+        setDestinationEdited(false)
+        setHandoffNote(`Your cleaned file "${h.name}" is the source. Add steps below, then press Save Pipeline.`)
+      } else if (h.role === 'dest' && h.name) {
+        if (h.source && sources.some(s => s.name === h.source)) setSelectedSourceId(h.source)
+        setDestinationName(h.name)
+        setDestinationEdited(true)
+        setHandoffNote(`The pipeline will write its result to "${h.name}". Add steps below, then press Save Pipeline.`)
+      }
+    } catch {
+      // A bad handoff must never break the page.
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useEffect(() => {
     // Only resume schedules that were already active — never auto-run on fresh upload
     savedPipelines.forEach(p => {
@@ -5347,6 +5372,17 @@ export default function Flow() {
           accentColor={fullscreenTable.accentColor}
           onClose={() => setFullscreenTable(null)}
         />
+      )}
+      {handoffNote && (
+        <div
+          className="flex items-center justify-between gap-3 px-8 py-3 text-sm"
+          style={{ background: 'rgba(34,197,94,0.1)', color: '#86efac', borderBottom: '1px solid rgba(34,197,94,0.25)' }}
+        >
+          <span>{handoffNote}</span>
+          <button onClick={() => setHandoffNote('')} aria-label="Dismiss" style={{ color: '#86efac' }}>
+            ✕
+          </button>
+        </div>
       )}
       {/* TOP BAR */}
       <div
