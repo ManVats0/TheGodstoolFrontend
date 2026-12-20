@@ -25,6 +25,9 @@ export interface AuditLog {
 
 export interface AnalysisResult {
   shape: number[]
+  // Set when the source had more rows than were read (databases read up to 500,000).
+  truncated?: boolean
+  total_rows_in_source?: number | null
   dataset_info: {
     rows: number
     columns: number

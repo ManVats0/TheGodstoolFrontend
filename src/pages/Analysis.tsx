@@ -4198,6 +4198,20 @@ export default function Analysis() {
         className="rounded-3xl overflow-hidden"
         style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)' }}
       >
+        {analysis.truncated && Number(analysis.total_rows_in_source) > (info.rows || 0) && (
+          <div
+            className="px-4 py-3 text-sm"
+            style={{
+              background: 'rgba(251,191,36,0.08)',
+              color: '#fcd34d',
+              borderBottom: '1px solid rgba(251,191,36,0.25)',
+            }}
+          >
+            This analysis covers the first {Number(info.rows || 0).toLocaleString()} of{' '}
+            {Number(analysis.total_rows_in_source).toLocaleString()} rows in the source. To work on the whole table,
+            build a pipeline.
+          </div>
+        )}
         <div
           className="flex overflow-x-auto p-2 gap-1"
           style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.02)' }}
@@ -4235,7 +4249,9 @@ export default function Analysis() {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <p className="text-xs font-semibold" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                  Showing {sample.length} sample rows
+                  {(info.rows || 0) > sample.length
+                    ? `Showing the first ${sample.length} rows, not the whole table (${Number(info.rows).toLocaleString()} rows analysed)`
+                    : `Showing all ${sample.length} rows`}
                 </p>
                 <button
                   onClick={() => {
