@@ -273,5 +273,15 @@
     "checked": "Page built and viewed at phone and desktop width.",
     "link": "/",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-115",
+    "date": "2026-12-20T14:54:13Z",
+    "title": "Accuracy page now shows live site checks and new feature tests",
+    "text": "The accuracy page has two new sections: checks on how the site reads to search engines and AI tools, and test results for the newer features. The site's sitemap and llms.txt now update themselves.",
+    "youCan": "See what was tested, what passed, and what was not tested.",
+    "checked": "10 of 10 site checks pass on the built site. Feature tests: 7, 6, 3 and 7 checks pass.",
+    "link": "/accuracy.html#site-checks",
+    "linkLabel": "Improved"
   }
 ]
