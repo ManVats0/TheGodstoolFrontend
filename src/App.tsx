@@ -11,6 +11,7 @@ import Pricing from './pages/Pricing'
 import PageShell from './home/PageShell'
 import ThankYou from './pages/ThankYou'
 import Billing from './pages/Billing'
+import AccountData from './pages/AccountData'
 // import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 // import Faq from './pages/Faq'
@@ -2093,6 +2094,7 @@ export default function App() {
             <Route path="/team" element={<TeamGate />} />
             <Route path="/billing" element={<Billing />} />
             <Route path="/billing/:id" element={<Billing />} />
+            <Route path="/account" element={<AccountData />} />
             <Route path="/docs" element={<Documentation />} />
             <Route path="/whats-new" element={<Updates />} />
             <Route path="/outreach" element={<Outreach />} />

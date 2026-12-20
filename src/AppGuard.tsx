@@ -12,7 +12,7 @@ const FOUNDER_EMAIL = 'vatsaman888@gmail.com'
 
 
 // Reading pages where people legitimately copy text (docs, plans, receipts) stay open.
-const OPEN_PATHS = ['/docs', '/pricing', '/whats-new', '/billing', '/team']
+const OPEN_PATHS = ['/docs', '/pricing', '/whats-new', '/billing', '/account', '/team']
 const isOpenPage = (p: string) => OPEN_PATHS.some(o => p === o || p.startsWith(o + '/'))
 
 const isEditable = (el: EventTarget | null) => {

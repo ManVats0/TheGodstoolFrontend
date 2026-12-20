@@ -33,6 +33,9 @@ export default function CreditsBadge() {
       <Link to="/billing" className="text-[11px] block mt-1.5 underline" style={{ color: 'rgba(255,255,255,0.45)' }}>
         Billing & receipts
       </Link>
+      <Link to="/account" className="text-[11px] block mt-1 underline" style={{ color: 'rgba(255,255,255,0.45)' }}>
+        Your data & account
+      </Link>
     </div>
   )
 }
