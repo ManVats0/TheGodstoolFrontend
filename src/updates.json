@@ -213,5 +213,15 @@
     "checked": "Build passed and phone screenshot reviewed",
     "link": "/#deal",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-109",
+    "date": "2026-12-20T10:51:07Z",
+    "title": "Use your cleaned data in a pipeline",
+    "text": "After you analyse and clean a file, a new Use in pipeline button sends the result straight to the pipeline page, as the source or as the destination.",
+    "youCan": "Turn a one-off cleanup into a saved pipeline in two clicks",
+    "checked": "Tested in a browser; both choices open the pipeline page correctly",
+    "link": "/analysis",
+    "linkLabel": "New"
   }
 ]
