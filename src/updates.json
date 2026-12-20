@@ -283,5 +283,15 @@
     "checked": "10 of 10 site checks pass on the built site. Feature tests: 7, 6, 3 and 7 checks pass.",
     "link": "/accuracy.html#site-checks",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-116",
+    "date": "2026-12-20T15:22:47Z",
+    "title": "Trust centre, data rights and cookie choice",
+    "text": "New pages explain what happens to your data, your GDPR rights and every provider we use. Analytics cookies now load only if you accept the cookie notice.",
+    "youCan": "Read the Trust centre, erase or export your data as the page explains, and choose Accept or Decline on cookies.",
+    "checked": "Cookie notice tested in a browser. Pages built and checked automatically.",
+    "link": "/trust.html",
+    "linkLabel": "New"
   }
 ]
