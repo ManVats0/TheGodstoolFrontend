@@ -155,6 +155,46 @@
       }
     ]
   },
+  "deal": {
+    "h2": "The deal, in order",
+    "intro": "Here is exactly what happens from your first file to day 15, so nothing surprises you.",
+    "items": [
+      {
+        "icon": "zap",
+        "when": "Today",
+        "title": "Clean one file, no sign-up",
+        "body": "Upload a CSV or a PDF table, or use the sample. See the problems, tick the fixes and download the clean file. It is not stored."
+      },
+      {
+        "icon": "layers",
+        "when": "Days 1 to 14",
+        "title": "Everything unlocked, no card",
+        "body": "Sign up and every source, saved pipeline, schedule and PDF to data is open to you, with 15 AI actions a day."
+      },
+      {
+        "icon": "check",
+        "when": "Day 15",
+        "title": "The free plan stays",
+        "body": "You are not charged and your work is kept. CSV files and Google Sheets keep working, up to 5,000 rows a run."
+      },
+      {
+        "icon": "refresh",
+        "when": "After that",
+        "title": "Pay only for what you use",
+        "body": "An AI action costs about $0.03, from a $2 top-up, and credits never expire. Or pick a monthly plan from $19."
+      }
+    ],
+    "winH": "Why you come out ahead",
+    "wins": [
+      "You see every problem before anything changes, and you approve each fix.",
+      "Save the steps once and run them on the next file, instead of redoing them by hand.",
+      "There is nothing to lose: no card, no automatic charge, and the free plan stays.",
+      "In Private Mode the AI sees column names and a summary, never your rows."
+    ],
+    "limits": "What it will not do: it is software you run, not a cleaning service. It reads text PDFs, not scans. The AI can get a step wrong, which is why you approve each one.",
+    "cta": "Clean a file free",
+    "cta2": "Start the 14-day trial"
+  },
   "showcase": {
     "h2": "From a mess to something you can send.",
     "caption": "37,880 rows checked, cleaned and put on a schedule. Nobody wrote any code."

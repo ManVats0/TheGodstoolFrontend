@@ -40,6 +40,7 @@ import {
   HeroVisual,
   DemoSection,
   HowSection,
+  DealSection,
   FeatureCards,
   IntegrationsSection,
   AlertsSection,
@@ -1279,6 +1280,7 @@ export default function App() {
 
           <DemoSection onTry={() => goTry('demo')} />
           <HowSection Icon={LineIcon} onTry={() => goTry('how')} />
+          <DealSection Icon={LineIcon} onTry={() => goTry('deal')} onRegister={() => handleEnter('register')} />
           <FeatureCards Icon={LineIcon} />
           <IntegrationsSection />
           <AlertsSection Icon={LineIcon} />
@@ -2136,20 +2138,50 @@ export default function App() {
             >
               Your 14-day free trial has started
             </div>
-            <p
+            <ol
               style={{
-                fontFamily: 'monospace',
-                fontSize: '0.8rem',
-                color: 'rgba(255,255,255,0.55)',
-                lineHeight: 1.6,
-                marginBottom: '24px',
+                textAlign: 'left',
+                fontFamily: "'Inter', sans-serif",
+                fontSize: '0.88rem',
+                color: 'rgba(255,255,255,0.75)',
+                lineHeight: 1.55,
+                margin: '0 0 14px',
+                paddingLeft: 20,
               }}
             >
-              Every data source and AI feature is included for the next 14 days. No credit card needed. Connect a real
-              database and see how it feels before you decide on a plan.
+              <li style={{ marginBottom: 6 }}>
+                <strong style={{ color: 'white' }}>Add one real file.</strong> A CSV, a Google Sheet or a database.
+              </li>
+              <li style={{ marginBottom: 6 }}>
+                <strong style={{ color: 'white' }}>Read the problem list.</strong> Nothing changes until you approve.
+              </li>
+              <li>
+                <strong style={{ color: 'white' }}>Fix it, then download or save it.</strong> Saved steps run again on
+                your next file.
+              </li>
+            </ol>
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: '0.78rem',
+                color: 'rgba(255,255,255,0.5)',
+                lineHeight: 1.55,
+                margin: '0 0 22px',
+              }}
+            >
+              For 14 days every source and feature is open, with 15 AI actions a day. No card. On day 15 you move to the
+              free plan, nothing is deleted, and AI credits start at $2.
             </p>
-            <button onClick={() => setShowTrialWelcome(false)} className="cta-btn" style={{ width: '100%' }}>
-              Let's go →
+            <button
+              onClick={() => {
+                setShowTrialWelcome(false)
+                // Someone who came from the try page is already where they should be.
+                if (location.pathname === '/' || location.pathname === '/dashboard') navigate('/sources')
+              }}
+              className="cta-btn"
+              style={{ width: '100%' }}
+            >
+              Clean my first file →
             </button>
           </div>
         </div>

@@ -235,7 +235,10 @@ export default function Dashboard() {
               Your free trial: {sum.daysLeft} day{sum.daysLeft === 1 ? '' : 's'} left
             </div>
             <div style={{ color: muted, fontSize: '0.85rem' }}>
-              Every feature is included during your trial. Keep it all after the trial by choosing a plan.
+              Every feature is open
+              {sum.ai.limit > 0 ? `, with ${sum.ai.limit} AI actions a day (${sum.ai.usedToday} used today)` : ''}. After
+              the trial you move to the free plan. Nothing is deleted and you are never charged unless you choose a plan.
+              If you only clean files now and then, credits from $2 are enough.
             </div>
           </div>
           <Btn to="/pricing">See plans</Btn>
@@ -434,10 +437,13 @@ export default function Dashboard() {
           }}
         >
           <div style={{ flex: 1, minWidth: 220, color: '#fbbf24', fontWeight: 600 }}>
-            {sum!.credits === 0
-              ? 'You are out of AI credits.'
-              : `Only ${sum!.credits} AI credit${sum!.credits === 1 ? '' : 's'} left.`}{' '}
-            Top up to keep using AI cleaning.
+            {sum!.plan === 'none' && sum!.credits === 0
+              ? 'You are on the free plan, and your CSV files and Google Sheets keep working. AI cleaning uses credits: about $0.03 an action, from a $2 top-up, with no monthly fee. They never expire.'
+              : `${
+                  sum!.credits === 0
+                    ? 'You are out of AI credits.'
+                    : `Only ${sum!.credits} AI credit${sum!.credits === 1 ? '' : 's'} left.`
+                } Top up to keep using AI cleaning.`}
           </div>
           <a
             href="/pricing#credits"
