@@ -1280,3 +1280,51 @@
 .hm2-win li {
   margin-bottom: 6px;
 }
+
+/* Why not a chat AI: comparison rows */
+.hm2-cmp {
+  max-width: 980px;
+  margin: 0 auto 18px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+.hm2-cmp-row {
+  display: grid;
+  grid-template-columns: 0.8fr 1.1fr 1.3fr;
+  gap: 16px;
+  padding: 14px 18px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(124, 58, 237, 0.12);
+}
+.hm2-cmp-head {
+  border-top: 0;
+  font-weight: 700;
+  background: rgba(124, 58, 237, 0.08);
+}
+.hm2-cmp-us {
+  font-weight: 500;
+}
+.hm2-cmp-trust {
+  font-weight: 700;
+  margin: 6px 0 16px;
+}
+@media (max-width: 720px) {
+  .hm2-cmp-head {
+    display: none;
+  }
+  .hm2-cmp-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .hm2-cmp-row span::before {
+    content: attr(data-l);
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+  }
+}

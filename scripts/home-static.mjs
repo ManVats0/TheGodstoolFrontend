@@ -101,6 +101,7 @@ const body = `
 <p>${esc(c.hero.tryNote)} ${esc(c.hero.note)} <a href="${c.privacy.href}">${esc(c.hero.privacyLine)}</a></p>
 <section id="demo"><h2>${esc(c.demo.h2)}</h2><p>${esc(c.demo.body)}</p>${li(c.demo.points.map(esc))}<p>${esc(c.demo.note)}</p></section>
 <section id="how"><h2>${esc(c.steps.h2)}</h2><ol>${c.steps.items.map(card).join('')}</ol></section>
+<section id="why"><h2>${esc(c.why.h2)}</h2><p>${esc(c.why.intro)}</p><ul>${c.why.rows.map(r => `<li><h3>${esc(r[0])}</h3><p>${esc(c.why.head[0])}: ${esc(r[1])}</p><p>${esc(c.why.head[1])}: ${esc(r[2])}</p></li>`).join('')}</ul><p>${esc(c.why.fair)}</p><p>${esc(c.why.trust)}</p></section>
 <section id="deal"><h2>${esc(c.deal.h2)}</h2><p>${esc(c.deal.intro)}</p><ol>${c.deal.items.map(i => `<li><h3>${esc(i.when)}: ${esc(i.title)}</h3><p>${esc(i.body)}</p></li>`).join('')}</ol><h3>${esc(c.deal.winH)}</h3>${li(c.deal.wins.map(esc))}<p>${esc(c.deal.limits)}</p></section>
 <section id="features"><h2>${esc(c.features.h2)}</h2><p>${esc(c.features.intro)}</p><ul>${c.features.items.map(featureCard).join('')}</ul></section>
 <section id="integrations"><h2>${esc(c.integrations.h2)}</h2><p>${esc(c.integrations.intro)}</p>${li(c.integrations.items.map(i => `${esc(i.name)}: ${esc(i.note)}`))}<p>${esc(c.integrations.privateDb)} ${esc(c.integrations.foot)}</p></section>

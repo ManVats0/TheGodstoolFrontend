@@ -40,6 +40,7 @@ import {
   HeroVisual,
   DemoSection,
   HowSection,
+  WhySection,
   DealSection,
   FeatureCards,
   IntegrationsSection,
@@ -1280,6 +1281,7 @@ export default function App() {
 
           <DemoSection onTry={() => goTry('demo')} />
           <HowSection Icon={LineIcon} onTry={() => goTry('how')} />
+          <WhySection onTry={() => goTry('why')} />
           <DealSection Icon={LineIcon} onTry={() => goTry('deal')} onRegister={() => handleEnter('register')} />
           <FeatureCards Icon={LineIcon} />
           <IntegrationsSection />

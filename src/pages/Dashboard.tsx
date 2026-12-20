@@ -215,6 +215,24 @@ export default function Dashboard() {
   ]
   const doneCount = steps.filter(s => s.done).length
 
+  const PipelineWhy = () => (
+    <div style={card}>
+      <div style={{ color: 'white', fontWeight: 700, marginBottom: 4 }}>Why save your cleanup as a pipeline?</div>
+      <div style={{ color: muted, fontSize: '0.88rem', marginBottom: 12 }}>
+        Cleaning one file is useful. Saving the steps means next month's file takes a few clicks, not an afternoon, and
+        every run follows the same steps.
+      </div>
+      <ol style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.88rem', lineHeight: 1.6, margin: '0 0 12px', paddingLeft: 20 }}>
+        <li>Add your file or Google Sheet in Data Sources.</li>
+        <li>Open the cleaner, tick the fixes you want, and add your own in plain English.</li>
+        <li>Press Save Pipeline. Then use Run Now on any new file, or set a schedule (schedules are in the trial and paid plans).</li>
+      </ol>
+      <Link to="/flow" style={{ color: '#c4b5fd', fontWeight: 700, fontSize: '0.85rem' }}>
+        Build my first pipeline →
+      </Link>
+    </div>
+  )
+
   const TrialBanner = () => {
     if (!sum) return null
     if (sum.isTrial && sum.daysLeft !== null)
@@ -373,6 +391,8 @@ export default function Dashboard() {
           ))}
         </div>
 
+        <PipelineWhy />
+
         {!paid && (
           <div style={{ ...card, display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: 240 }}>
@@ -460,6 +480,8 @@ export default function Dashboard() {
           </a>
         </div>
       )}
+
+      {pipelinesN === 0 && <PipelineWhy />}
 
       {doneCount < 3 && (
         <div style={{ ...card }}>

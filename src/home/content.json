@@ -155,6 +155,44 @@
       }
     ]
   },
+  "why": {
+    "h2": "Why not just ask a chat AI to clean it?",
+    "intro": "For one small file, you can. Here is where The God's Tool does something a chat window does not.",
+    "head": [
+      "Asking a chat AI",
+      "The God's Tool"
+    ],
+    "rows": [
+      [
+        "Who reads your rows",
+        "The AI model reads the file you paste or upload.",
+        "In Private Mode the AI sees column names and a summary, never your rows. Our servers run the steps on your full file."
+      ],
+      [
+        "What you see first",
+        "A reply. You check the result yourself.",
+        "A problem report by column before anything changes. You approve each fix."
+      ],
+      [
+        "Next month's file",
+        "You explain it again, and the answer can come out different.",
+        "Save the steps once. Run them on the next file, or on a schedule, and the same steps run every time."
+      ],
+      [
+        "Big files",
+        "What fits in the chat.",
+        "Runs on our servers, so the file does not have to fit in a chat. The free plan allows 5,000 rows a run."
+      ],
+      [
+        "Showing what changed",
+        "Hard to prove afterwards.",
+        "Every step has SQL you can read, and every run is logged."
+      ]
+    ],
+    "fair": "Honest advice: for a tiny one-off file with nothing private in it, a chat AI is fine. Use us when the file is private, the job comes back every month, or someone will ask what changed.",
+    "trust": "We do not send your rows to the AI, so you can try a real file without worrying about it.",
+    "cta": "Test it on your own file"
+  },
   "deal": {
     "h2": "The deal, in order",
     "intro": "Here is exactly what happens from your first file to day 15, so nothing surprises you.",

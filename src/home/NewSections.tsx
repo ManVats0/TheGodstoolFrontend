@@ -188,6 +188,52 @@ export function HowSection({ Icon, onTry }: { Icon: IconType; onTry: () => void 
   )
 }
 
+/* ───────────── Why not a chat AI ───────────── */
+export function WhySection({ onTry }: { onTry: () => void }) {
+  const w = content.why
+  return (
+    <section id="why" className="hm-sec hm-tint" aria-labelledby="hm-why">
+      <div className="hm2-wide">
+        <header className="hm-head">
+          <h2 id="hm-why">{w.h2}</h2>
+          <p>{w.intro}</p>
+        </header>
+        <div className="hm2-cmp" role="table" aria-label={w.h2}>
+          <div className="hm2-cmp-row hm2-cmp-head" role="row">
+            <span role="columnheader" />
+            <span role="columnheader">{w.head[0]}</span>
+            <span role="columnheader">{w.head[1]}</span>
+          </div>
+          {w.rows.map(r => (
+            <div className="hm2-cmp-row" role="row" key={r[0]}>
+              <strong role="rowheader">{r[0]}</strong>
+              <span role="cell" data-l={w.head[0]}>
+                {r[1]}
+              </span>
+              <span role="cell" data-l={w.head[1]} className="hm2-cmp-us">
+                {r[2]}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className="hm-small hm-center">{w.fair}</p>
+        <p className="hm-center hm2-cmp-trust">{w.trust}</p>
+        <div className="hm-center">
+          <button
+            className="cta-btn"
+            onClick={() => {
+              track('why_cta_click')
+              onTry()
+            }}
+          >
+            {w.cta}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ───────────── The deal, in order ───────────── */
 export function DealSection({ Icon, onTry, onRegister }: { Icon: IconType; onTry: () => void; onRegister: () => void }) {
   const d = content.deal
