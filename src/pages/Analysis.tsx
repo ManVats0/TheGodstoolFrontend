@@ -169,41 +169,29 @@ function UseInPipelineButton({
       if (!res.ok) throw new Error('download')
       const blob = await res.blob()
       const file = new File([blob], cleanedName, { type: 'text/csv' })
-      // Save it on the server like Data Sources does, so it survives a reload and the team can open it.
-      let savedId: string | null = null
-      let saveNote = ''
+      // The data stays in this browser only. We keep just a small description of it (name, rows, columns),
+      // so the pipeline page can say what to re-attach after a reload. Nothing is uploaded or stored on our servers.
       try {
-        const fd = new FormData()
-        fd.append('file', file)
-        const up = await fetch(`${API_BASE}/api/connections/upload-csv`, {
-          method: 'POST',
-          credentials: 'include',
-          headers: analysisAuthHeaders(),
-          body: fd,
-        })
-        const data = await up.json().catch(() => ({}) as any)
-        if (up.ok && data._id) savedId = data._id
-        else saveNote = data?.error || `Server error (${up.status})`
+        const metaKey = 'gt_local_source_meta'
+        const meta = JSON.parse(localStorage.getItem(metaKey) || '{}')
+        meta[cleanedName] = {
+          rows: result.cleaned_shape?.[0] ?? null,
+          columns: (result.preview_columns || []).slice(0, 40),
+          at: new Date().toISOString(),
+        }
+        localStorage.setItem(metaKey, JSON.stringify(meta))
       } catch {
-        saveNote = 'Could not reach the server.'
+        // Only a convenience for later messages.
       }
       addSource({
-        id: savedId ? `${savedId}-0` : crypto.randomUUID(),
+        id: crypto.randomUUID(),
         name: cleanedName,
         type: 'csv',
         file,
         filename: cleanedName,
         addedAt: new Date().toLocaleString(),
-        connectionId: savedId || undefined,
       })
-      sessionStorage.setItem(
-        'gt_pipeline_handoff',
-        JSON.stringify({
-          role,
-          name: cleanedName,
-          note: savedId ? '' : ' It is only on this device for now: ' + saveNote,
-        })
-      )
+      sessionStorage.setItem('gt_pipeline_handoff', JSON.stringify({ role, name: cleanedName }))
       navigate('/flow')
     } catch {
       setMsg('Could not load the cleaned file. Try again, or download it and add it in Data Sources.')

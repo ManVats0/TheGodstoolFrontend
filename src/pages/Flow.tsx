@@ -2851,6 +2851,21 @@ function SQLEditorModal({
   )
 }
 
+// A CSV that lives only in the browser is gone after a reload. Say so, and say what to add back.
+function localCsvMissingMessage(sourceObj: any, sourceId: string): string {
+  if (sourceObj && sourceObj.type !== 'csv') {
+    return `Could not fetch source data from ${sourceObj.type} "${sourceObj.name}". Check its connection and table/collection name`
+  }
+  let detail = ''
+  try {
+    const m = JSON.parse(localStorage.getItem('gt_local_source_meta') || '{}')[sourceId]
+    if (m) detail = ` It had ${m.rows ?? '?'} rows and these columns: ${(m.columns || []).slice(0, 12).join(', ')}.`
+  } catch {
+    // ignore
+  }
+  return `The file "${sourceId}" is not loaded in this browser. We do not keep your data, so add it again in Data Sources, then run.${detail}`
+}
+
 export default function Flow() {
   const navigate = useNavigate()
   const { can } = usePermissions()
@@ -3236,7 +3251,7 @@ export default function Flow() {
         setSelectedSourceId(h.name)
         setDestinationEdited(false)
         setHandoffNote(
-          `Your cleaned file "${h.name}" is the source. Add steps below, then press Save Pipeline.${h.note || ''}`
+          `Your cleaned file "${h.name}" is the source. It stays in this browser and is not saved on our servers, so after a reload add the file again in Data Sources. Add steps below, then press Save Pipeline.`
         )
       } else if (h.role === 'dest' && h.name) {
         if (h.source && sources.some(s => s.name === h.source)) setSelectedSourceId(h.source)
@@ -4308,7 +4323,7 @@ export default function Flow() {
             name: t.label,
             status: 'failed' as const,
             duration: 0,
-            message: `Could not fetch source data from ${sourceObj?.type || 'the source'} "${sourceObj?.name || pipeline.sourceId}". Check its connection and table/collection name`,
+            message: localCsvMissingMessage(sourceObj, pipeline.sourceId),
           })),
         }
         const updated = savedPipelines.map(p =>
