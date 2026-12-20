@@ -38,16 +38,16 @@
     "intro": "Most cleaning tools ask you to trust them. This one is built so you can check it.",
     "items": [
       {
-        "title": "The AI does not read your rows",
-        "body": "In Private Mode the AI gets your sentence and the column names with a summary of each column. It writes the steps, and we run them on your full file on our side. Admins can choose to share sample rows. It is off until they do.",
-        "href": "/accuracy.html#privacy-test",
-        "link": "See the privacy test"
-      },
-      {
         "title": "Every fix is SQL you can read",
         "body": "Each fix you approve becomes a step you can open, edit as SQL and run again, by hand or on a schedule. No black box, and nothing runs that you have not approved.",
         "href": "#how",
         "link": "See how it works"
+      },
+      {
+        "title": "The AI does not read your rows",
+        "body": "In Private Mode the AI gets your sentence and the column names with a summary of each column. It writes the steps, and we run them on your full file on our side. Admins can choose to share sample rows. It is off until they do.",
+        "href": "/accuracy.html#privacy-test",
+        "link": "See the privacy test"
       },
       {
         "title": "Bank rows are proven, not guessed",
