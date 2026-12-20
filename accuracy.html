@@ -34,6 +34,7 @@
   td.n { text-align: right; white-space: nowrap; color: var(--text); }
   .good { color: var(--ok) !important; }
   .warn { color: var(--warn) !important; }
+  .ok { color: #34d399; font-weight: 700; }
   .note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
   .note p { margin: 0; }
   .btn { display: inline-block; background: var(--accent); color: #0b0618; font-family: monospace; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none; margin: 8px 12px 8px 0; }
@@ -48,7 +49,7 @@
 <body>
 <nav aria-label="Main"><a href="/">The God's Tool</a> &middot; <a href="/try.html">Try it free</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about.html">About</a></nav>
 
-<span class="tag">Test results &middot; updated 5 December 2026</span>
+<span class="tag">Test results &middot; updated 20 December 2026</span>
 <h1>How accurate is it? Here are the numbers, and the files to check them yourself.</h1>
 <p class="lead">We tested the bank statement reader on 40 generated statements (2,560 rows) and the problem finder on 12 generated CSV files. Every row of the clean statements came out exactly right, and every planted error was caught. These were generated files with known answers, not real customer data, and this page lists what the tool still gets wrong.</p>
 
@@ -173,6 +174,25 @@
 
 <div class="note"><p><strong>What this page does not show.</strong> The files are generated, not real bank statements, so these results say nothing about every bank's layout. The sample is small. We did not test the AI cleaning step, a live Google Sheet or the cloud warehouses, and we did not compare against other tools. Results will move as we test more files; the date at the top is the date of the run.</p></div>
 
+<h2 id="site-checks">Site and bot-readiness checks</h2>
+<p>These checks read the finished website the way a search engine or AI crawler does: through its plain HTML, its sitemap and its files, without running any JavaScript. They are not about accuracy of the cleaning. They check that what the site says is the same everywhere, and that bots can read it.</p>
+<!--site-checks:start-->
+<p>Results are filled in each time the site is built.</p>
+<!--site-checks:end-->
+<p class="note-small"><small>What this does not show: it cannot tell you how Google or any AI service ranks the pages. Google's own guide says the basics (pages that can be crawled, honest titles, content made for people) matter most, and that special files such as llms.txt are not needed for its AI search features. We keep llms.txt anyway, because other tools read it, and these checks make sure it never says something the website does not.</small></p>
+
+<h2 id="feature-tests">Newer features: what we tested</h2>
+<p>Run on 20 December 2026, on the code that is in the product. The pages in the browser tests ran against a stand-in server that returns fixed answers, so these tests check what the screen does with each answer. They do not measure how well the PDF reader reads real files.</p>
+<div class="scroll"><table>
+<thead><tr><th>Feature</th><th>What was checked</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Several PDFs at once (screen)</td><td>Tables with the same columns merge into one CSV with a "Source file" column. Tables with different columns are not merged and you are told why. One file that fails does not stop the rest. A plan limit stops the batch with a plain message. Twelve files: ten are read and the note says so. One file works as before. The hourly limit shows a message and a button to read the rest.</td><td class="ok">7 of 7 pass</td></tr>
+<tr><td>Hourly PDF limit (server)</td><td>The first reads work, then the limit applies with a plain message. Another person is not affected. It lifts after an hour. The same limit covers the bank statement route. Run with the limit set to 3 so it could be reached; the live limit is higher.</td><td class="ok">6 of 6 pass</td></tr>
+<tr><td>Dashboard when your sign-in has ended or the server is slow</td><td>An ended sign-in shows "Sign in again". A slow or briefly failing server is retried before an error is shown. A server that stays down shows a clear message with a "Try again" button.</td><td class="ok">3 of 3 pass</td></tr>
+<tr><td>AI usage log (counts only)</td><td>Only the founder can read it. Without prices set it shows token counts. With prices set it shows the cost per call.</td><td class="ok">7 of 7 pass</td></tr>
+</tbody></table></div>
+<p><small>Not tested: real bank PDFs through the batch screen, a phone, payments, or the live site. The tests are not published as files yet.</small></p>
+
 <h2>Check it yourself</h2>
 <p>Download the exact files we used, with the right answers, and run them through our free try or any other tool.</p>
 <ol>
@@ -205,10 +225,10 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "WebPage", "name": "Accuracy Test Results | The God's Tool", "url": "https://www.thegodstool.com/accuracy.html", "description": "Measured results for the bank statement reader and problem finder, what they get wrong, and test files you can download to check us.", "dateModified": "2026-12-04"},
+    {"@type": "WebPage", "name": "Accuracy Test Results | The God's Tool", "url": "https://www.thegodstool.com/accuracy.html", "description": "Measured results for the bank statement reader and problem finder, what they get wrong, and test files you can download to check us.", "dateModified": "2026-12-16"},
     {"@type": "FAQPage", "mainEntity": [
       {"@type": "Question", "name": "Does a 100% result on these files mean it is 100% accurate on mine?", "acceptedAnswer": {"@type": "Answer", "text": "No. The files have known layouts and clean text. Real statements vary, and a scan or a missing balance column will not read. Every row is checked against the running balance and flagged when it does not add up."}},
-      {"@type": "Question", "name": "Why are the test files generated?", "acceptedAnswer": {"@type": "Answer", "text": "So the right answer for every row is known and the files can be shared without exposing anyone's data. Real statements, with permission and details removed, are planned."}},
+      {"@type": "Question", "name": "Why are the files generated?", "acceptedAnswer": {"@type": "Answer", "text": "So the right answer for every row is known and the files can be shared without exposing anyone's data. Real statements, with permission and details removed, are planned."}},
       {"@type": "Question", "name": "Does the AI see my rows during these tests?", "acceptedAnswer": {"@type": "Answer", "text": "The statement reader and the problem finder do not use AI. The AI cleaning step is not part of these results."}}
     ]}
   ]
