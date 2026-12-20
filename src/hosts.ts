@@ -19,6 +19,7 @@ const APP_PATHS = [
   '/audit',
   '/team',
   '/billing',
+  '/account',
   '/docs',
   '/tunneling',
   '/auth/callback',
