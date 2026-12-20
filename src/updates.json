@@ -253,5 +253,15 @@
     "checked": "Tested in a browser with a fake server, including a failed file in the middle and the plan limit.",
     "link": "/pdf",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-113",
+    "date": "2026-12-20T12:58:55Z",
+    "title": "Clearer pricing, a contact form with topics, and a home page for data experts",
+    "text": "The pricing page now recommends one plan (Starter), says who each plan is for and shows how much you save by paying yearly. The contact form has topic buttons. The home page speaks to analysts and data engineers first.",
+    "youCan": "Compare plans faster, see the yearly saving, and tell us what you need in one message.",
+    "checked": "Tested in a browser at phone and desktop size with a fake server. Prices did not change.",
+    "link": "/pricing",
+    "linkLabel": "Improved"
   }
 ]
