@@ -132,6 +132,132 @@ const sparkleCSS = `
   }
   `
 
+function UseInPipelineButton({
+  result,
+  activeSourceName,
+  API_BASE,
+}: {
+  result: any
+  activeSourceName: string
+  API_BASE: string
+}) {
+  const navigate = useNavigate()
+  const { can } = usePermissions()
+  const { addSource } = useStore()
+  const [open, setOpen] = React.useState(false)
+  const [busy, setBusy] = React.useState(false)
+  const [msg, setMsg] = React.useState('')
+
+  if (!can('pipeline.create') && !can('pipeline.edit')) return null
+
+  const base = (activeSourceName || 'data').replace(/\.csv$/i, '')
+  const cleanedName = `${base}_cleaned.csv`
+
+  const go = async (role: 'source' | 'dest') => {
+    setMsg('')
+    if (role === 'dest') {
+      sessionStorage.setItem(
+        'gt_pipeline_handoff',
+        JSON.stringify({ role, name: cleanedName, source: activeSourceName })
+      )
+      navigate('/flow')
+      return
+    }
+    setBusy(true)
+    try {
+      const res = await fetch(`${API_BASE}${result.download_url}`)
+      if (!res.ok) throw new Error('download')
+      const blob = await res.blob()
+      const file = new File([blob], cleanedName, { type: 'text/csv' })
+      addSource({
+        id: crypto.randomUUID(),
+        name: cleanedName,
+        type: 'csv',
+        file,
+        filename: cleanedName,
+        addedAt: new Date().toLocaleString(),
+      })
+      sessionStorage.setItem('gt_pipeline_handoff', JSON.stringify({ role, name: cleanedName }))
+      navigate('/flow')
+    } catch {
+      setMsg('Could not load the cleaned file. Try again, or download it and add it in Data Sources.')
+      setBusy(false)
+    }
+  }
+
+  const choice: React.CSSProperties = {
+    display: 'block',
+    width: '100%',
+    textAlign: 'left',
+    padding: '10px 12px',
+    borderRadius: 10,
+    background: 'rgba(255,255,255,0.04)',
+    border: '1px solid rgba(255,255,255,0.1)',
+    color: 'white',
+    cursor: busy ? 'wait' : 'pointer',
+    marginTop: 8,
+  }
+
+  return (
+    <div style={{ position: 'relative', display: 'inline-block' }} className="gt-pipe-wrap">
+      <style>{`
+        .gt-pipe-tip { display:none; position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+          width:280px; padding:10px 12px; border-radius:10px; font-size:12px; line-height:1.5; text-align:left;
+          background:#1b1433; border:1px solid rgba(167,139,250,0.4); color:rgba(255,255,255,0.85); z-index:30; }
+        .gt-pipe-wrap:hover .gt-pipe-tip, .gt-pipe-wrap:focus-within .gt-pipe-tip { display:block; }
+      `}</style>
+      <button
+        onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        className="py-3 px-8 rounded-xl font-bold text-white text-center"
+        style={{ background: 'linear-gradient(135deg, #7c3aed, #2563eb)' }}
+      >
+        Use in pipeline ▾
+      </button>
+      {!open && (
+        <span className="gt-pipe-tip" role="tooltip">
+          <strong>Why a pipeline?</strong> You clean this file once by hand. A pipeline saves those steps, so the next
+          file gets the same fixes in one click or on a schedule, with the same result every time.
+        </span>
+      )}
+      {open && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 'calc(100% + 8px)',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: 300,
+            padding: 12,
+            borderRadius: 14,
+            background: '#120d24',
+            border: '1px solid rgba(167,139,250,0.35)',
+            textAlign: 'left',
+            zIndex: 40,
+            fontSize: 13,
+          }}
+        >
+          <div style={{ color: 'rgba(255,255,255,0.6)' }}>How should the pipeline use this data?</div>
+          <button style={choice} disabled={busy} onClick={() => go('source')}>
+            <strong>As the source</strong>
+            <div style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12 }}>
+              Start from this cleaned data and add more steps.
+            </div>
+          </button>
+          <button style={choice} disabled={busy} onClick={() => go('dest')}>
+            <strong>As the destination</strong>
+            <div style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12 }}>
+              Keep the file you analysed as the source and write the result to {cleanedName}.
+            </div>
+          </button>
+          {busy && <div style={{ color: 'rgba(255,255,255,0.6)', marginTop: 8 }}>Opening the pipeline page...</div>}
+          {msg && <div style={{ color: '#fca5a5', marginTop: 8 }}>{msg}</div>}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function SaveToSourceButton({
   result,
   activeSourceName,
@@ -3378,6 +3504,7 @@ export default function Analysis() {
             >
               Download Original
             </a>
+            <UseInPipelineButton result={result} activeSourceName={activeSourceName} API_BASE={API_BASE} />
             <SaveToSourceButton
               result={result}
               activeSourceName={activeSourceName}
