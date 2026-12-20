@@ -154,6 +154,9 @@ export default function Dashboard() {
   const [sum, setSum] = useState<Summary | null>(null)
   const [sumFailed, setSumFailed] = useState(false)
 
+  const [signedOut, setSignedOut] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+
   useEffect(() => {
     const token = (() => {
       try {
@@ -163,26 +166,36 @@ export default function Dashboard() {
       }
     })()
     let alive = true
-    fetch(`${API_BASE}/api/dashboard`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(d => {
-        if (alive) setDash(d)
-      })
-      .catch(() => {
-        if (alive) setDashFailed(true)
-      })
-    fetch(`${AUTH_BASE}/api/dashboard-summary`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(d => {
-        if (alive) setSum(d)
-      })
-      .catch(() => {
-        if (alive) setSumFailed(true)
-      })
+    const timers: number[] = []
+    // Asks again a couple of times before giving up, because a server that is waking up or restarting
+    // answers on the second or third try. A 401 is not retried: the sign-in itself has ended.
+    const load = (url: string, ok: (d: any) => void, fail: () => void, tries = 0) => {
+      fetch(url, { headers: { Authorization: `Bearer ${token}` } })
+        .then(r => {
+          if (r.status === 401) {
+            if (alive) setSignedOut(true)
+            return Promise.reject(new Error('401'))
+          }
+          return r.ok ? r.json() : Promise.reject(new Error(String(r.status)))
+        })
+        .then(d => {
+          if (alive) ok(d)
+        })
+        .catch(e => {
+          if (!alive || (e && e.message === '401')) return
+          if (tries < 2) timers.push(window.setTimeout(() => load(url, ok, fail, tries + 1), 1500 * (tries + 1)))
+          else fail()
+        })
+    }
+    setDashFailed(false)
+    setSumFailed(false)
+    load(`${API_BASE}/api/dashboard`, setDash, () => setDashFailed(true))
+    load(`${AUTH_BASE}/api/dashboard-summary`, setSum, () => setSumFailed(true))
     return () => {
       alive = false
+      timers.forEach(t => window.clearTimeout(t))
     }
-  }, [])
+  }, [attempt])
 
   const paid = dash?.entitlements.paid ?? (sum ? sum.plan !== 'none' : false)
   const first = (sum?.name || '').trim().split(/\s+/)[0]
@@ -247,16 +260,27 @@ export default function Dashboard() {
     return null
   }
 
-  if (dashFailed && sumFailed)
+  if (signedOut || (dashFailed && sumFailed))
     return (
       <div className="p-8 max-w-5xl mx-auto">
         <div style={card}>
           <div style={{ color: 'white', fontWeight: 700, marginBottom: 6 }}>
-            We couldn't load your dashboard just now
+            {signedOut ? 'Your sign-in has ended' : "We couldn't load your dashboard just now"}
           </div>
-          <div style={{ color: muted, marginBottom: 14 }}>Your data is safe. Check your connection and try again.</div>
+          <div style={{ color: muted, marginBottom: 14 }}>{signedOut ? 'Your data is safe. Sign in again to carry on.' : 'Your data is safe. Check your connection and try again.'}</div>
           <button
-            onClick={() => window.location.reload()}
+            onClick={() => {
+              if (signedOut) {
+                try {
+                  ;['datapro_token', 'datapro_logged_in', 'datapro_plan', 'datapro_plan_expires'].forEach(k =>
+                    localStorage.removeItem(k)
+                  )
+                } catch {
+                  /* ignore */
+                }
+                window.location.assign('/?signin=1&mode=login&ended=1')
+              } else setAttempt(n => n + 1)
+            }}
             style={{
               background: grad,
               border: 'none',
@@ -267,7 +291,7 @@ export default function Dashboard() {
               cursor: 'pointer',
             }}
           >
-            Try again
+            {signedOut ? 'Sign in again' : 'Try again'}
           </button>
         </div>
       </div>
