@@ -169,15 +169,41 @@ function UseInPipelineButton({
       if (!res.ok) throw new Error('download')
       const blob = await res.blob()
       const file = new File([blob], cleanedName, { type: 'text/csv' })
+      // Save it on the server like Data Sources does, so it survives a reload and the team can open it.
+      let savedId: string | null = null
+      let saveNote = ''
+      try {
+        const fd = new FormData()
+        fd.append('file', file)
+        const up = await fetch(`${API_BASE}/api/connections/upload-csv`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: analysisAuthHeaders(),
+          body: fd,
+        })
+        const data = await up.json().catch(() => ({}) as any)
+        if (up.ok && data._id) savedId = data._id
+        else saveNote = data?.error || `Server error (${up.status})`
+      } catch {
+        saveNote = 'Could not reach the server.'
+      }
       addSource({
-        id: crypto.randomUUID(),
+        id: savedId ? `${savedId}-0` : crypto.randomUUID(),
         name: cleanedName,
         type: 'csv',
         file,
         filename: cleanedName,
         addedAt: new Date().toLocaleString(),
+        connectionId: savedId || undefined,
       })
-      sessionStorage.setItem('gt_pipeline_handoff', JSON.stringify({ role, name: cleanedName }))
+      sessionStorage.setItem(
+        'gt_pipeline_handoff',
+        JSON.stringify({
+          role,
+          name: cleanedName,
+          note: savedId ? '' : ' It is only on this device for now: ' + saveNote,
+        })
+      )
       navigate('/flow')
     } catch {
       setMsg('Could not load the cleaned file. Try again, or download it and add it in Data Sources.')

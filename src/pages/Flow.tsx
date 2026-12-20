@@ -3235,7 +3235,9 @@ export default function Flow() {
       if (h.role === 'source' && sources.some(s => s.name === h.name)) {
         setSelectedSourceId(h.name)
         setDestinationEdited(false)
-        setHandoffNote(`Your cleaned file "${h.name}" is the source. Add steps below, then press Save Pipeline.`)
+        setHandoffNote(
+          `Your cleaned file "${h.name}" is the source. Add steps below, then press Save Pipeline.${h.note || ''}`
+        )
       } else if (h.role === 'dest' && h.name) {
         if (h.source && sources.some(s => s.name === h.source)) setSelectedSourceId(h.source)
         setDestinationName(h.name)
@@ -5376,7 +5378,11 @@ export default function Flow() {
       {handoffNote && (
         <div
           className="flex items-center justify-between gap-3 px-8 py-3 text-sm"
-          style={{ background: 'rgba(34,197,94,0.1)', color: '#86efac', borderBottom: '1px solid rgba(34,197,94,0.25)' }}
+          style={{
+            background: 'rgba(34,197,94,0.1)',
+            color: '#86efac',
+            borderBottom: '1px solid rgba(34,197,94,0.25)',
+          }}
         >
           <span>{handoffNote}</span>
           <button onClick={() => setHandoffNote('')} aria-label="Dismiss" style={{ color: '#86efac' }}>
