@@ -223,5 +223,15 @@
     "checked": "Tested in a browser; both choices open the pipeline page correctly",
     "link": "/analysis",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-110",
+    "date": "2026-12-20T11:50:17Z",
+    "title": "Analyse says when it only read part of a big table",
+    "text": "For big sources, Analyse now tells you how many rows it covered out of the total, and the preview says it shows the first 100 rows.",
+    "youCan": "Know exactly what the analysis covers, and build a pipeline for the whole table",
+    "checked": "Tested in a browser with fake data",
+    "link": "/analysis",
+    "linkLabel": "Improved"
   }
 ]
