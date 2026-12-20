@@ -12,13 +12,22 @@
   <meta name="theme-color" content="#07050f" />
   <!--HEAD_SEO-->
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-055T35RX1D"></script>
+  <!-- Google Analytics: loads only after the visitor presses Accept on the cookie notice (see CookieBanner.tsx) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-055T35RX1D');
+    window.gtLoadGA = function () {
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      window.dataLayer.length = 0;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-055T35RX1D';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-055T35RX1D');
+    };
+    try { if (localStorage.getItem('gt_consent') === 'granted') window.gtLoadGA(); } catch (e) {}
   </script>
   <!-- End Google Analytics -->
 

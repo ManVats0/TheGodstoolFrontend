@@ -137,7 +137,7 @@ try {
   // 8 claims we promised not to make
   {
     const p = []
-    const banned = [/\bunlimited\b/i, /\bthe only (tool|app|platform|software)\b/i, /\bbest in the world\b|\bworld'?s best\b/i, /\bguaranteed? (accuracy|results)\b/i, /\b100% accurate\b/i]
+    const banned = [/\bunlimited\b/i, /\bthe only (tool|app|platform|software)\b/i, /\bbest in the world\b|\bworld'?s best\b/i, /\bguaranteed? (accuracy|results)\b/i, /\b100% accurate\b/i, /\bGDPR[- ](compliant|certified)\b/i]
     const files = [...pages.map(x => x.file), 'llms.txt']
     for (const f of files) {
       const t = f === 'llms.txt' ? read(f) : text(html[f] || read(f))
@@ -145,6 +145,7 @@ try {
         const m = t.match(re)
         if (!m) continue
         const ctx = t.slice(Math.max(0, m.index - 60), m.index + 60)
+        if (t[m.index + m[0].length] === '?') continue
         if (/\b(not|no|never|does not mean|mean it is|nor)\b[^.]{0,60}$/i.test(t.slice(Math.max(0, m.index - 70), m.index))) continue
         p.push(`${f}: "${ctx.trim()}"`)
       }
@@ -172,6 +173,24 @@ try {
     for (const it of content.different.items) if (!t.includes(it.title)) p.push(`missing in plain HTML: ${it.title}`)
     if (!t.toLowerCase().includes('data analysts')) p.push('"data analysts" is not on the home page')
     add('home', 'The home page headline, audience and "What makes it different" block are in the plain HTML, not only added by JavaScript', p, 4 + content.different.items.length)
+  }
+  // 11 consent and trust pages
+  {
+    const p = []
+    const idx = read('index.html')
+    if (/<script[^>]+src="https:\/\/www\.googletagmanager\.com/.test(idx)) p.push('Google Analytics is loaded in the page before the visitor accepts')
+    if (!/gt_consent/.test(idx) || !/gtLoadGA/.test(idx)) p.push('the consent gate is missing from index.html')
+    if (!existsSync('src/components/CookieBanner.tsx')) p.push('the cookie notice component is missing')
+    const home = idx
+    for (const f of ['/trust.html', '/gdpr.html', '/subprocessors.html']) {
+      if (!home.includes(`href="${f}"`)) p.push(`the home page does not link to ${f}`)
+      if (!existsSync('dist' + f)) p.push(`${f} is not in the build`)
+    }
+    for (const prov of ['Anthropic', 'Railway', 'MongoDB', 'Razorpay', 'Resend', 'Google Analytics']) {
+      if (!text(read('subprocessors.html')).includes(prov)) p.push(`${prov} is missing from the providers page`)
+      if (!text(read('privacy.html')).includes(prov)) p.push(`${prov} is in the providers page but not in the privacy policy`)
+    }
+    add('consent', 'Analytics loads only after consent, and the trust pages exist, are linked from the home page, and list the same providers as the privacy policy', p, 12)
   }
 } catch (e) {
   checks.push({ id: 'error', title: 'The checks themselves could not finish', pass: false, total: 1, problems: [String(e.message || e)], more: 0 })

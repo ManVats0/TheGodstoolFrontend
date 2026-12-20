@@ -933,7 +933,7 @@ export default function Pricing() {
           ],
           [
             'Is my data safe?',
-            'In the default private mode the AI gets your instruction and column names, not your rows. Read the details in the privacy policy before you connect real data. A test on a throwaway file is a good first step.',
+            'In the default private mode the AI gets your instruction and column names, not your rows. Read the details in the privacy policy before you connect real data. The Trust centre lists every provider and how to delete your data. A test on a throwaway file is a good first step.',
           ],
           [
             'Why is there a quote button instead of a price?',
