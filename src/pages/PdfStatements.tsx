@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { API_BASE } from '../config'
 import PdfPassword from '../components/PdfPassword'
+import PdfBatch, { MAX_PDF_BATCH } from '../components/PdfBatch'
 
 // PDF bank statement -> table you can trust.
 // The server reads the PDF's own text (no AI, nothing is stored) and checks every row against the statement's
@@ -214,6 +215,35 @@ export default function PdfStatements({ embedded = false }: { embedded?: boolean
     }
   }
 
+  const [batch, setBatch] = useState<File[] | null>(null)
+  const pickMany = (list: FileList | File[] | null | undefined) => {
+    const all = Array.from(list || [])
+    if (!all.length) return
+    const pdfs = all.filter(f => /\.pdf$/i.test(f.name) || f.type === 'application/pdf')
+    if (!pdfs.length) {
+      setError('Please choose PDF files.')
+      return
+    }
+    if (pdfs.length === 1) {
+      setBatch(null)
+      pick(pdfs[0])
+      return
+    }
+    const skipped = all.length - pdfs.length
+    const over = Math.max(0, pdfs.length - MAX_PDF_BATCH)
+    setRes(null)
+    setFile(null)
+    setPwKind(null)
+    setError(
+      [
+        skipped ? `${skipped} file(s) were not PDFs and were left out.` : '',
+        over ? `Up to ${MAX_PDF_BATCH} PDFs at a time: the first ${MAX_PDF_BATCH} were taken, ${over} left out.` : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
+    )
+    setBatch(pdfs.slice(0, MAX_PDF_BATCH))
+  }
   const pick = (f: File | null | undefined) => {
     if (!f) return
     if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
@@ -221,6 +251,7 @@ export default function PdfStatements({ embedded = false }: { embedded?: boolean
       return
     }
     setFile(f)
+    setBatch(null)
     setPwKind(null)
     run(f)
   }
@@ -372,7 +403,7 @@ export default function PdfStatements({ embedded = false }: { embedded?: boolean
         onDrop={e => {
           e.preventDefault()
           setDrag(false)
-          pick(e.dataTransfer.files?.[0])
+          pickMany(e.dataTransfer.files)
         }}
         onClick={() => fileRef.current?.click()}
         style={{
@@ -388,9 +419,10 @@ export default function PdfStatements({ embedded = false }: { embedded?: boolean
           ref={fileRef}
           type="file"
           accept="application/pdf,.pdf"
+          multiple
           style={{ display: 'none' }}
           onChange={e => {
-            pick(e.target.files?.[0])
+            pickMany(e.target.files)
             e.target.value = ''
           }}
         />
@@ -401,11 +433,11 @@ export default function PdfStatements({ embedded = false }: { embedded?: boolean
             <div style={{ fontWeight: 700 }}>
               {res
                 ? `Checked ${file?.name}. Drop another PDF to start over`
-                : 'Drop a statement PDF here, or click to choose'}
+                : 'Drop a statement PDF here, or click to choose (up to 10 at once)'}
             </div>
             {!res && (
               <div style={{ color: muted, fontSize: '0.85rem', marginTop: 6 }}>
-                Up to 15 MB. Read on our server without AI and not stored. Use the PDF from your bank, not a scan.
+                Up to 15 MB each. Read on our server without AI and not stored. Use the PDF from your bank, not a scan.
               </div>
             )}
           </div>
@@ -432,6 +464,21 @@ export default function PdfStatements({ embedded = false }: { embedded?: boolean
             </a>
           )}
         </div>
+      )}
+
+      {batch && (
+        <PdfBatch
+          kind="bank"
+          files={batch}
+          onReview={f => {
+            setBatch(null)
+            pick(f)
+          }}
+          onClose={() => {
+            setBatch(null)
+            setError('')
+          }}
+        />
       )}
 
       {res && (
