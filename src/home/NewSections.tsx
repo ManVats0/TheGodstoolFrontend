@@ -409,7 +409,16 @@ export function SecuritySection({ Icon }: { Icon: IconType }) {
               </li>
             ))}
           </ul>
+          <p className="hm-small">{s.gdprLine}</p>
           <p className="hm-small">
+            {s.trustLinks.map(([label, href]) => (
+              <span key={href}>
+                <a className="hm-priv-link" href={href}>
+                  {label} →
+                </a>
+                <br />
+              </span>
+            ))}
             <a className="hm-priv-link" href={s.href}>
               {s.link} →
             </a>

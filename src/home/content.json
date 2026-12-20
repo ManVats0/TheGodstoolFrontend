@@ -31,7 +31,8 @@
     "founder": "Built by Aman Sharma, who has worked as a data analyst at a well-known Indian company.",
     "trial": "Start the 14-day trial",
     "shotAlt": "The analysis screen of The God's Tool showing 37,880 rows checked and 221 problems found, with 206 duplicate rows and 15 outliers",
-    "shotCaption": "A real screen from the app: 221 problems found in a 37,880-row file"
+    "shotCaption": "A real screen from the app: 221 problems found in a 37,880-row file",
+    "trustLink": "Trust centre"
   },
   "different": {
     "id": "different",
@@ -589,7 +590,22 @@
     "figCaption": "Where your data goes: your full file stays with you and our servers. Only a description of its structure goes to the AI.",
     "link": "Read how AI cleaning works without seeing your rows",
     "href": "/blog/how-ai-cleaning-keeps-your-data-private",
-    "policy": "Full details in the privacy policy"
+    "policy": "Full details in the privacy policy",
+    "gdprLine": "Built around GDPR principles: collect little, say what we do, and let you erase your data. We claim no certificate, and every claim here links to where you can check it.",
+    "trustLinks": [
+      [
+        "Trust centre",
+        "/trust.html"
+      ],
+      [
+        "Your data rights",
+        "/gdpr.html"
+      ],
+      [
+        "Providers we use",
+        "/subprocessors.html"
+      ]
+    ]
   },
   "footer": {
     "tag": "Made for anyone who gets handed messy data",
@@ -689,6 +705,18 @@
       {
         "title": "Legal",
         "links": [
+          [
+            "Trust centre",
+            "/trust.html"
+          ],
+          [
+            "Your data rights (GDPR)",
+            "/gdpr.html"
+          ],
+          [
+            "Providers we use",
+            "/subprocessors.html"
+          ],
           [
             "Privacy policy",
             "/privacy"

@@ -1271,7 +1271,8 @@ export default function App() {
                 <p className="hm2-hero-note">
                   {content.hero.tryNote} {content.hero.note}{' '}
                   <a href={content.privacy.href}>{content.hero.privacyLine}</a>{' '}
-                  <a href="/accuracy.html">See the test results.</a>
+                  <a href="/accuracy.html">See the test results.</a>{' '}
+                  <a href="/trust.html">{content.hero.trustLink}</a>
                 </p>
               </div>
               <HeroVisual />

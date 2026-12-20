@@ -9,6 +9,7 @@ import App from './App'
 import UpgradeNotice from './components/UpgradeNotice'
 import StatusBanner from './components/StatusBanner'
 import ChatWidget from './components/ChatWidget'
+import CookieBanner from './components/CookieBanner'
 import './index.css'
 import { hostRedirect } from './hosts'
 import { initAnalytics } from './analytics'
@@ -23,6 +24,7 @@ if (!hostRedirect())
         <UpgradeNotice />
         <StatusBanner />
         <ChatWidget />
+        <CookieBanner />
       </BrowserRouter>
     </StrictMode>
   )
