@@ -188,6 +188,64 @@ export function HowSection({ Icon, onTry }: { Icon: IconType; onTry: () => void 
   )
 }
 
+/* ───────────── The deal, in order ───────────── */
+export function DealSection({ Icon, onTry, onRegister }: { Icon: IconType; onTry: () => void; onRegister: () => void }) {
+  const d = content.deal
+  return (
+    <section id="deal" className="hm-sec" aria-labelledby="hm-deal">
+      <div className="hm2-wide">
+        <header className="hm-head">
+          <h2 id="hm-deal">{d.h2}</h2>
+          <p>{d.intro}</p>
+        </header>
+        <ol className="hm2-how">
+          {d.items.map(it => (
+            <li key={it.title}>
+              <div className="hm2-how-top">
+                <span className="hm2-how-icon">
+                  <Icon name={it.icon} size={28} />
+                </span>
+                <span className="hm2-how-n">{it.when}</span>
+              </div>
+              <h3>{it.title}</h3>
+              <p>{it.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="hm2-win">
+          <h3>{d.winH}</h3>
+          <ul>
+            {d.wins.map(w => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+          <p className="hm-small">{d.limits}</p>
+        </div>
+        <div className="hm-center">
+          <button
+            className="cta-btn"
+            onClick={() => {
+              track('deal_cta_click', { cta: 'try' })
+              onTry()
+            }}
+          >
+            {d.cta}
+          </button>{' '}
+          <button
+            className="cta-btn-outline"
+            onClick={() => {
+              track('deal_cta_click', { cta: 'trial' })
+              onRegister()
+            }}
+          >
+            {d.cta2}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /* ───────────── Feature cards ───────────── */
 export function FeatureCards({ Icon }: { Icon: IconType }) {
   const f = content.features
