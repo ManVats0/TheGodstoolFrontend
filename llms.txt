@@ -2,7 +2,7 @@
 
 > A web app that cleans messy data. Upload a CSV, link a Google Sheet or connect a database, review the problems it finds, and fix them by describing what you want in plain English. Cleaning steps can be saved, edited as SQL and run again on a schedule.
 
-It is made for bookkeepers, accountants, freelancers, analysts and small teams who regularly receive messy spreadsheets and exports, and for data teams that need to keep database tables clean on a schedule.
+It is made for data analysts, data engineers and data scientists, who want cleaning steps they can read, edit as SQL and run again; for finance, operations and marketing teams; and for bookkeepers, accountants and freelancers, who regularly receive messy spreadsheets and exports.
 
 ## When it fits
 - Cleaning a messy CSV export: duplicates, blanks, broken dates, inconsistent names, numbers stored as text.
@@ -19,12 +19,12 @@ It is made for bookkeepers, accountants, freelancers, analysts and small teams w
 - It is not a data warehouse, BI dashboard or ETL platform for moving large volumes of data.
 
 ## Key facts
-- Free plan: up to 3 sources, CSV files up to 5 MB, 5,000 rows per run, 1 pipeline. New accounts get a 14-day trial with every feature included, no card needed.
+- Free plan: 3 sources (CSV and Google Sheets), CSV files up to 5 MB, 5,000 rows per run, 1 pipeline. New accounts get a 14-day trial with every feature included, no card needed.
 - Paid plans (USD per month): Lite $19, Starter $39, Pro $79, Team $199.
 - Credits: pay as you go with no subscription. One credit pays for one AI action, about $0.03 each, minimum top-up $2.
 - Quotes: bulk credits, team plans, database or API sources and invoicing are quoted by email. Request one at https://www.thegodstool.com/#quote or write to contact@thegodstool.com. Quotes cover access to the tool, not a done-for-you cleaning service.
 - Sources: CSV, Google Sheets, MySQL, PostgreSQL, BigQuery, MongoDB, AWS (RDS, S3, DynamoDB, Redshift), Google Cloud Storage, Cloud SQL, Databricks, REST APIs, Google Analytics 4.
-- Security: data is encrypted in transit and is not sold. AI features run in private mode: Claude (Anthropic) receives the instruction, column names and a structural summary, never actual rows. See https://www.thegodstool.com/privacy.html
+- Security: data is encrypted in transit and is not sold. AI features run in private mode by default: Claude (Anthropic) receives the instruction, column names and a structural summary, never actual rows. A workspace admin can choose to share a few sample rows. That is off until they do. See https://www.thegodstool.com/privacy.html
 
 ## Pages
 - [Home](https://www.thegodstool.com/): what it does, who it is for, pricing, quote form and FAQ

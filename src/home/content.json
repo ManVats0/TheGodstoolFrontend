@@ -7,7 +7,8 @@
     "description": "Fix duplicates, blanks and messy dates in CSV files, Google Sheets and databases. Describe the fix in plain English, re-run it on a schedule. Free plan.",
     "ogTitle": "Clean messy data in minutes, not hours",
     "ogDescription": "Upload a CSV, link a Google Sheet or connect a database. It finds the problems, you approve the fixes. Free plan, no card needed.",
-    "updated": "2026-11-01"
+    "updated": "2026-11-01",
+    "privacyFact": "AI features run in private mode by default: Claude (Anthropic) receives the instruction, column names and a structural summary, never actual rows. A workspace admin can choose to share a few sample rows. That is off until they do."
   },
   "hero": {
     "eyebrow": "For data analysts, and anyone handed messy data",
@@ -38,16 +39,16 @@
     "intro": "Most cleaning tools ask you to trust them. This one is built so you can check it.",
     "items": [
       {
-        "title": "The AI does not read your rows",
-        "body": "In Private Mode the AI gets your sentence and the column names with a summary of each column. It writes the steps, and we run them on your full file on our side. Admins can choose to share sample rows. It is off until they do.",
-        "href": "/accuracy.html#privacy-test",
-        "link": "See the privacy test"
-      },
-      {
         "title": "Every fix is SQL you can read",
         "body": "Each fix you approve becomes a step you can open, edit as SQL and run again, by hand or on a schedule. No black box, and nothing runs that you have not approved.",
         "href": "#how",
         "link": "See how it works"
+      },
+      {
+        "title": "The AI does not read your rows",
+        "body": "In Private Mode the AI gets your sentence and the column names with a summary of each column. It writes the steps, and we run them on your full file on our side. Admins can choose to share sample rows. It is off until they do.",
+        "href": "/accuracy.html#privacy-test",
+        "link": "See the privacy test"
       },
       {
         "title": "Bank rows are proven, not guessed",
@@ -86,7 +87,7 @@
     "h2": "Built for people who get handed bad data.",
     "items": [
       {
-        "title": "Analysts, data engineers and data scientists",
+        "title": "Data analysts, data engineers and data scientists",
         "body": "Stop rewriting the same cleaning script for every export. Describe a fix in plain English, edit the steps as SQL when you want control, save them as a pipeline and run it again or on a schedule. Connect MySQL, PostgreSQL, BigQuery, MongoDB and more. In Private Mode the AI sees column names and a summary, never your rows.",
         "cta": "Try it free",
         "action": "register"
@@ -446,7 +447,7 @@
   "privacy": {
     "id": "private-ai",
     "eyebrow": "Private by default",
-    "h2": "The AI helps you clean. In private mode it never reads your rows.",
+    "h2": "The AI helps you clean. In private mode it does not read your rows.",
     "body": "When you ask for a fix in plain English, the AI gets your sentence and a short description of each column, such as \"a column of emails\" or \"dates written like 03/04/1990\". It writes the cleaning steps. We run them on your full file, on our side. By default, none of your rows or cell values are sent to the AI.",
     "points": [
       "Your full file is processed on our servers, not sent to the AI",

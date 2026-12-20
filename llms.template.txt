@@ -1,0 +1,45 @@
+# The God's Tool
+
+> A web app that cleans messy data. Upload a CSV, link a Google Sheet or connect a database, review the problems it finds, and fix them by describing what you want in plain English. Cleaning steps can be saved, edited as SQL and run again on a schedule.
+
+{{AUDIENCE}}
+
+## When it fits
+- Cleaning a messy CSV export: duplicates, blanks, broken dates, inconsistent names, numbers stored as text.
+- Fixing a Google Sheet without writing formulas or scripts.
+- Cleaning a MySQL, PostgreSQL, BigQuery or MongoDB table, including databases behind a firewall, with reviewable SQL.
+- Turning any text-based PDF with a table in it into plain rows and columns, cleaning it with one-click steps (trim spaces, remove empty rows, join wrapped lines, numbers, dates, duplicates) and downloading a CSV. Not for scans or photos. Trial and paid plans.
+- Turning a bank statement PDF into a table that is checked row by row against the statement's own running balances, with doubtful rows flagged next to the PDF (paid plans and trial).
+- Repeating the same cleanup every week or month, with an alert when a column changes shape.
+- Charting cleaned data in Looker Studio: one button copies the data into a new Google Sheet in your own Google account and opens a Looker Studio report on it (needs a Google account; Looker Studio is free from Google).
+
+## When it does not fit
+- It is software you operate yourself, not a done-for-you cleaning service.
+- It does not read scanned or photographed statements, or statements that print no running balance, and it does not import into accounting software.
+- It is not a data warehouse, BI dashboard or ETL platform for moving large volumes of data.
+
+## Key facts
+{{FREE}}
+{{PRICES}}
+- Credits: pay as you go with no subscription. One credit pays for one AI action, about $0.03 each, minimum top-up $2.
+- Quotes: bulk credits, team plans, database or API sources and invoicing are quoted by email. Request one at https://www.thegodstool.com/#quote or write to contact@thegodstool.com. Quotes cover access to the tool, not a done-for-you cleaning service.
+- Sources: CSV, Google Sheets, MySQL, PostgreSQL, BigQuery, MongoDB, AWS (RDS, S3, DynamoDB, Redshift), Google Cloud Storage, Cloud SQL, Databricks, REST APIs, Google Analytics 4.
+{{SECURITY}}
+
+## Pages
+- [Home](https://www.thegodstool.com/): what it does, who it is for, pricing, quote form and FAQ
+- [FAQ](https://www.thegodstool.com/faq.html): common questions
+- [Guides](https://www.thegodstool.com/guides.html): all the data cleaning guides on one page
+- [Bank statement PDF to Excel](https://www.thegodstool.com/bank-statement-pdf-to-excel.html): how the row-by-row balance check works, what it cannot do
+- [Fix mixed and ambiguous dates in a CSV](https://www.thegodstool.com/fix-mixed-date-formats-csv.html): how to find a CSV's day and month order, convert to YYYY-MM-DD, and what to do when the file can't tell you
+- [Remove duplicate customers in a CSV](https://www.thegodstool.com/remove-duplicate-customers-csv.html): merging customers spelled differently, with a review step and a check for record versus transaction rows
+- [Fix numbers stored as text in a CSV](https://www.thegodstool.com/fix-numbers-stored-as-text-csv.html): N/A, dashes, brackets and decimal commas in amount columns, and whether a blank means zero
+- [CSV data cleaning checklist](https://www.thegodstool.com/csv-data-cleaning-checklist.html): ten checks in order, ending with a reconciliation against the original
+- [PDF table to Excel or CSV](https://www.thegodstool.com/pdf-table-to-excel-csv.html): why copying from a PDF breaks, how tables are read, what to clean afterwards, and what it cannot do
+- [Free try: PDF table to CSV and CSV cleaner](https://www.thegodstool.com/try.html): drop one PDF table or CSV with no sign-up, see what is wrong and download it cleaned, up to 5,000 rows; 5 MB, text PDFs only, not stored
+- [About](https://www.thegodstool.com/about.html): who builds it (Aman Sharma, who has worked as a data analyst at a well-known Indian company), why, how it was tested, and what it is not
+- [Accuracy test results](https://www.thegodstool.com/accuracy.html): measured results for the bank statement reader (1,280 of 1,280 rows exact, 20 of 20 planted errors flagged, on generated files) and the problem finder, read and write checks for PostgreSQL, MySQL-compatible databases, REST APIs, MongoDB-compatible, AWS and Google Cloud Storage (emulated) sources and the secure tunnel, and (on a simulated API) Google Sheets, the known limits, and downloadable test files to check them
+- [Pricing](https://www.thegodstool.com/pricing): plans and credits
+- [Blog](https://www.thegodstool.com/blog): guides on cleaning data and keeping it safe
+- [Contact](https://www.thegodstool.com/contact)
+- [Privacy](https://www.thegodstool.com/privacy.html), [Terms](https://www.thegodstool.com/terms.html), [Refunds](https://www.thegodstool.com/refund.html)

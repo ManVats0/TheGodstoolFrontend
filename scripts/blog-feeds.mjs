@@ -38,7 +38,7 @@ if (fs.existsSync(smPath)) {
     .filter(p => !sm.includes(`/blog/${p.slug}<`))
     .map(
       p =>
-        `  <url>\n    <loc>${SITE}/blog/${esc(p.slug)}</loc>\n    <lastmod>${esc(p.published)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`
+        `  <url>\n    <loc>${SITE}/blog/${esc(p.slug)}</loc>\n    <lastmod>${esc(p.published.length === 7 ? p.published + "-01" : p.published)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`
     )
     .join('')
   sm = sm.replace('</urlset>', urls + '</urlset>')
