@@ -1280,3 +1280,11 @@
 .hm2-win li {
   margin-bottom: 6px;
 }
+
+a.hm-link {
+  display: inline-block;
+  text-decoration: none;
+}
+a.hm-link:hover {
+  text-decoration: underline;
+}
