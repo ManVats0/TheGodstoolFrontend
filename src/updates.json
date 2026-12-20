@@ -243,5 +243,15 @@
     "checked": "Tested in a browser with a fake server for expired sign-in, a short outage and a long outage.",
     "link": "/dashboard",
     "linkLabel": "Fix"
+  },
+  {
+    "id": "pr-112",
+    "date": "2026-12-20T12:45:22Z",
+    "title": "Read up to 10 PDFs at once",
+    "text": "PDF to data now accepts up to 10 PDFs in one go, for tables and bank statements. Each file is read and checked on its own, and you can download them separately or as one merged CSV with a Source file column.",
+    "youCan": "Drop a year of statements in one go and download one CSV.",
+    "checked": "Tested in a browser with a fake server, including a failed file in the middle and the plan limit.",
+    "link": "/pdf",
+    "linkLabel": "New"
   }
 ]
