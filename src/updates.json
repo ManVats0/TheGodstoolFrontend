@@ -293,5 +293,15 @@
     "checked": "Cookie notice tested in a browser. Pages built and checked automatically.",
     "link": "/trust.html",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-117",
+    "date": "2026-12-20T15:35:42Z",
+    "title": "Download your data or delete your account yourself",
+    "text": "A new Your data and account page lets you download a copy of everything we hold about you, or delete your account, without writing to us.",
+    "youCan": "Open Your data and account from the sidebar, download your data, or delete your account. Your subscription is cancelled first so you are not charged again.",
+    "checked": "Tested end to end on a real database: wrong password refused, team owners protected, other people's data untouched.",
+    "link": "/account",
+    "linkLabel": "New"
   }
 ]
