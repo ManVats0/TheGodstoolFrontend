@@ -204,7 +204,7 @@ export default function Contact() {
               lineHeight: 1.7,
             }}
           >
-            Ask a question, request a connector, or ask for a quote. We reply by email, usually within 2 business days.
+            Ask a question, request a connector, or ask for a quote. We reply by email, usually within 2 business days. The God's Tool is built by Aman Sharma.
           </p>
         </div>
 

@@ -11,7 +11,7 @@ type Cycle = 'monthly' | 'yearly'
 const PLANS = [
   {
     key: 'lite',
-    forWho: "For occasional jobs, one person, a few AI actions a day.",
+    forWho: "Connect all your data. One person, 4 AI actions a day.",
     usdMonthly: 19,
     name: 'Lite',
     monthlyPrice: '₹774',
@@ -25,7 +25,7 @@ const PLANS = [
   },
   {
     key: 'starter',
-    forWho: "For one analyst who cleans data every week.",
+    forWho: "Repeat your cleanup every week. One person, 35 AI actions a day.",
     usdMonthly: 39,
     name: 'Starter',
     monthlyPrice: '₹1,634',
@@ -41,7 +41,7 @@ const PLANS = [
   },
   {
     key: 'pro',
-    forWho: "For a few people sharing the same cleaning steps.",
+    forWho: "Share it with a few people. 5 signed in at once.",
     usdMonthly: 79,
     name: 'Pro',
     monthlyPrice: '₹3,354',
@@ -55,7 +55,7 @@ const PLANS = [
   },
   {
     key: 'team',
-    forWho: "For a team that works in the app all day.",
+    forWho: "Run it for a team. 15 signed in at once.",
     usdMonthly: 199,
     name: 'Team',
     monthlyPrice: '₹6,794',
@@ -904,6 +904,53 @@ export default function Pricing() {
           Credits never expire. They are used after your plan's daily AI allowance, or on their own with no
           subscription. A receipt is emailed and saved under Billing.
         </p>
+      </div>
+
+
+      <div style={{ maxWidth: '1100px', width: '100%', marginTop: '40px', fontFamily: 'inherit' }}>
+        <div style={{ color: 'white', fontWeight: 700, fontSize: '1rem', marginBottom: '4px', fontFamily: 'inherit' }}>
+          What each plan includes
+        </div>
+        <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.78rem', marginBottom: '10px', lineHeight: 1.5 }}>
+          The real limits, so there are no surprises. The 14-day trial has everything switched on.
+        </div>
+        <div style={{ overflowX: 'auto', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12 }}>
+          <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 760, fontSize: '0.78rem', color: 'rgba(255,255,255,0.8)' }}>
+            <thead>
+              <tr style={{ background: 'rgba(255,255,255,0.04)' }}>
+                {['', 'Free', 'Lite', 'Starter', 'Pro', 'Team'].map(h => (
+                  <th key={h} style={{ textAlign: 'left', padding: '10px 12px', color: 'white', fontWeight: 700 }}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Data sources', 'CSV and Google Sheets, up to 3 saved', 'All, including databases', 'All', 'All', 'All'],
+                ['Saved pipelines', '1, run by hand', 'No plan cap, can be scheduled', 'No plan cap, can be scheduled', 'No plan cap, can be scheduled', 'No plan cap, can be scheduled'],
+                ['Rows per run', '5,000', 'No plan cap*', 'No plan cap*', 'No plan cap*', 'No plan cap*'],
+                ['CSV saved as a source', 'Up to 5 MB', 'Up to 50 MB', 'Up to 50 MB', 'Up to 50 MB', 'Up to 50 MB'],
+                ['AI actions a day', 'None included, use credits', '4', '35', '110', '150'],
+                ['PDF to data', 'The free try on the home page, one file', 'Up to 10 PDFs at once, 15 MB each', 'Same', 'Same', 'Same'],
+                ['Signed in at once', '1', '1', '1', '5', '15'],
+                ['Support', 'Help chat and contact form', 'Help chat and contact form', 'Email', 'Priority', 'Priority'],
+              ].map(row => (
+                <tr key={row[0]} style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+                  {row.map((c, i) => (
+                    <td key={i} style={{ padding: '9px 12px', verticalAlign: 'top', color: i === 0 ? 'white' : undefined, fontWeight: i === 0 ? 600 : 400 }}>
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.74rem', marginTop: 8, lineHeight: 1.5 }}>
+          * Databases are read up to 500,000 rows per run. Credits pay for AI actions beyond a plan's daily number.
+          Prices and plans are listed above; Enterprise is quoted.
+        </div>
       </div>
 
       <div style={{ maxWidth: '760px', width: '100%', marginTop: '40px', fontFamily: 'inherit' }}>
