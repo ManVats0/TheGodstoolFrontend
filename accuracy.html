@@ -76,6 +76,20 @@
 </tbody></table></div>
 <p><small>4 layouts: separate withdrawal and deposit columns, debit and credit columns, one signed amount column, and money out and money in columns. Dates in 4 formats. Statements run 40 to 88 rows over 1 to 2 pages. Indian and US number formats.</small></p>
 
+<h2 id="layouts">Harder statement layouts</h2>
+<p>After the first round we tested 40 more generated statements (1,842 rows) in 8 layouts made to copy things real banks print: a phone number and page number above the column headings, short "Dr" and "Cr" headings with a value date and cheque number, Indian digit grouping (3,43,542.02), brackets for debits, wrapped narrations, brought-forward lines and a single signed amount column. We tested on 20 December 2026. Two layouts failed. We fixed the reader and ran the same files again.</p>
+<div class="scroll"><table>
+<thead><tr><th>Layout</th><th>Rows</th><th>Before the fix</th><th>After the fix</th></tr></thead>
+<tbody>
+<tr><td>Six layouts: Dr/Cr suffix, withdrawal and deposit columns, brackets, brought-forward lines, signed amounts, three-line narrations</td><td>1,430</td><td>1,430 exact</td><td class="ok">1,430 exact</td></tr>
+<tr><td>Phone number and page number printed above the column headings</td><td>201</td><td class="warn">0 read. The reader found no rows and told you rows may be lost.</td><td class="ok">201 exact</td></tr>
+<tr><td>Short "Dr" and "Cr" headings, with value date and cheque number</td><td>211</td><td class="warn">81 exact. 130 wrong, every one flagged.</td><td class="ok">211 exact</td></tr>
+<tr><td><b>All layouts</b></td><td>1,842</td><td>1,511 exact. <b>0 wrong rows passed as verified.</b></td><td class="ok">1,842 exact. <b>0 wrong rows passed as verified.</b></td></tr>
+</tbody></table></div>
+<p>What was wrong: a line above the headings was read as part of them, so the columns were misread. And a short heading printed to the left of its right-aligned numbers sent debit amounts into the credit column. The reader now decides which number belongs to which column from where the numbers are printed. Before the fix, both failures were safe: no wrong row passed as verified. They still made good statements unreadable, which is why we fixed them.</p>
+<p>We also re-ran the first 40 files after the change: still 1,280 of 1,280 rows exact and 20 of 20 changed amounts flagged. The new files and their answers are in the download below, in <code>statements_harder</code>.</p>
+<p><small>Here a row counts as exact when its amount (as a debit or credit) and its balance both match the answer. What this does not show: these layouts are our guesses at what banks print. They are generated, not real statements, and we have not tested a real bank's file. We did not test changed amounts on the new layouts, only on the first 20 files. One of our own test files first printed narrations over the amount columns, which no real statement does. We fixed that file, not the reader, and the numbers above use the fixed file.</small></p>
+
 <h2 id="free-try">Problem finder (the free try)</h2>
 <p>We planted a known number of each problem in 12 CSV files (81 to 191 rows each) and counted what the finder reported. Three of the files were clean controls.</p>
 <div class="scroll"><table>
@@ -196,12 +210,12 @@
 <h2>Check it yourself</h2>
 <p>Download the exact files we used, with the right answers, and run them through our free try or any other tool.</p>
 <ol>
-<li>Download the zip below. It holds 40 statement PDFs, 12 CSVs and the answers (a .json file next to each PDF, and <code>answers.json</code> for the CSVs).</li>
+<li>Download the zip below. It holds 80 statement PDFs (40 in the first round, 40 harder layouts), 12 CSVs and the answers (a .json file next to each PDF, and <code>answers.json</code> for the CSVs).</li>
 <li>Upload a file to the <a href="/try.html">free try</a>. No sign-up and no card.</li>
 <li>Compare what comes back with the answer file. For the statements, check that every row matches, and that the <code>tamper_</code> files show a flagged row near the number given in their .json.</li>
 <li>Count three things: fixed correctly, flagged for review, wrong without a flag. If you find a wrong row without a flag, <a href="/contact">tell us</a>. We would rather fix it than miss it.</li>
 </ol>
-<p><a class="btn" href="/accuracy-test-files.zip" download>Download the test files (250 KB)</a><a class="btn alt" href="/try.html">Try one file free</a></p>
+<p><a class="btn" href="/accuracy-test-files.zip" download>Download the test files (400 KB)</a><a class="btn alt" href="/try.html">Try one file free</a></p>
 
 <h2>How we ran it</h2>
 <ul>
@@ -225,7 +239,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "WebPage", "name": "Accuracy Test Results | The God's Tool", "url": "https://www.thegodstool.com/accuracy.html", "description": "Measured results for the bank statement reader and problem finder, what they get wrong, and test files you can download to check us.", "dateModified": "2026-12-16"},
+    {"@type": "WebPage", "name": "Accuracy Test Results | The God's Tool", "url": "https://www.thegodstool.com/accuracy.html", "description": "Measured results for the bank statement reader and problem finder, what they get wrong, and test files you can download to check us.", "dateModified": "2026-12-20"},
     {"@type": "FAQPage", "mainEntity": [
       {"@type": "Question", "name": "Does a 100% result on these files mean it is 100% accurate on mine?", "acceptedAnswer": {"@type": "Answer", "text": "No. The files have known layouts and clean text. Real statements vary, and a scan or a missing balance column will not read. Every row is checked against the running balance and flagged when it does not add up."}},
       {"@type": "Question", "name": "Why are the files generated?", "acceptedAnswer": {"@type": "Answer", "text": "So the right answer for every row is known and the files can be shared without exposing anyone's data. Real statements, with permission and details removed, are planned."}},
