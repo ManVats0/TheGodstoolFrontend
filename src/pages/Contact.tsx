@@ -11,10 +11,18 @@ const PLAN_LABELS: Record<string, string> = {
   enterprise: 'Enterprise',
 }
 
+const TOPICS = [
+  { key: 'question', label: 'A question', hint: 'Tell us what you are trying to clean and what you expected to happen.' },
+  { key: 'quote', label: 'A team or company quote', hint: 'Tell us how many people, which data sources, and whether you need schedules or approvals.' },
+  { key: 'connector', label: 'A connector I need', hint: 'Name the database or app and what you want to do with its data.' },
+  { key: 'problem', label: 'Something is not working', hint: 'Say which page, what you did, and what you saw. Do not send passwords or real customer data.' },
+]
+
 export default function Contact() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [topic, setTopic] = useState('question')
   const [status, setStatus] = useState<'idle' | 'loading' | 'sent' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   const [honeypot, setHoneypot] = useState('')
@@ -77,7 +85,7 @@ export default function Contact() {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, message: `[${TOPICS.find(t => t.key === topic)?.label || 'Question'}] ${form.message}` }),
       })
       const data = await res.json()
       if (!res.ok || !data.success) {
@@ -281,6 +289,33 @@ export default function Contact() {
               tabIndex={-1}
               autoComplete="off"
             />
+
+            <div role="radiogroup" aria-label="What is this about?" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {TOPICS.map(t => (
+                <button
+                  key={t.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={topic === t.key}
+                  onClick={() => setTopic(t.key)}
+                  style={{
+                    background: topic === t.key ? 'rgba(124,58,237,0.3)' : 'rgba(255,255,255,0.04)',
+                    border: `1px solid ${topic === t.key ? '#a78bfa' : 'rgba(255,255,255,0.14)'}`,
+                    color: 'white',
+                    borderRadius: 999,
+                    padding: '7px 14px',
+                    fontSize: '0.8rem',
+                    fontFamily: 'inherit',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', marginTop: -6 }}>
+              {TOPICS.find(t => t.key === topic)?.hint}
+            </div>
 
             <input
               className="contact-input"

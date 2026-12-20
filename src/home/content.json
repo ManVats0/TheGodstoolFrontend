@@ -10,9 +10,9 @@
     "updated": "2026-11-01"
   },
   "hero": {
-    "eyebrow": "For analysts, finance teams and anyone handed messy data",
+    "eyebrow": "For analysts, data engineers and anyone handed messy data",
     "h1": "Clean messy data in minutes, not hours.",
-    "sub": "Upload a messy CSV or PDF table. See what is wrong, approve the fixes in plain English, and download it clean. Google Sheets and databases work too.",
+    "sub": "Upload a messy CSV or PDF table, or connect a database. See what is wrong, approve the fixes in plain English, then save the steps as a pipeline you can edit as SQL and run again.",
     "note": "The free plan stays free. 14-day full trial, no card.",
     "primary": "Try it free",
     "secondary": "No file? Try a sample",
@@ -55,22 +55,22 @@
     "h2": "Built for people who get handed bad data.",
     "items": [
       {
-        "title": "Bookkeepers, accountants, freelancers and analysts",
-        "body": "Save the fixes once and run them again on the next export, instead of redoing them by hand. Stay on the free plan, or buy credits only for the days you need the AI. No monthly commitment.",
-        "cta": "Start free",
+        "title": "Analysts, data engineers and data scientists",
+        "body": "Stop rewriting the same cleaning script for every export. Describe a fix in plain English, edit the steps as SQL when you want control, save them as a pipeline and run it again or on a schedule. Connect MySQL, PostgreSQL, BigQuery, MongoDB and more. In Private Mode the AI sees column names and a summary, never your rows.",
+        "cta": "Try it free",
         "action": "register"
       },
       {
-        "title": "Teams in finance, operations and marketing",
+        "title": "Finance, operations and marketing teams",
         "body": "Share one set of cleaning steps so every report looks the same, whoever prepared it. Roles, approvals and an audit trail are already there.",
         "cta": "Ask for a team quote",
         "action": "quote"
       },
       {
-        "title": "Companies with databases",
-        "body": "Connect MySQL, PostgreSQL, BigQuery, MongoDB and more, clean the data once, and save the steps as a pipeline. Run it again when the data changes, or put it on a schedule. Sensitive sources can sit behind approvals.",
-        "cta": "Get a quote",
-        "action": "quote"
+        "title": "Bookkeepers, accountants and freelancers",
+        "body": "Clean a CSV or a bank statement PDF on the free plan, or buy credits only for the days you need the AI. No monthly commitment.",
+        "cta": "Start free",
+        "action": "register"
       }
     ]
   },
@@ -256,7 +256,7 @@
           "35 AI transforms a day",
           "Email support"
         ],
-        "featured": false
+        "featured": true
       },
       {
         "name": "Pro",
@@ -267,7 +267,7 @@
           "5 concurrent logins",
           "Priority support"
         ],
-        "featured": true
+        "featured": false
       },
       {
         "name": "Team",

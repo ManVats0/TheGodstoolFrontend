@@ -35,7 +35,7 @@ import Outreach from './pages/Outreach'
 import { API_BASE } from './config'
 import content from './home/content.json'
 import { EstimateSection } from './home/EstimateSection'
-import { QuoteSection, FaqSection, scrollToQuote } from './home/HomeSections'
+import { QuoteSection, FaqSection, AudienceSection, scrollToQuote } from './home/HomeSections'
 import {
   HeroVisual,
   DemoSection,
@@ -1281,6 +1281,7 @@ export default function App() {
           <DemoSection onTry={() => goTry('demo')} />
           <HowSection Icon={LineIcon} onTry={() => goTry('how')} />
           <DealSection Icon={LineIcon} onTry={() => goTry('deal')} onRegister={() => handleEnter('register')} />
+          <AudienceSection onRegister={() => handleEnter('register')} />
           <FeatureCards Icon={LineIcon} />
           <IntegrationsSection />
           <AlertsSection Icon={LineIcon} />

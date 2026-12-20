@@ -11,6 +11,7 @@ type Cycle = 'monthly' | 'yearly'
 const PLANS = [
   {
     key: 'lite',
+    forWho: "For occasional jobs, one person, a few AI actions a day.",
     usdMonthly: 19,
     name: 'Lite',
     monthlyPrice: '₹774',
@@ -24,6 +25,7 @@ const PLANS = [
   },
   {
     key: 'starter',
+    forWho: "For one analyst who cleans data every week.",
     usdMonthly: 39,
     name: 'Starter',
     monthlyPrice: '₹1,634',
@@ -34,10 +36,12 @@ const PLANS = [
     color: '#22d3ee',
     bg: 'rgba(34,211,238,0.08)',
     border: 'rgba(34,211,238,0.25)',
-    badge: 'Best Value',
+    badge: 'Recommended',
+    highlight: true,
   },
   {
     key: 'pro',
+    forWho: "For a few people sharing the same cleaning steps.",
     usdMonthly: 79,
     name: 'Pro',
     monthlyPrice: '₹3,354',
@@ -46,12 +50,12 @@ const PLANS = [
     userLimit: 5,
     features: ['Everything in Starter', 'Priority support'],
     color: '#a78bfa',
-    bg: 'rgba(124,58,237,0.12)',
-    border: 'rgba(124,58,237,0.4)',
-    highlight: true,
+    bg: 'rgba(124,58,237,0.08)',
+    border: 'rgba(124,58,237,0.3)',
   },
   {
     key: 'team',
+    forWho: "For a team that works in the app all day.",
     usdMonthly: 199,
     name: 'Team',
     monthlyPrice: '₹6,794',
@@ -65,6 +69,7 @@ const PLANS = [
   },
   {
     key: 'enterprise',
+    forWho: "For large teams. Priced with you.",
     usdMonthly: null as number | null,
     name: 'Enterprise',
     monthlyPrice: '₹42,914',
@@ -642,6 +647,7 @@ export default function Pricing() {
               >
                 {plan.name}
               </div>
+              <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.78rem', marginTop: 4, lineHeight: 1.4 }}>{(plan as any).forWho}</div>
               <div
                 style={{
                   color: 'white',
@@ -664,6 +670,16 @@ export default function Pricing() {
                     {cycle === 'monthly' ? '/month' : '/year'}
                   </span>
                 )}
+              {cur === 'INR' && cycle === 'yearly' && (() => {
+                const n = (v: string) => Number(String(v).replace(/[^0-9]/g, '')) || 0
+                const save = n(plan.monthlyPrice) * 12 - n(plan.yearlyPrice)
+                const pct = Math.round((save / (n(plan.monthlyPrice) * 12)) * 100)
+                return save > 0 ? (
+                  <div style={{ color: '#34d399', fontSize: '0.78rem', marginTop: 4 }}>
+                    Save ₹{save.toLocaleString('en-IN')} a year ({pct}% less than paying monthly)
+                  </div>
+                ) : null
+              })()}
               </div>
             </div>
 
