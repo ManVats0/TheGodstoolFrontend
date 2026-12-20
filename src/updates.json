@@ -203,5 +203,15 @@
     "checked": "Looked at both pages at phone size and ran the sample button end to end on a test build.",
     "link": "/try.html?sample=1",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-108",
+    "date": "2026-12-20T06:38:23Z",
+    "title": "Clearer trial: what to do first and what happens on day 15",
+    "text": "The homepage now lays out the deal step by step, and the trial welcome and dashboard say what to do first and what happens when the trial ends.",
+    "youCan": "See exactly what you get, and when, before you sign up",
+    "checked": "Build passed and phone screenshot reviewed",
+    "link": "/#deal",
+    "linkLabel": "Improved"
   }
 ]
