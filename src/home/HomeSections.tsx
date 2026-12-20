@@ -41,6 +41,26 @@ export function ProblemSection() {
   )
 }
 
+export function DifferentSection() {
+  const d = content.different
+  return (
+    <section id={d.id} className="hm-sec" aria-labelledby="hm-different">
+      <Head id="hm-different" h2={d.h2} intro={d.intro} />
+      <div className="hm-grid hm-grid-4">
+        {d.items.map(it => (
+          <div key={it.title} className="hm-card">
+            <h3>{it.title}</h3>
+            <p>{it.body}</p>
+            <a className="hm-link" href={it.href}>
+              {it.link} →
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function AudienceSection({ onRegister }: { onRegister: () => void }) {
   const a = content.audience
   return (

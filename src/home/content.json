@@ -10,7 +10,7 @@
     "updated": "2026-11-01"
   },
   "hero": {
-    "eyebrow": "For analysts, data engineers and anyone handed messy data",
+    "eyebrow": "For data analysts, and anyone handed messy data",
     "h1": "Clean messy data in minutes, not hours.",
     "sub": "Upload a messy CSV or PDF table, or connect a database. See what is wrong, approve the fixes in plain English, then save the steps as a pipeline you can edit as SQL and run again.",
     "note": "The free plan stays free. 14-day full trial, no card.",
@@ -31,6 +31,37 @@
     "trial": "Start the 14-day trial",
     "shotAlt": "The analysis screen of The God's Tool showing 37,880 rows checked and 221 problems found, with 206 duplicate rows and 15 outliers",
     "shotCaption": "A real screen from the app: 221 problems found in a 37,880-row file"
+  },
+  "different": {
+    "id": "different",
+    "h2": "What makes it different",
+    "intro": "Most cleaning tools ask you to trust them. This one is built so you can check it.",
+    "items": [
+      {
+        "title": "The AI does not read your rows",
+        "body": "In Private Mode the AI gets your sentence and the column names with a summary of each column. It writes the steps, and we run them on your full file on our side. Admins can choose to share sample rows. It is off until they do.",
+        "href": "/accuracy.html#privacy-test",
+        "link": "See the privacy test"
+      },
+      {
+        "title": "Every fix is SQL you can read",
+        "body": "Each fix you approve becomes a step you can open, edit as SQL and run again, by hand or on a schedule. No black box, and nothing runs that you have not approved.",
+        "href": "#how",
+        "link": "See how it works"
+      },
+      {
+        "title": "Bank rows are proven, not guessed",
+        "body": "A bank statement PDF is read without AI and every row is checked against the statement's own running balance. Rows that do not add up are flagged, never fixed quietly.",
+        "href": "/bank-statement-pdf-to-excel.html",
+        "link": "See how the check works"
+      },
+      {
+        "title": "We publish the tests",
+        "body": "The results are on one page, including where it fails. We say what it cannot do: it reads text PDFs, not scans, and the AI can get a step wrong, which is why you approve each one.",
+        "href": "/accuracy.html",
+        "link": "Read the test results"
+      }
+    ]
   },
   "problem": {
     "h2": "You know how this goes.",
