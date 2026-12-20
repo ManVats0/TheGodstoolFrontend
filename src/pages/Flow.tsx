@@ -2863,7 +2863,7 @@ function localCsvMissingMessage(sourceObj: any, sourceId: string): string {
   } catch {
     // ignore
   }
-  return `The file "${sourceId}" is not loaded in this browser. We do not keep your data, so add it again in Data Sources, then run.${detail}`
+  return `The file "${sourceId}" is not loaded in this browser. We keep your data on your device only, so add it again in Data Sources, then run.${detail}`
 }
 
 export default function Flow() {
@@ -3251,7 +3251,11 @@ export default function Flow() {
         setSelectedSourceId(h.name)
         setDestinationEdited(false)
         setHandoffNote(
-          `Your cleaned file "${h.name}" is the source. It stays in this browser and is not saved on our servers, so after a reload add the file again in Data Sources. Add steps below, then press Save Pipeline.`
+          `Your cleaned file "${h.name}" is the source. ${
+            h.kept
+              ? 'It is kept on this device, not on our servers, until you sign out or clear your browser data.'
+              : 'It could not be kept on this device, so it will be gone after a reload.'
+          } Add steps below, then press Save Pipeline.`
         )
       } else if (h.role === 'dest' && h.name) {
         if (h.source && sources.some(s => s.name === h.source)) setSelectedSourceId(h.source)

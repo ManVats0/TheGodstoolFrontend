@@ -10,6 +10,7 @@ import { useStore, sourceKeyOf, isServerSource } from '../store'
 import { usePermissions } from '../usePermissions'
 import TimeSeriesChart from '../components/TimeSeriesChart'
 import { API_BASE } from '../config'
+import { saveLocalFile } from '../localFiles'
 import { lookerStudioUrl } from '../lookerStudio'
 import { checkAiAllowance, refreshCredits } from '../credits'
 import AiCostNote from '../components/AiCostNote'
@@ -183,15 +184,18 @@ function UseInPipelineButton({
       } catch {
         // Only a convenience for later messages.
       }
-      addSource({
+      const local = {
         id: crypto.randomUUID(),
         name: cleanedName,
-        type: 'csv',
+        type: 'csv' as const,
         file,
         filename: cleanedName,
         addedAt: new Date().toLocaleString(),
-      })
-      sessionStorage.setItem('gt_pipeline_handoff', JSON.stringify({ role, name: cleanedName }))
+      }
+      addSource(local)
+      // Keep it on this device (the browser's own storage, not our servers) so it survives a reload.
+      const kept = await saveLocalFile(local)
+      sessionStorage.setItem('gt_pipeline_handoff', JSON.stringify({ role, name: cleanedName, kept }))
       navigate('/flow')
     } catch {
       setMsg('Could not load the cleaned file. Try again, or download it and add it in Data Sources.')

@@ -20,6 +20,7 @@ import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import NotificationPanel from './components/NotificationPanel'
 import { useStore } from './store'
+import { loadLocalFiles, clearLocalFiles } from './localFiles'
 import { lazy, Suspense } from 'react'
 import Contact from './pages/Contact'
 import Status from './pages/Status'
@@ -442,6 +443,15 @@ export default function App() {
       clearInterval(t)
       window.removeEventListener('focus', sync)
     }
+  }, [entered])
+
+  // Bring back cleaned files that were kept on this device (they never went to our servers).
+  useEffect(() => {
+    if (!entered) return
+    loadLocalFiles().then(list => {
+      const have = new Set(useStore.getState().sources.map(x => x.id))
+      list.filter(x => !have.has(x.id)).forEach(x => useStore.getState().addSource(x))
+    })
   }, [entered])
 
   // TeamGate finished a join: reload permissions, plan and the org's connections, then go to Sources.
@@ -1946,6 +1956,7 @@ export default function App() {
                   method: 'POST',
                   headers: { Authorization: `Bearer ${token}` },
                 }).catch(() => {})
+              clearLocalFiles()
               localStorage.removeItem('datapro_logged_in')
               localStorage.removeItem('datapro_plan')
               setUserPlan('none')
@@ -1980,6 +1991,7 @@ export default function App() {
               method: 'POST',
               headers: { Authorization: `Bearer ${token}` },
             }).catch(() => {})
+          clearLocalFiles()
           localStorage.removeItem('datapro_logged_in')
           localStorage.removeItem('datapro_plan')
           setUserPlan('none')

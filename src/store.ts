@@ -1,3 +1,4 @@
+import { deleteLocalFile } from './localFiles'
 import { track } from './analytics'
 import { create } from 'zustand'
 import { API_BASE } from './config'
@@ -335,7 +336,10 @@ export const useStore = create<AppState>((set, get) => ({
     track('source_added', { source_type: String((source as any).type || 'unknown') })
     set(s => ({ sources: [...s.sources, source] }))
   },
-  removeSource: id => set(s => ({ sources: s.sources.filter(src => src.id !== id) })),
+  removeSource: id => {
+    deleteLocalFile(id)
+    set(s => ({ sources: s.sources.filter(src => src.id !== id) }))
+  },
 
   loadingSourcesFromBackend: false,
   connections: [],
