@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCredits } from '../credits'
 import { onSite, signInUrl } from '../hosts'
+import content from '../home/content.json'
 
 type Cycle = 'monthly' | 'yearly'
 
@@ -566,7 +567,8 @@ export default function Pricing() {
           >
             Add any amount from {cur === 'USD' ? '$' : '₹'}
             {rates[cur].min.toLocaleString('en-IN')}. One credit pays for one AI action ({cur === 'USD' ? '$' : '₹'}
-            {rates[cur].perCredit} each). No subscription.
+            {rates[cur].perCredit} each), so {cur === 'USD' ? '$2' : '₹100'} is{' '}
+            {Math.floor((cur === 'USD' ? 2 : 100) / rates[cur].perCredit + 1e-9)} actions. No subscription.
           </div>
         </div>
         <button
@@ -772,138 +774,249 @@ export default function Pricing() {
       </div>
 
       <div
-        id="credits"
         style={{
-          marginTop: '40px',
-          background: 'rgba(124,58,237,0.1)',
-          border: '1px solid rgba(167,139,250,0.5)',
-          boxShadow: '0 0 40px rgba(124,58,237,0.18)',
-          borderRadius: '16px',
-          padding: '28px 30px',
-          maxWidth: '520px',
+          maxWidth: '980px',
           width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '14px',
+          marginTop: '28px',
+          padding: '18px 22px',
+          borderRadius: 14,
+          border: '1px solid rgba(52,211,153,0.35)',
+          background: 'rgba(52,211,153,0.07)',
+          fontFamily: 'inherit',
         }}
       >
-        <div>
-          <div
-            style={{
-              display: 'inline-block',
-              background: '#22d3ee',
-              color: '#0a0a1a',
-              fontSize: '0.68rem',
-              fontWeight: 700,
-              padding: '3px 10px',
-              borderRadius: '999px',
-              marginBottom: '10px',
-              fontFamily: 'inherit',
-            }}
-          >
-            No subscription
-          </div>
-          <div style={{ color: 'white', fontWeight: 800, fontSize: '1.3rem', fontFamily: 'inherit' }}>
-            Custom credits: pay only for what you use
-          </div>
-          <p
-            style={{
-              color: 'rgba(255,255,255,0.45)',
-              fontSize: '0.8rem',
-              marginTop: '6px',
-              lineHeight: 1.5,
-              fontFamily: 'inherit',
-            }}
-          >
-            Add credits when you need them. No subscription, no lock-in. Handy for a one-off project, or for a team that cannot wait on a procurement cycle.
-          </p>
+        <div style={{ color: 'white', fontWeight: 800, fontSize: '1.05rem' }}>
+          {content.pricing.everyPlan.title}{' '}
+          <span style={{ color: '#34d399', fontWeight: 600, fontSize: '0.85rem' }}>{content.pricing.everyPlan.note}</span>
         </div>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <label style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.68rem', fontFamily: 'inherit' }}>INR</label>
-            <input
-              type="number"
-              min="1"
-              placeholder="₹ amount"
-              value={customAmount}
-              onChange={e => handleINRChange(e.target.value)}
-              style={{
-                padding: '10px 12px',
-                borderRadius: '8px',
-                border: '1px solid rgba(255,255,255,0.15)',
-                background: 'rgba(0,0,0,0.3)',
-                color: 'white',
-                fontFamily: 'inherit',
-                fontSize: '0.9rem',
-                width: '100%',
-              }}
-            />
-          </div>
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <label style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.68rem', fontFamily: 'inherit' }}>USD</label>
-            <input
-              type="number"
-              min="1"
-              placeholder="$ amount"
-              value={customAmountUSD}
-              onChange={e => handleUSDChange(e.target.value)}
-              style={{
-                padding: '10px 12px',
-                borderRadius: '8px',
-                border: '1px solid rgba(255,255,255,0.15)',
-                background: 'rgba(0,0,0,0.3)',
-                color: 'white',
-                fontFamily: 'inherit',
-                fontSize: '0.9rem',
-                width: '100%',
-              }}
-            />
-          </div>
-        </div>
-        <p style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.68rem', fontFamily: 'inherit' }}>
-          {previewCredits > 0 ? (
-            <span style={{ color: '#34d399', fontWeight: 700 }}>
-              You get {previewCredits.toLocaleString('en-IN')} AI credits
-            </span>
-          ) : (
-            <span>
-              Minimum {customSym}
-              {rates[customCurrency].min.toLocaleString('en-IN')} · 1 credit = 1 AI action ({customSym}
-              {rates[customCurrency].perCredit} each)
-            </span>
-          )}
-          <br />
-          USD shown is an estimate; the exact rate is applied at checkout.
-        </p>
-        {customError && (
-          <div style={{ color: '#fca5a5', fontSize: '0.78rem', fontFamily: 'inherit' }}>{customError}</div>
-        )}
-        <button
-          onClick={handleCustomPayment}
-          disabled={customLoading}
+        <ul
           style={{
-            width: '100%',
-            padding: '12px',
-            background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
-            border: 'none',
-            borderRadius: '10px',
-            color: 'white',
-            fontWeight: 700,
-            fontSize: '0.85rem',
-            cursor: customLoading ? 'not-allowed' : 'pointer',
-            fontFamily: 'inherit',
-            letterSpacing: '0.05em',
-            opacity: customLoading ? 0.6 : 1,
+            listStyle: 'none',
+            margin: '12px 0 0',
+            padding: 0,
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '8px 24px',
           }}
         >
-          {customLoading ? 'Opening...' : 'Add Credits'}
-        </button>
-        <p
-          style={{ color: 'rgba(255,255,255,0.25)', fontSize: '0.7rem', fontFamily: 'inherit', textAlign: 'center' }}
-        >
-          Credits never expire. They are used after your plan's daily AI allowance, or on their own with no
-          subscription. A receipt is emailed and saved under Billing.
+          {content.pricing.everyPlan.items.map((it: string) => (
+            <li key={it} style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.86rem', lineHeight: 1.5, display: 'flex', gap: 8 }}>
+              <span style={{ color: '#34d399', fontWeight: 800 }}>✓</span>
+              <span>{it}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div style={{ maxWidth: '980px', width: '100%', marginTop: '48px', fontFamily: 'inherit' }}>
+        <div style={{ textAlign: 'center', marginBottom: 18 }}>
+          <div style={{ color: 'white', fontWeight: 800, fontSize: '1.35rem' }}>{content.pricing.included.h2}</div>
+          <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.88rem', lineHeight: 1.6, margin: '8px auto 0', maxWidth: 640 }}>
+            {content.pricing.included.intro}
+          </p>
+        </div>
+        <style>{`@media (max-width: 700px) {
+          .pf-table, .pf-table tbody, .pf-table tr, .pf-table th, .pf-table td { display: block; width: auto !important; }
+          .pf-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+          .pf-table tbody tr { padding: 6px 0 8px; }
+          .pf-table td::before { content: attr(data-label); display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.45); margin-bottom: 1px; }
+          .pf-table td { padding-top: 4px !important; padding-bottom: 4px !important; }
+        }`}</style>
+        <div style={{ border: '1px solid rgba(167,139,250,0.25)', borderRadius: 14, overflow: 'hidden' }}>
+          <table className="pf-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+            <thead>
+              <tr style={{ background: 'rgba(124,58,237,0.16)' }}>
+                {content.pricing.included.head.map((h: string) => (
+                  <th key={h} style={{ textAlign: 'left', padding: '11px 14px', color: 'white', fontWeight: 700 }}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {content.pricing.included.rows.map((r: string[]) => (
+                <tr key={r[0]} style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+                  <th scope="row" style={{ textAlign: 'left', padding: '10px 14px', color: 'white', fontWeight: 600, width: '44%', verticalAlign: 'top' }}>
+                    {r[0]}
+                  </th>
+                  <td data-label={content.pricing.included.head[1]} style={{ padding: '10px 14px', color: 'rgba(255,255,255,0.65)', verticalAlign: 'top' }}>{r[1]}</td>
+                  <td data-label={content.pricing.included.head[2]} style={{ padding: '10px 14px', color: 'rgba(255,255,255,0.88)', verticalAlign: 'top', background: 'rgba(124,58,237,0.07)' }}>
+                    {r[2]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', lineHeight: 1.6, marginTop: 10 }}>
+          {content.pricing.included.foot}
         </p>
+      </div>
+
+      <div
+        id="credits"
+        style={{
+          marginTop: '48px',
+          background: 'linear-gradient(160deg, rgba(124,58,237,0.16), rgba(34,211,238,0.06))',
+          border: '1px solid rgba(167,139,250,0.5)',
+          boxShadow: '0 0 50px rgba(124,58,237,0.2)',
+          borderRadius: '18px',
+          padding: '30px',
+          maxWidth: '980px',
+          width: '100%',
+          fontFamily: 'inherit',
+        }}
+      >
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 28 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div>
+              <div
+                style={{
+                  display: 'inline-block',
+                  background: '#22d3ee',
+                  color: '#0a0a1a',
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  padding: '3px 10px',
+                  borderRadius: 999,
+                  marginBottom: 10,
+                }}
+              >
+                {content.pricing.creditsCard.badge}
+              </div>
+              <div style={{ color: 'white', fontWeight: 800, fontSize: '1.4rem', lineHeight: 1.25 }}>
+                {content.pricing.creditsCard.title}
+              </div>
+              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.88rem', marginTop: 8, lineHeight: 1.6 }}>
+                {content.pricing.creditsCard.lead}
+              </p>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+              {(cur === 'USD' ? [2, 10, 30] : [100, 500, 1000]).map(amt => {
+                const credits = Math.floor(amt / rates[cur].perCredit + 1e-9)
+                return (
+                  <button
+                    key={amt}
+                    onClick={() => {
+                      setCustomCurrency(cur)
+                      if (cur === 'USD') handleUSDChange(String(amt))
+                      else handleINRChange(String(amt))
+                    }}
+                    style={{
+                      background: 'rgba(0,0,0,0.25)',
+                      border: '1px solid rgba(255,255,255,0.14)',
+                      borderRadius: 12,
+                      padding: '10px 6px',
+                      cursor: 'pointer',
+                      color: 'white',
+                      fontFamily: 'inherit',
+                    }}
+                  >
+                    <div style={{ fontWeight: 800, fontSize: '1rem' }}>
+                      {cur === 'USD' ? '$' : '₹'}
+                      {amt.toLocaleString('en-IN')}
+                    </div>
+                    <div style={{ color: '#34d399', fontWeight: 700, fontSize: '0.78rem' }}>{credits.toLocaleString('en-IN')} actions</div>
+                  </button>
+                )
+              })}
+            </div>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <label style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.7rem' }}>INR</label>
+                <input
+                  type="number"
+                  min="1"
+                  placeholder="₹ amount"
+                  value={customAmount}
+                  onChange={e => handleINRChange(e.target.value)}
+                  style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.3)', color: 'white', fontFamily: 'inherit', fontSize: '0.9rem', width: '100%' }}
+                />
+              </div>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <label style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.7rem' }}>USD</label>
+                <input
+                  type="number"
+                  min="1"
+                  placeholder="$ amount"
+                  value={customAmountUSD}
+                  onChange={e => handleUSDChange(e.target.value)}
+                  style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.3)', color: 'white', fontFamily: 'inherit', fontSize: '0.9rem', width: '100%' }}
+                />
+              </div>
+            </div>
+            <div style={{ fontSize: '0.85rem', minHeight: 20 }}>
+              {previewCredits > 0 ? (
+                <span style={{ color: '#34d399', fontWeight: 700 }}>
+                  {customSym}
+                  {customAmountNum.toLocaleString('en-IN')} buys {previewCredits.toLocaleString('en-IN')} AI actions
+                </span>
+              ) : (
+                <span style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  Minimum {customSym}
+                  {rates[customCurrency].min.toLocaleString('en-IN')} · 1 credit = 1 AI action ({customSym}
+                  {rates[customCurrency].perCredit} each)
+                </span>
+              )}
+              <div style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.7rem', marginTop: 2 }}>
+                USD shown is an estimate; the exact rate is applied at checkout.
+              </div>
+            </div>
+            {customError && <div style={{ color: '#fca5a5', fontSize: '0.78rem' }}>{customError}</div>}
+            <button
+              onClick={handleCustomPayment}
+              disabled={customLoading}
+              style={{
+                width: '100%',
+                padding: 13,
+                background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+                border: 'none',
+                borderRadius: 10,
+                color: 'white',
+                fontWeight: 700,
+                fontSize: '0.9rem',
+                cursor: customLoading ? 'not-allowed' : 'pointer',
+                fontFamily: 'inherit',
+                opacity: customLoading ? 0.6 : 1,
+              }}
+            >
+              {customLoading ? 'Opening...' : 'Add Credits'}
+            </button>
+            <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.72rem', textAlign: 'center', margin: 0 }}>
+              Credits never expire. They are used after your plan's daily AI allowance, or on their own with no
+              subscription. A receipt is emailed and saved under Billing.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, fontSize: '0.84rem', lineHeight: 1.6 }}>
+            {[
+              [content.pricing.creditsCard.buysTitle, content.pricing.creditsCard.buys],
+              [content.pricing.creditsCard.rowsTitle, content.pricing.creditsCard.rows],
+            ].map(([t, b]) => (
+              <div key={t}>
+                <div style={{ color: 'white', fontWeight: 700, marginBottom: 2 }}>{t}</div>
+                <div style={{ color: 'rgba(255,255,255,0.66)' }}>{b}</div>
+              </div>
+            ))}
+            <div>
+              <div style={{ color: 'white', fontWeight: 700, marginBottom: 6 }}>{content.pricing.creditsCard.freeTitle}</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {content.pricing.creditsCard.free.map((f: string) => (
+                  <span
+                    key={f}
+                    style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.3)', color: '#6ee7b7', borderRadius: 999, padding: '3px 10px', fontSize: '0.74rem' }}
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div style={{ color: 'white', fontWeight: 700, marginBottom: 2 }}>{content.pricing.creditsCard.limitsTitle}</div>
+              <div style={{ color: 'rgba(255,255,255,0.66)' }}>{content.pricing.creditsCard.limits}</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div style={{ maxWidth: '760px', width: '100%', marginTop: '40px', fontFamily: 'inherit' }}>
@@ -925,7 +1038,11 @@ export default function Pricing() {
           ],
           [
             'What is an AI action?',
-            'One credit pays for one AI action, such as asking the AI to write a cleaning step. Plain actions that do not use AI do not use credits. Plans include a daily number of AI actions, and credits cover anything beyond that.',
+            'One credit pays for one AI action: you type an instruction and the AI writes the cleaning step. Rows are not counted, so an action costs the same on a small file or a big one. Plain actions that do not use AI do not use credits. Plans include a daily number of AI actions, and credits cover anything beyond that.',
+          ],
+          [
+            'How many rows can I clean with credits?',
+            'Credits pay for AI only, so with credits alone you keep the free limits: 5,000 rows per run and CSV files up to 5 MB. Paid plans have no plan cap on rows or file size.',
           ],
           [
             'Can I get my money back?',

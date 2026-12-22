@@ -102,7 +102,9 @@ writePage({
 <section><h2>Paid plans (USD per month)</h2><ul>${pr.plans
     .map(p => `<li><h3>${esc(p.name)}: $${esc(p.price)} a month</h3><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></li>`)
     .join('')}</ul><p>${esc(pr.foot)}</p></section>
-<section><h2>${esc(pr.creditsTitle)}</h2><p>${esc(pr.creditsBody)}</p></section>
+<section><h2>${esc(pr.everyPlan.title)}</h2><p>${esc(pr.everyPlan.note)}</p><ul>${pr.everyPlan.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></section>
+<section><h2>${esc(pr.included.h2)}</h2><p>${esc(pr.included.intro)}</p><table><caption>${esc(pr.included.h2)}</caption><thead><tr>${pr.included.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${pr.included.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table><p>${esc(pr.included.foot)}</p></section>
+<section><h2>${esc(pr.creditsCard.title)}</h2><p>${esc(pr.creditsBody)}</p><h3>${esc(pr.creditsCard.buysTitle)}</h3><p>${esc(pr.creditsCard.buys)}</p><h3>${esc(pr.creditsCard.rowsTitle)}</h3><p>${esc(pr.creditsCard.rows)}</p><h3>${esc(pr.creditsCard.freeTitle)}</h3><ul>${pr.creditsCard.free.map(f => `<li>${esc(f)}</li>`).join('')}</ul><h3>${esc(pr.creditsCard.limitsTitle)}</h3><p>${esc(pr.creditsCard.limits)}</p></section>
 <section><h2>Need a quote?</h2><p>Bulk credits, team plans, database or API sources and invoicing are quoted by email. <a href="/contact">Get a quote</a> or write to <a href="mailto:${site.email}">${site.email}</a>.</p></section>
 <section><h2>Before you decide</h2><ul><li><a href="/faq.html">Frequently asked questions</a></li><li><a href="/guides.html">Cleaning guides</a></li><li><a href="/about.html">About the builder, and where your data goes</a></li></ul></section>`,
 })
