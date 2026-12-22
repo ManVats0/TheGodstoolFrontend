@@ -313,5 +313,15 @@
     "checked": "Looked at it on desktop and phone, and the plain-HTML version has the same table.",
     "link": "https://www.thegodstool.com/#different",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-121",
+    "date": "2026-12-22T15:34:11Z",
+    "title": "Quick answers at the top of every guide and blog post",
+    "text": "Every guide page and blog post now starts with an At a glance table of short questions and answers.",
+    "youCan": "Open any guide or blog post and read the answers before the full article.",
+    "checked": "Looked at it on desktop and phone, and a site check now fails if a guide or post is missing its table.",
+    "link": "/guides.html",
+    "linkLabel": "Improved"
   }
 ]
