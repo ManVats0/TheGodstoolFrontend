@@ -366,7 +366,150 @@
       ]
     },
     "recommendedLabel": "Recommended",
-    "trialNote": "New accounts get 14 days with every feature, no card needed. When it ends you move to the free plan and nothing is deleted."
+    "trialNote": "New accounts get 14 days with every feature, no card needed. When it ends you move to the free plan and nothing is deleted.",
+    "included": {
+      "h2": "What you get, feature by feature",
+      "intro": "AI actions are only one part of it. Much of what the tool does does not use AI, and the first seven rows are on every plan, the free one too.",
+      "head": [
+        "What you get",
+        "Free plan",
+        "Any paid plan, and the 14-day trial"
+      ],
+      "rows": [
+        [
+          "A problem report on every file: blanks, duplicates, outliers and mixed formats",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "Fix problems by typing what you want in plain English, with a preview before anything changes",
+          "Yes, each AI action uses a credit",
+          "Yes, daily AI actions are included and credits cover more"
+        ],
+        [
+          "One-click cleaning steps that do not use AI",
+          "Yes, no credits used",
+          "Yes, no credits used"
+        ],
+        [
+          "The SQL behind every step, which you can copy or edit in the built-in SQL editor",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "Schema change detection: a warning when a file's columns change since the last upload",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "Private Mode: the AI gets your instruction, column names and a summary, never your rows",
+          "Yes, on by default",
+          "Yes, on by default"
+        ],
+        [
+          "Erase a source's data, set a retention window, download your data, delete your account",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "Data sources",
+          "CSV and Google Sheets",
+          "Also MySQL, PostgreSQL, BigQuery, MongoDB, AWS, Cloud SQL, Cloud Storage, Databricks, REST APIs and Google Analytics 4"
+        ],
+        [
+          "Saved sources",
+          "3",
+          "No plan cap"
+        ],
+        [
+          "CSV file size",
+          "Up to 5 MB",
+          "No plan cap"
+        ],
+        [
+          "Rows cleaned per run",
+          "5,000",
+          "No plan cap. Each source also has a technical read limit, up to 500,000 rows per table."
+        ],
+        [
+          "Saved pipelines",
+          "1, run by hand",
+          "No plan cap, with schedules and runs on our servers"
+        ],
+        [
+          "Email alerts on scheduled runs, such as a failed run or a column that changed shape",
+          "No",
+          "Yes"
+        ],
+        [
+          "Send cleaned data back to a database or cloud destination (Google Sheets and downloads are free)",
+          "No",
+          "Yes"
+        ],
+        [
+          "Databases behind a firewall, through a secure tunnel with no open ports",
+          "No",
+          "Yes"
+        ],
+        [
+          "PDF tables, and bank statements checked row by row against their printed balances",
+          "No",
+          "Yes"
+        ],
+        [
+          "Teammates, roles (Admin, Data Steward, Editor, Viewer), approvals for sensitive sources and an audit log",
+          "Just you",
+          "Yes. Logins: Lite 1, Starter 1, Pro 5, Team 15, Enterprise 100"
+        ]
+      ],
+      "foot": "Credits pay for AI actions only. They do not lift the free limits. To get bigger files, more rows, databases, schedules or PDF, you need a paid plan."
+    },
+    "creditsCard": {
+      "badge": "No subscription",
+      "title": "Credits: pay as you go for AI actions",
+      "lead": "One credit pays for one AI action. It is Rs 2 in India and about $0.03 elsewhere. Credits never expire.",
+      "buysTitle": "What one AI action is",
+      "buys": "You type one instruction in plain English, such as \"treat Acme Inc and ACME as one customer\". The AI writes the cleaning step as SQL, and we run it on your whole file. You see the result before anything changes.",
+      "rowsTitle": "What about rows?",
+      "rows": "Rows are not counted and do not cost extra. An action costs the same on 500 rows or 5,000. How many rows you can clean per run is set by your plan: 5,000 on the free limits, no plan cap on paid plans (each source still has a technical read limit, up to 500,000 rows per table).",
+      "freeTitle": "Always free, no credits used",
+      "free": [
+        "The problem report on every file",
+        "One-click cleaning steps",
+        "The SQL editor",
+        "Schema change detection",
+        "Private Mode",
+        "Erase and download your data"
+      ],
+      "limitsTitle": "What credits do not change",
+      "limits": "With credits alone you keep the free limits: 3 sources (CSV and Google Sheets), CSV files up to 5 MB, 5,000 rows per run and 1 pipeline run by hand. Databases, schedules, PDF tables and teammates need a paid plan.",
+      "examples": [
+        [
+          100,
+          "INR"
+        ],
+        [
+          500,
+          "INR"
+        ],
+        [
+          1000,
+          "INR"
+        ]
+      ]
+    },
+    "everyPlan": {
+      "title": "Every plan includes these, the free plan too",
+      "note": "None of them use AI credits.",
+      "items": [
+        "A problem report on every file: blanks, duplicates, outliers, mixed formats",
+        "One-click cleaning steps that do not use AI",
+        "The SQL behind every step, editable in the built-in SQL editor",
+        "Schema change detection when a file's columns change",
+        "Private Mode, on by default: the AI never sees your rows",
+        "Erase a source, set a retention window, download your data, delete your account"
+      ]
+    }
   },
   "quote": {
     "id": "quote",
