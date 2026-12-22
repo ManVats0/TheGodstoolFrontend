@@ -175,6 +175,27 @@ try {
     if (!t.toLowerCase().includes('data analysts')) p.push('"data analysts" is not on the home page')
     add('home', 'The home page headline, audience and "What makes it different" block are in the plain HTML, not only added by JavaScript', p, 4 + content.different.items.length + content.different.compare.rows.length)
   }
+  // 12 every ranking page and blog post starts with an "At a glance" table
+  {
+    const p = []
+    const guides = readdirSync('dist').filter(f => /^(bank-statement-pdf-to-excel|csv-data-cleaning-checklist|fix-mixed-date-formats-csv|fix-numbers-stored-as-text-csv|pdf-table-to-excel-csv|remove-duplicate-customers-csv)\.html$/.test(f))
+    for (const f of guides) {
+      const h = read(f)
+      const i = h.indexOf('class="tblwrap glance"')
+      const firstH2 = h.indexOf('<h2')
+      if (i < 0) p.push(`${f} has no At a glance table`)
+      else if (firstH2 >= 0 && i > firstH2) p.push(`${f}: the At a glance table is not above the first section`)
+    }
+    const src = readFileSync('src/blog/posts.ts', 'utf8')
+    const slugs = [...src.matchAll(/slug: '([a-z0-9-]+)'/g)].map(m => m[1])
+    for (const slug of slugs) {
+      const i = src.indexOf(`slug: '${slug}'`)
+      const b = src.indexOf('body: [', i)
+      if (b < 0) continue
+      if (!/^body: \[\s*\{\s*type: 'table'/.test(src.slice(b, b + 80))) p.push(`blog post ${slug} does not start with a table`)
+    }
+    add('glance', 'Every guide page and blog post starts with a short "At a glance" table, above the first section', p, guides.length + slugs.length)
+  }
   // 11 consent and trust pages
   {
     const p = []

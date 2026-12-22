@@ -194,6 +194,7 @@ const block = b => {
   if (b.type === 'ul') return `<ul>${b.items.map(i => `<li>${rich(i)}</li>`).join('')}</ul>`
   if (b.type === 'quote') return `<blockquote>${rich(b.text)}</blockquote>`
   if (b.type === 'tip') return `<p><strong>Tip:</strong> ${rich(b.text)}</p>`
+  if (b.type === 'table') return `<table><caption>${esc(b.caption || '')}</caption><thead><tr><th>${esc(b.head[0])}</th><th>${esc(b.head[1])}</th></tr></thead><tbody>${b.rows.map(r => `<tr><th>${rich(r[0])}</th><td>${rich(r[1])}</td></tr>`).join('')}</tbody></table>`
   if (b.type === 'diagram') return b.caption ? `<p><em>${esc(b.caption)}</em></p>` : ''
   return ''
 }

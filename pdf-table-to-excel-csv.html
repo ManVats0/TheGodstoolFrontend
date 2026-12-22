@@ -58,6 +58,10 @@
   pre { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 16px; overflow-x: auto; color: #e2e8f0; }
   .tblwrap { overflow-x: auto; }
   .note { font-size: 0.9rem; color: rgba(255,255,255,0.55); }
+  .glance table { background: rgba(124,58,237,0.08); border: 1px solid rgba(167,139,250,0.25); border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+  .glance caption { text-align: left; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.5); padding: 0 0 6px; }
+  .glance td:first-child { width: 34%; color: #fff; font-weight: 600; }
+  .glance tr:last-child td { border-bottom: 0; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.thegodstool.com/pdf-table-to-excel-csv.html", "url": "https://www.thegodstool.com/pdf-table-to-excel-csv.html", "headline": "PDF table to Excel or CSV: get rows you can actually use", "description": "Why copying a table out of a PDF breaks, how a PDF table becomes clean rows and columns, and what to fix before you trust it. Text PDFs only, no scans.", "inLanguage": "en", "dateModified": "2026-12-20", "datePublished": "2026-11-04", "author": {"@type": "Organization", "name": "The God's Tool", "url": "https://www.thegodstool.com/"}, "publisher": {"@type": "Organization", "name": "The God's Tool", "url": "https://www.thegodstool.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thegodstool.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.thegodstool.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "PDF table to Excel or CSV", "item": "https://www.thegodstool.com/pdf-table-to-excel-csv.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert a PDF table to Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Read the table as rows and columns instead of copying it, join the pages, clean the text and numbers, then save it as CSV, which Excel opens. In The God's Tool, open PDF to data, drop in the PDF and download the CSV."}}, {"@type": "Question", "name": "Why does my PDF table paste as one column?", "acceptedAnswer": {"@type": "Answer", "text": "A PDF stores text at positions on the page, not as cells. Your spreadsheet has to guess where the columns are, and without cell lines it often guesses wrong."}}, {"@type": "Question", "name": "Can it read a scanned PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. A scan is a picture with no text in it, so there is nothing to read. Use the original PDF from the program that created it."}}, {"@type": "Question", "name": "What happens to a table that runs over several pages?", "acceptedAnswer": {"@type": "Answer", "text": "Pages that continue the same table with the same header are joined, and the repeated header rows are removed, so you get one table."}}, {"@type": "Question", "name": "Is the PDF stored or sent to an AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF is read on our server from its own text without AI and is not stored."}}, {"@type": "Question", "name": "Will it get every table right?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ruled tables read most reliably. Merged cells and irregular layouts can come out wrong, so check the result against the PDF."}}]}]}
@@ -72,6 +76,17 @@
 <div class="tag">PDF data guide</div>
 <h1>PDF table to Excel or CSV: get rows you can actually use</h1>
 <p class="lead">Select the table in a PDF, paste it into Excel, and you usually get one long column of text or a grid with the columns in the wrong places. The fix is to read the table as rows and columns, join the pages, and clean the result before you use it. This page explains how that works and where it stops working.</p>
+<div class="tblwrap glance"><table>
+<caption>At a glance</caption>
+<tr><th>Question</th><th>Short answer</th></tr>
+<tr><td>Why does a PDF table paste as one column?</td><td>A PDF stores text at positions, not cells, so your spreadsheet has to guess.</td></tr>
+<tr><td>How do I get usable rows?</td><td>Read the table as rows and columns, join the pages, clean the result, save as CSV.</td></tr>
+<tr><td>What about tables over several pages?</td><td>Pages with the same header are joined, and the repeated headers are removed.</td></tr>
+<tr><td>Does it use AI or store my PDF?</td><td>No. The PDF is read from its own text on our server and is not stored.</td></tr>
+<tr><td>What can it not read?</td><td>Scans and photos. Merged cells and irregular layouts can come out wrong, so check against the PDF.</td></tr>
+<tr><td>What are the limits?</td><td>15 MB, 60 pages and 12 tables per file. On the trial and paid plans.</td></tr>
+</table></div>
+
 <div class="small">Updated 4 November 2026. Examples on this page were run for real; the data in them is made up.</div>
 
 
