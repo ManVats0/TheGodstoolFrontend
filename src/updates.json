@@ -323,5 +323,15 @@
     "checked": "Looked at it on desktop and phone, and a site check now fails if a guide or post is missing its table.",
     "link": "/guides.html",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-122",
+    "date": "2026-12-22T15:44:15Z",
+    "title": "Pricing page shows everything each plan includes",
+    "text": "A new strip under the plan cards lists what every plan includes, even the free one, and the credits banner says what 100 rupees buys.",
+    "youCan": "Open the pricing page and see what you get before you pay.",
+    "checked": "Looked at it in a browser, and every line matches the feature table on the same page.",
+    "link": "/pricing",
+    "linkLabel": "Improved"
   }
 ]
