@@ -171,8 +171,9 @@ try {
     if (!t.includes(content.hero.h1)) p.push('home page headline is not in the plain HTML')
     if (!t.includes(content.different.h2)) p.push('"What makes it different" is not in the plain HTML')
     for (const it of content.different.items) if (!t.includes(it.title)) p.push(`missing in plain HTML: ${it.title}`)
+    for (const r of content.different.compare.rows) if (!t.includes(r[0])) p.push(`comparison row missing in plain HTML: ${r[0]}`)
     if (!t.toLowerCase().includes('data analysts')) p.push('"data analysts" is not on the home page')
-    add('home', 'The home page headline, audience and "What makes it different" block are in the plain HTML, not only added by JavaScript', p, 4 + content.different.items.length)
+    add('home', 'The home page headline, audience and "What makes it different" block are in the plain HTML, not only added by JavaScript', p, 4 + content.different.items.length + content.different.compare.rows.length)
   }
   // 11 consent and trust pages
   {

@@ -37,33 +37,72 @@
   "different": {
     "id": "different",
     "h2": "What makes it different",
-    "intro": "Most cleaning tools ask you to trust them. This one is built so you can check it.",
+    "intro": "A free AI chat gives you an answer. This gives you a process you can check and run again.",
     "items": [
       {
-        "title": "Every fix is SQL you can read",
-        "body": "Each fix you approve becomes a step you can open, edit as SQL and run again, by hand or on a schedule. No black box, and nothing runs that you have not approved.",
-        "href": "#how",
-        "link": "See how it works"
-      },
-      {
-        "title": "The AI does not read your rows",
-        "body": "In Private Mode the AI gets your sentence and the column names with a summary of each column. It writes the steps, and we run them on your full file on our side. Admins can choose to share sample rows. It is off until they do.",
+        "title": "Read the privacy test",
+        "body": "What the AI is sent, tested and shown on one page.",
         "href": "/accuracy.html#privacy-test",
         "link": "See the privacy test"
       },
       {
-        "title": "Bank rows are proven, not guessed",
-        "body": "A bank statement PDF is read without AI and every row is checked against the statement's own running balance. Rows that do not add up are flagged, never fixed quietly.",
+        "title": "See how bank rows are checked",
+        "body": "The running-balance check, with a sample statement.",
         "href": "/bank-statement-pdf-to-excel.html",
         "link": "See how the check works"
       },
       {
-        "title": "We publish the tests",
-        "body": "The results are on one page, including where it fails. We say what it cannot do: it reads text PDFs, not scans, and the AI can get a step wrong, which is why you approve each one.",
+        "title": "Read the test results",
+        "body": "Including where it fails.",
         "href": "/accuracy.html",
         "link": "Read the test results"
       }
-    ]
+    ],
+    "compare": {
+      "caption": "A free AI chat compared with The God's Tool",
+      "headLabel": "What you need",
+      "headA": "A free AI chat",
+      "headB": "The God's Tool",
+      "rows": [
+        [
+          "The result",
+          "One cleaned file, for this one time.",
+          "Saved steps you run again on next month's file, by hand or on a schedule."
+        ],
+        [
+          "Seeing the work",
+          "You get an answer. The steps are buried in the conversation.",
+          "Every fix is a step you can open, edit as SQL and approve before it runs."
+        ],
+        [
+          "Finding problems",
+          "You have to know what to ask.",
+          "Checks the whole file first and lists what is wrong, such as duplicate rows and outliers."
+        ],
+        [
+          "Your rows",
+          "You paste or attach them into the chat.",
+          "In Private Mode the AI sees your sentence, column names and a summary, never your rows. Admins can opt in to share samples."
+        ],
+        [
+          "Size and sources",
+          "Works on what you can paste or attach.",
+          "Runs the steps on your whole file or database on our side: CSV, Google Sheets, PDF tables and databases."
+        ],
+        [
+          "Teams",
+          "Each person has their own chat.",
+          "Shared sources, roles for who can do what, and an audit log of who did what."
+        ],
+        [
+          "Bank statement PDFs",
+          "Not built to check each row against the statement.",
+          "Read without AI. Every row is checked against the statement's running balance, and rows that do not add up are flagged."
+        ]
+      ],
+      "note": "A free AI chat is a fine way to tidy a small file once. This is for work you repeat, need to check, or would rather not paste into a chat. Where it falls short: it reads text PDFs, not scans, and the AI can get a step wrong, which is why you approve each one."
+    },
+    "proofHeading": "Check it yourself"
   },
   "problem": {
     "h2": "You know how this goes.",
