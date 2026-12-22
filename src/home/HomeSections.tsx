@@ -46,7 +46,32 @@ export function DifferentSection() {
   return (
     <section id={d.id} className="hm-sec" aria-labelledby="hm-different">
       <Head id="hm-different" h2={d.h2} intro={d.intro} />
-      <div className="hm-grid hm-grid-4">
+      <table className="hm-compare">
+        <caption>{d.compare.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{d.compare.headLabel}</th>
+            <th scope="col">{d.compare.headA}</th>
+            <th scope="col" className="hm-us">
+              {d.compare.headB}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {d.compare.rows.map(r => (
+            <tr key={r[0]}>
+              <th scope="row">{r[0]}</th>
+              <td data-label={d.compare.headA}>{r[1]}</td>
+              <td data-label={d.compare.headB} className="hm-us">
+                {r[2]}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="hm-compare-note">{d.compare.note}</p>
+      <h3 className="hm-proof-h">{d.proofHeading}</h3>
+      <div className="hm-grid hm-grid-3">
         {d.items.map(it => (
           <div key={it.title} className="hm-card">
             <h3>{it.title}</h3>

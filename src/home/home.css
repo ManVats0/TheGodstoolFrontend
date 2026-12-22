@@ -1288,3 +1288,103 @@ a.hm-link {
 a.hm-link:hover {
   text-decoration: underline;
 }
+
+/* Comparison: a free AI chat vs this tool */
+.hm-compare {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.hm-compare caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.hm-compare th,
+.hm-compare td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(167, 139, 250, 0.1);
+  color: rgba(255, 255, 255, 0.66);
+}
+.hm-compare thead th {
+  border-top: 0;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.03);
+}
+.hm-compare tbody th {
+  width: 17%;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.93);
+}
+.hm-compare .hm-us {
+  background: rgba(124, 58, 237, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+.hm-compare-note {
+  max-width: 760px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.62);
+}
+.hm-proof-h {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 44px 0 16px;
+}
+@media (max-width: 720px) {
+  .hm-compare,
+  .hm-compare tbody,
+  .hm-compare tr,
+  .hm-compare th,
+  .hm-compare td {
+    display: block;
+    width: auto;
+  }
+  .hm-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .hm-compare tbody tr {
+    border-top: 1px solid rgba(167, 139, 250, 0.14);
+  }
+  .hm-compare tbody tr:first-child {
+    border-top: 0;
+  }
+  .hm-compare tbody th {
+    width: auto;
+    padding-bottom: 4px;
+    border-top: 0;
+  }
+  .hm-compare td {
+    border-top: 0;
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+  .hm-compare td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 2px;
+  }
+}
