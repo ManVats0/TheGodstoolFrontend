@@ -303,5 +303,15 @@
     "checked": "Tested end to end on a real database: wrong password refused, team owners protected, other people's data untouched.",
     "link": "/account",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-120",
+    "date": "2026-12-22T15:29:39Z",
+    "title": "Home page now compares us with a free AI chat",
+    "text": "The home page has a side-by-side comparison with a free AI chat, so it is clear what you get here that a one-off chat answer does not give you.",
+    "youCan": "Open the home page and read the comparison.",
+    "checked": "Looked at it on desktop and phone, and the plain-HTML version has the same table.",
+    "link": "https://www.thegodstool.com/#different",
+    "linkLabel": "Improved"
   }
 ]
