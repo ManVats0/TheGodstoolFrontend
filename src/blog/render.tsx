@@ -58,6 +58,26 @@ export function Body({ blocks }: { blocks: PostBlock[] }) {
                 {rich(b.text)}
               </div>
             )
+          case 'table':
+            return (
+              <table key={i} className="gb-table">
+                {b.caption && <caption>{b.caption}</caption>}
+                <thead>
+                  <tr>
+                    <th scope="col">{b.head[0]}</th>
+                    <th scope="col">{b.head[1]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.rows.map((r, j) => (
+                    <tr key={j}>
+                      <th scope="row">{rich(r[0])}</th>
+                      <td>{rich(r[1])}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )
           case 'diagram': {
             const D = DIAGRAMS[b.id]
             return D ? (

@@ -502,6 +502,53 @@ a.gb-card:hover {
   color: #fff;
   font-weight: 500;
 }
+.gb-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 0 2em;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.gb-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.gb-table th,
+.gb-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 14px;
+  border-top: 1px solid rgba(167, 139, 250, 0.14);
+}
+.gb-table thead th {
+  border-top: 0;
+  background: rgba(124, 58, 237, 0.14);
+  font-weight: 700;
+}
+.gb-table tbody th {
+  width: 36%;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .gb-table th,
+  .gb-table td {
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+  .gb-table tbody th {
+    width: 40%;
+  }
+}
 .gb-tip {
   margin: 1.8em 0;
   padding: 16px 18px;

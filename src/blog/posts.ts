@@ -6,6 +6,7 @@
 //   4. If the topic was listed in UPCOMING, delete that line. Save, merge, done: the post appears on the blog
 //      home, gets its own page, and is added to the sitemap and RSS feed automatically at the next build.
 // Body blocks:  { type: 'p', text }  paragraph      { type: 'h', text }   section heading
+//               { type: 'table', caption, head: ['Question','Short answer'], rows: [[q, a], ...] }  small table (start every post with one)
 //               { type: 'diagram', id: 'journey' | 'seen' | 'steps' | 'modes', caption }  picture (see diagrams.tsx)
 //               { type: 'ul', items: [...] }  bullet list   { type: 'quote', text }  pull quote   { type: 'tip', text }  highlighted tip
 // Inside text you can use **bold**, `code` and [link text](https://example.com).
@@ -17,6 +18,7 @@ export type PostBlock =
   | { type: 'ul'; items: string[] }
   | { type: 'quote'; text: string }
   | { type: 'tip'; text: string }
+  | { type: 'table'; caption?: string; head: [string, string]; rows: [string, string][] }
   | { type: 'diagram'; id: 'journey' | 'seen' | 'steps' | 'modes'; caption?: string }
 
 export type Post = {
@@ -41,6 +43,19 @@ export const PUBLISHED: Post[] = [
     excerpt:
       'A bad PDF conversion looks like a clean spreadsheet. Here is what goes wrong, why "98% accurate" is not good enough for money, and a balance check you can run in Excel in a minute.',
     body: [
+      {
+        type: 'table',
+        caption: 'At a glance',
+        head: ['Question', 'Short answer'],
+        rows: [
+          [`Why do converted bank statements have wrong numbers?`, `A PDF holds letters at positions on a page, not a table. The converter has to guess which letters make a cell.`],
+          [`What goes wrong most often?`, `Debit and credit swapped, wrapped lines read as new rows, numbers split in two, and rows lost at page breaks.`],
+          [`Why is 98% accurate not enough?`, `On a 300 row statement that is about 6 wrong rows, and they look normal.`],
+          [`How can I check a statement?`, `The previous balance, plus the credit, minus the debit, must equal this row's balance. An Excel formula is below.`],
+          [`What can the check not catch?`, `Errors that still add up, and statements with no running balance, such as most credit card statements.`],
+          [`Does this tool do the check?`, `Yes, for text bank statement PDFs with a running balance. Scanned files are refused.`],
+        ],
+      },
       {
         type: 'p',
         text: `The worst thing about a bad PDF conversion is that it looks fine. You get a tidy spreadsheet with dates in one column, amounts in another, and nothing flashing red. The wrong number is in there somewhere, and you find it when the totals don't match, which might be next week or never.`,
@@ -125,6 +140,19 @@ export const PUBLISHED: Post[] = [
     title: 'Is my data actually safe on this platform?',
     body: [
       {
+        type: 'table',
+        caption: 'At a glance',
+        head: ['Question', 'Short answer'],
+        rows: [
+          [`Where does my data stay?`, `Your database stays where it is. Rows pass through our server while a job runs.`],
+          [`Do you keep a copy?`, `Working copies sit in temporary storage until cleared. A CSV you add as a source is kept until you remove it.`],
+          [`What does the AI receive?`, `In Private Mode: your instruction, column names and a summary of each column. Never your rows.`],
+          [`Can sample rows be shared?`, `Only if a workspace admin turns it on. It is off by default.`],
+          [`How does a database behind a firewall connect?`, `A small connector opens an outbound, encrypted connection. You open no port. It is read-only unless an admin allows writes.`],
+          [`What should I do first?`, `Test on a dummy table, and use a database user with the fewest permissions that still works.`],
+        ],
+      },
+      {
         type: 'p',
         text: `If you're about to connect a real database, the question is simple: what happens to my data once I do? Short answer: your database stays where it is, rows pass through our server while a job runs, and we don't keep a copy of them. Here is what that means in practice, and where the limits are.`,
       },
@@ -179,6 +207,20 @@ export const PUBLISHED: Post[] = [
     title: 'How AI cleaning works without ever seeing your data',
     excerpt: `You type "remove duplicate customers" and your file gets cleaned. Here's what happens in between, with pictures, and why the AI never reads a single row.`,
     body: [
+      {
+        type: 'table',
+        caption: 'At a glance',
+        head: ['Question', 'Short answer'],
+        rows: [
+          [`Does the AI see my rows?`, `No, not in the default Private Mode.`],
+          [`What does it get instead?`, `Your sentence, the column names, and a short description of each column's shape.`],
+          [`What does it write?`, `A small recipe of cleaning steps. We check it and run it on our side, on your full file.`],
+          [`What if the recipe is unsafe?`, `Anything beyond tidying a table is refused, and you see a plain message.`],
+          [`What do I give up?`, `The AI cannot see values, so a typo fix like Mumbay to Mumbai needs you to name the values.`],
+          [`Can sample sharing be turned on?`, `An admin can switch it on for the whole workspace. It is off until they do.`],
+          [`What is still sent?`, `The sentence you type and your column names. Keep personal details out of both.`],
+        ],
+      },
       {
         type: 'p',
         text: `You type "remove duplicate customers", press send, and a few seconds later the file is clean. It feels a bit like magic, and magic makes careful people nervous. Where did my file go? Who read it? Fair questions. This post answers them with pictures, so you don't need to know anything technical.`,
