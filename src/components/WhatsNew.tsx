@@ -1,7 +1,7 @@
 // "What's new" card on the Dashboard, and the helpers the full list page shares.
 // How it works: the Node service remembers the last time this person saw the updates (/api/updates/seen).
 // We show every entry in src/updates.json that is newer than that date. Dismissing the card (or having nothing new)
-// marks "seen now". A brand new account has no date yet, so it sees nothing and starts counting from now.
+// marks "seen now" as soon as the card is drawn (so the next visit only shows newer things). A brand new account has no date yet, so it sees nothing and starts counting from now.
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -56,7 +56,6 @@ function token(): string {
 }
 
 const MAX_SHOWN = 4
-const REFRESH_MS = 12 * 60 * 60 * 1000
 const AWAY_DAYS = 7 // after this long we also say "welcome back"
 
 export default function WhatsNewCard() {
@@ -68,17 +67,43 @@ export default function WhatsNewCard() {
     const auth = { Authorization: `Bearer ${token()}` }
     const markSeen = () => fetch(`${AUTH_BASE}/api/updates/seen`, { method: 'POST', headers: auth }).catch(() => {})
     let alive = true
+    // The date we compare with is fixed for this browser tab, so a reload shows the same card. A new visit
+    // (new tab or new sign-in) starts from the moment of the last visit, never from an older one.
+    const KEY = 'gt_updates_since'
+    const stored = (() => {
+      try {
+        return sessionStorage.getItem(KEY)
+      } catch {
+        return null
+      }
+    })()
+    const show = (seenAt: string) => {
+      const since = new Date(seenAt).getTime()
+      const news = ALL_UPDATES.filter(u => new Date(u.date).getTime() > since)
+      if (news.length === 0) return
+      setAwayDays(Math.floor((Date.now() - since) / 86400000))
+      setFresh(news)
+    }
+    if (stored) {
+      show(stored)
+      return () => {
+        alive = false
+      }
+    }
     fetch(`${AUTH_BASE}/api/updates/seen`, { headers: auth })
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then((d: { seenAt: string | null }) => {
         if (!alive) return
-        if (!d.seenAt) return void markSeen() // first time: nothing to compare with yet
-        const since = new Date(d.seenAt).getTime()
-        const news = ALL_UPDATES.filter(u => new Date(u.date).getTime() > since)
-        // Nothing new: only refresh the date now and then (at most about twice a day) so the database is barely touched.
-        if (news.length === 0) return void (Date.now() - since > REFRESH_MS && markSeen())
-        setAwayDays(Math.floor((Date.now() - since) / 86400000))
-        setFresh(news)
+        // Count this visit right now, whether or not the person clicks "Got it". Before, the date only moved on
+        // "Got it", so anyone who skipped the card kept seeing the same old updates on every later visit.
+        markSeen()
+        if (!d.seenAt) return // first time: nothing to compare with yet
+        try {
+          sessionStorage.setItem(KEY, d.seenAt)
+        } catch {
+          /* private mode: the card just will not survive a reload */
+        }
+        show(d.seenAt)
       })
       .catch(() => {
         /* the card is optional: if the service does not answer we simply show nothing */
