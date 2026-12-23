@@ -1046,7 +1046,7 @@ export default function Pricing() {
           ],
           [
             'Can I get my money back?',
-            'Yes. Paid plans have a 14-day money-back guarantee, and you can cancel any time.',
+            'Yes. Paid plans have a 14-day money-back guarantee. To cancel, email contact@thegodstool.com before your next renewal, or delete your account from Your data & account, which cancels it first.',
           ],
           [
             'Is my data safe?',

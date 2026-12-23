@@ -377,8 +377,8 @@ export default function Contact() {
               }}
             >
               Or email us directly at{' '}
-              <a href="mailto:support@thegodstool.com" style={{ color: '#a78bfa', textDecoration: 'none' }}>
-                support@thegodstool.com
+              <a href="mailto:contact@thegodstool.com" style={{ color: '#a78bfa', textDecoration: 'none' }}>
+                contact@thegodstool.com
               </a>
             </p>
             <p

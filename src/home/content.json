@@ -140,7 +140,7 @@
       },
       {
         "title": "Bookkeepers, accountants and freelancers",
-        "body": "Clean a CSV or a bank statement PDF on the free plan, or buy credits only for the days you need the AI. No monthly commitment.",
+        "body": "Clean a CSV on the free plan, try the bank statement check during the 14-day trial, or buy credits only for the days you need the AI. No monthly commitment.",
         "cta": "Start free",
         "action": "register"
       }
@@ -148,7 +148,7 @@
   },
   "features": {
     "h2": "What it does, feature by feature",
-    "intro": "Pull the data in, fix it, send it on, and do it again next week without redoing the work. In ETL terms: pull data in from a CSV, Sheet or database, fix it, and send it on, with no code.",
+    "intro": "Pull the data in, fix it, send it on, and do it again next week without redoing the work. In ETL terms: pull data in from a CSV, Sheet or database, fix it, and send it on, with no code. It is built for files and tables you clean again and again, not for moving warehouse-scale data.",
     "items": [
       {
         "icon": "zap",
@@ -158,7 +158,7 @@
       },
       {
         "icon": "link",
-        "title": "No-code ETL pipelines",
+        "title": "Pipelines without code",
         "body": "Pick a source and a destination, add your cleaning steps and run it. No scripts to write or servers to manage.",
         "img": "pipeline"
       },
@@ -253,7 +253,7 @@
         "icon": "refresh",
         "when": "After that",
         "title": "Pay only for what you use",
-        "body": "An AI action costs about $0.03, from a $2 top-up, and credits never expire. Or pick a monthly plan from $19."
+        "body": "An AI action costs about $0.03, from a $2 top-up, and credits never expire. Credits pay for AI actions only. Databases, schedules, PDF to data and teammates need a monthly plan, from $19."
       }
     ],
     "winH": "Why you come out ahead",
