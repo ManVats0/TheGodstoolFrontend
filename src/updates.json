@@ -343,5 +343,15 @@
     "checked": "Tested in a browser signed out and signed in, on a computer and a phone screen, and checked it against 39 questions people may ask after sign-in.",
     "link": "/feedback",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-124",
+    "date": "2026-12-23T16:23:39Z",
+    "title": "Plan and cancellation wording now matches the product",
+    "text": "We fixed places where our wording was wrong. The sign-up card no longer says unlimited or priority support for every plan, the refund and terms pages say how to cancel, bank statements are listed as a trial and paid feature, and credits are described as paying for AI actions only.",
+    "youCan": "Read the pricing, refund and terms pages and know what you get and how to cancel.",
+    "checked": "Every changed line was compared with how the app really works, and the build now fails if the old wording comes back.",
+    "link": "/pricing",
+    "linkLabel": "Improved"
   }
 ]
