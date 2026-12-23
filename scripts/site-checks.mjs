@@ -196,6 +196,21 @@ try {
     }
     add('glance', 'Every guide page and blog post starts with a short "At a glance" table, above the first section', p, guides.length + slugs.length)
   }
+  // 13 the support chat knows the app and points to the right place for a person
+  {
+    const p = []
+    const k = existsSync('dist/knowledge.txt') ? read('knowledge.txt') : ''
+    if (!k) p.push('knowledge.txt is missing from the build')
+    const side = readFileSync('src/components/Sidebar.tsx', 'utf8')
+    const labels = [...side.matchAll(/label: '([^']+)'/g)].map(m => m[1]).filter(l => l !== 'Collapse Sidebar')
+    for (const l of labels) if (k && !k.includes(l)) p.push(`the chat does not know the left-menu item "${l}"`)
+    for (const need of ['Forgot password', 'Your data & account', 'https://www.thegodstool.com/contact', 'app.thegodstool.com/feedback'])
+      if (k && !k.includes(need)) p.push(`the chat knowledge is missing "${need}"`)
+    const w = readFileSync('src/components/ChatWidget.tsx', 'utf8')
+    if (!/HUMAN_SITE\s*=\s*\{\s*href:\s*'\/contact'/.test(w)) p.push('the chat does not send signed-out visitors to the contact page')
+    if (!/HUMAN_APP\s*=\s*\{\s*href:\s*'\/feedback'/.test(w)) p.push('the chat does not send signed-in people to Feedback / Support')
+    add('chat', 'The support chat stays on after sign-in, knows every left-menu item, and sends people to the contact page (signed out) or Feedback / Support (signed in) when it cannot help', p, labels.length + 6)
+  }
   // 11 consent and trust pages
   {
     const p = []

@@ -1,20 +1,56 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { API_BASE } from '../config'
 import { APP_HOST, SITE_HOSTS } from '../hosts'
 import { track } from '../analytics'
 
-// Support chat for the public site. It only ever answers from the website's own text (see site_chat.py).
+// Support chat. It shows on the public site and, after sign-in, inside the app. It answers from the website text and the
+// in-app help only (see site_chat.py) and cannot see anyone's account or data.
 // It never opens by itself, never makes a sound, never shows a badge: the visitor decides. The chat lives in memory
 // (and in session storage when the browser allows it), so a private window simply starts fresh each time.
+// When it is not sure, it points to a person: the contact page when signed out, Feedback / Support when signed in.
 
 type Msg = { role: 'user' | 'assistant'; content: string }
 const EMAIL = 'contact@thegodstool.com'
-const STARTERS = ['What does it do?', 'Is there a free plan?', 'Does the AI see my data?']
-const GREETING: Msg = {
-  role: 'assistant',
-  content: "Hi. Ask me anything about The God's Tool: what it does, plans, limits or how the free try works.",
-}
+const STARTERS_SITE = ['What does it do?', 'Is there a free plan?', 'Does the AI see my data?']
+const STARTERS_APP = [
+  'How do I run a pipeline on a schedule?',
+  'How do credits work?',
+  'How do I download or delete my data?',
+]
+const GREETING_SITE = "Hi. Ask me anything about The God's Tool: what it does, plans, limits or how the free try works."
+const GREETING_APP =
+  "Hi. Ask me how to use The God's Tool: sources, pipelines, credits, teams or your account. I cannot see your data or account."
+const GREETINGS = [GREETING_SITE, GREETING_APP]
+// Where a person is sent when the chat cannot help.
+const HUMAN_SITE = { href: '/contact', label: 'Contact us', title: 'Open the contact page' }
+const HUMAN_APP = { href: '/feedback', label: 'Support', title: 'Send a note to the team (Feedback / Support)' }
+// Pages the chat may link to. Only the in-app ones are opened without a page reload when someone is signed in.
+const SITE_PATHS = [
+  '/try.html',
+  '/pricing',
+  '/about.html',
+  '/faq.html',
+  '/contact',
+  '/blog',
+  '/privacy.html',
+  '/terms.html',
+  '/refund.html',
+]
+const APP_PATHS = [
+  '/feedback',
+  '/docs',
+  '/billing',
+  '/account',
+  '/team',
+  '/sources',
+  '/flow',
+  '/whats-new',
+  '/pricing',
+  '/contact',
+]
+const LINKABLE = new Set([...SITE_PATHS, ...APP_PATHS])
 
 const read = (k: string) => {
   try {
@@ -30,43 +66,55 @@ const write = (k: string, v: string) => {
     /* private window: fine, stays in memory */
   }
 }
+const isSignedIn = () => {
+  try {
+    return !!localStorage.getItem('datapro_logged_in')
+  } catch {
+    return false
+  }
+}
 
-// Turns /try.html, /pricing and the support email in a reply into links. Nothing else is interpreted.
-function linkify(text: string): ReactNode[] {
-  const re =
-    /(contact@thegodstool\.com|\/(?:try\.html|pricing|about\.html|faq\.html|contact|blog|privacy\.html|terms\.html|refund\.html)\b)/g
-  return text.split(re).map((part, i) => {
-    if (i % 2 === 0) return part
-    const href = part.includes('@') ? `mailto:${part}` : part
-    return (
-      <a key={i} href={href} style={{ color: '#c4b5fd', textDecoration: 'underline' }}>
-        {part}
-      </a>
-    )
+// Turns known page paths (/pricing, /feedback ...) and the support email in a reply into links. Nothing else is interpreted.
+function linkify(text: string, nav?: (path: string, e: MouseEvent) => void): ReactNode[] {
+  return text.split(/(\s+)/).flatMap((tok, i) => {
+    const m = tok.match(/^(\(?)(.*?)([.,;:!?)]*)$/)
+    if (!m) return [tok]
+    const [, lead, core, trail] = m
+    const base = core.split('#')[0]
+    const isMail = core === EMAIL
+    if (!isMail && !(core.startsWith('/') && LINKABLE.has(base))) return [tok]
+    return [
+      lead,
+      <a
+        key={i}
+        href={isMail ? `mailto:${core}` : core}
+        onClick={isMail || !nav ? undefined : e => nav(base, e)}
+        style={{ color: '#c4b5fd', textDecoration: 'underline' }}
+      >
+        {core}
+      </a>,
+      trail,
+    ]
   })
 }
 
 export default function ChatWidget() {
-  // Public site pages, plus the app address while it is still showing the public landing page to someone who is signed out.
-  const loggedIn = (() => {
-    try {
-      return !!localStorage.getItem('datapro_logged_in')
-    } catch {
-      return false
-    }
-  })()
+  const navigate = useNavigate()
+  // Public site pages and the app. Signed-in state is read from this address's own storage, so on the public site it is
+  // always "signed out", and in the app it flips when someone signs in or out.
+  const [signedIn, setSignedIn] = useState(isSignedIn)
   const onSite =
-    SITE_HOSTS.includes(window.location.hostname) ||
-    import.meta.env.DEV ||
-    (window.location.hostname === APP_HOST && window.location.pathname === '/' && !loggedIn)
+    SITE_HOSTS.includes(window.location.hostname) || window.location.hostname === APP_HOST || import.meta.env.DEV
   const [hidden, setHidden] = useState(() => read('gt_chat_hidden') === '1')
-  const [open, setOpen] = useState(false)
+  // The panel stays open across a page change, so following a link in an answer does not close it.
+  const [open, setOpen] = useState(() => read('gt_chat_open') === '1')
   const [msgs, setMsgs] = useState<Msg[]>(() => {
     try {
       const j = JSON.parse(read('gt_chat') || '[]')
-      return Array.isArray(j) && j.length ? j : [GREETING]
+      // Older versions stored the greeting too. It is added at display time now, so it follows the signed-in state.
+      return Array.isArray(j) ? j.filter((m: Msg) => !(m.role === 'assistant' && GREETINGS.includes(m.content))) : []
     } catch {
-      return [GREETING]
+      return []
     }
   })
   const [text, setText] = useState('')
@@ -74,12 +122,32 @@ export default function ChatWidget() {
   const [more, setMore] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
+  const wasSignedIn = useRef(signedIn)
 
+  // Notice a sign-in or sign-out without a reload (the sign-in form does not reload the page).
+  useEffect(() => {
+    const check = () => setSignedIn(isSignedIn())
+    const t = window.setInterval(check, 1500)
+    window.addEventListener('storage', check)
+    return () => {
+      window.clearInterval(t)
+      window.removeEventListener('storage', check)
+    }
+  }, [])
+  // Signing in keeps the conversation. Signing out clears it, so the next person at this screen starts fresh.
+  useEffect(() => {
+    if (wasSignedIn.current && !signedIn) {
+      setMsgs([])
+      write('gt_chat', '[]')
+    }
+    wasSignedIn.current = signedIn
+  }, [signedIn])
   useEffect(() => {
     write('gt_chat', JSON.stringify(msgs.slice(-20)))
     endRef.current?.scrollIntoView({ block: 'end' })
   }, [msgs, open])
   useEffect(() => {
+    write('gt_chat_open', open ? '1' : '0')
     if (!open) return
     inputRef.current?.focus()
     const esc = (e: KeyboardEvent) => {
@@ -90,6 +158,20 @@ export default function ChatWidget() {
   }, [open])
 
   if (!onSite || hidden) return null
+
+  const human = signedIn ? HUMAN_APP : HUMAN_SITE
+  const greeting: Msg = { role: 'assistant', content: signedIn ? GREETING_APP : GREETING_SITE }
+  const shown: Msg[] = [greeting, ...msgs]
+  const starters = signedIn ? STARTERS_APP : STARTERS_SITE
+  // In the app, a link to another app page opens inside the app without a reload.
+  const nav = (path: string, e: MouseEvent) => {
+    if (!signedIn || !APP_PATHS.includes(path) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    navigate(path)
+  }
+  // What is shown when the chat cannot answer, with the right link for a signed-in or signed-out person.
+  const fallback = (lead: string) =>
+    `${lead} ${signedIn ? 'Please use Feedback / Support:' : 'Please use the contact page:'} ${human.href}`
 
   const send = async (q: string) => {
     const content = q.trim().slice(0, 600)
@@ -102,12 +184,11 @@ export default function ChatWidget() {
     const ctl = new AbortController()
     const timer = setTimeout(() => ctl.abort(), 30000)
     try {
-      // The greeting is ours, not part of the conversation the model should see.
-      const history = next.filter(m => m !== GREETING && m.content !== GREETING.content).slice(-8)
+      const history = next.slice(-8)
       const r = await fetch(`${API_BASE}/api/public/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, context: signedIn ? 'app' : 'site' }),
         signal: ctl.signal,
         credentials: 'omit',
       })
@@ -117,15 +198,12 @@ export default function ChatWidget() {
         track('chat_error', { code: String(j.code || r.status) })
         setMsgs(m => [
           ...m,
-          { role: 'assistant', content: String(j.error || `I could not answer that just now. Please email ${EMAIL}.`) },
+          { role: 'assistant', content: String(j.error || fallback('I could not answer that just now.')) },
         ])
       }
     } catch {
       track('chat_error', { code: 'network' })
-      setMsgs(m => [
-        ...m,
-        { role: 'assistant', content: `I could not reach the server. Please try again, or email ${EMAIL}.` },
-      ])
+      setMsgs(m => [...m, { role: 'assistant', content: fallback('I could not reach the server. Please try again.') }])
     } finally {
       clearTimeout(timer)
       setBusy(false)
@@ -147,7 +225,14 @@ export default function ChatWidget() {
   return (
     <div
       className="gt-chat"
-      style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 9000, fontFamily: "'Inter', sans-serif" }}
+      data-app={signedIn ? '1' : '0'}
+      style={{
+        position: 'fixed',
+        right: 16,
+        bottom: signedIn ? 88 : 16,
+        zIndex: 9000,
+        fontFamily: "'Inter', sans-serif",
+      }}
     >
       {open && (
         <div
@@ -158,7 +243,7 @@ export default function ChatWidget() {
             width: 360,
             maxWidth: 'calc(100vw - 24px)',
             height: 520,
-            maxHeight: 'calc(100vh - 96px)',
+            maxHeight: signedIn ? 'calc(100dvh - 176px)' : 'calc(100vh - 96px)',
             display: 'flex',
             flexDirection: 'column',
             background: '#0d0a1f',
@@ -181,11 +266,12 @@ export default function ChatWidget() {
           >
             <div style={{ flex: 1, fontWeight: 800, fontSize: '0.95rem' }}>Ask about The God&rsquo;s Tool</div>
             <a
-              href={`mailto:${EMAIL}`}
+              href={human.href}
+              onClick={e => nav(human.href, e)}
               style={{ ...hbtn, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
-              title="Email a person"
+              title={human.title}
             >
-              Email us
+              {human.label}
             </a>
             <button onClick={hide} style={hbtn} title="Hide the chat button for this visit">
               Hide
@@ -210,8 +296,9 @@ export default function ChatWidget() {
               overflowY: 'auto',
             }}
           >
-            Automated assistant. I answer from this website&rsquo;s public pages only and I cannot see your files or
-            account. Please do not type passwords or personal data.{' '}
+            Automated assistant. I answer from{' '}
+            {signedIn ? 'this website and the in-app help' : 'this website\u2019s public pages'} only and I cannot see
+            your files or account. Please do not type passwords or personal data.{' '}
             {!more && (
               <button
                 onClick={() => setMore(true)}
@@ -237,7 +324,11 @@ export default function ChatWidget() {
                 <a href="/pricing" style={{ color: '#c4b5fd' }}>
                   pricing page
                 </a>
-                . For anything else, email{' '}
+                . For anything else, use{' '}
+                <a href={human.href} onClick={e => nav(human.href, e)} style={{ color: '#c4b5fd' }}>
+                  {signedIn ? 'Feedback / Support' : 'the contact page'}
+                </a>{' '}
+                or email{' '}
                 <a href={`mailto:${EMAIL}`} style={{ color: '#c4b5fd' }}>
                   {EMAIL}
                 </a>
@@ -264,7 +355,7 @@ export default function ChatWidget() {
             aria-live="polite"
             style={{ flex: 1, overflowY: 'auto', padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}
           >
-            {msgs.map((m, i) => (
+            {shown.map((m, i) => (
               <div
                 key={i}
                 style={{
@@ -279,12 +370,12 @@ export default function ChatWidget() {
                   overflowWrap: 'anywhere',
                 }}
               >
-                {m.role === 'assistant' ? linkify(m.content) : m.content}
+                {m.role === 'assistant' ? linkify(m.content, nav) : m.content}
               </div>
             ))}
-            {msgs.length === 1 && !busy && (
+            {msgs.length === 0 && !busy && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {STARTERS.map(s => (
+                {starters.map(s => (
                   <button
                     key={s}
                     onClick={() => send(s)}
@@ -380,13 +471,16 @@ export default function ChatWidget() {
             border: '1px solid rgba(167,139,250,0.55)',
             color: '#e9d5ff',
             borderRadius: 999,
-            padding: '0 16px',
+            padding: signedIn ? 0 : '0 16px',
             minHeight: 44,
+            minWidth: signedIn ? 44 : undefined,
+            justifyContent: 'center',
             fontWeight: 700,
             fontSize: '0.88rem',
             cursor: 'pointer',
             boxShadow: '0 6px 20px rgba(0,0,0,0.4)',
           }}
+          title={signedIn ? (open ? 'Close chat' : 'Ask how to use The God\u2019s Tool') : undefined}
         >
           <svg
             width="18"
@@ -401,7 +495,15 @@ export default function ChatWidget() {
           >
             <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
           </svg>
-          {open ? 'Close' : 'Ask a question'}
+          {signedIn ? (
+            <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+              {open ? 'Close' : 'Ask a question'}
+            </span>
+          ) : open ? (
+            'Close'
+          ) : (
+            'Ask a question'
+          )}
         </button>
       </div>
     </div>

@@ -112,6 +112,10 @@ function appDocs() {
 const docsText = appDocs()
 if (docsText) parts.push(docsText)
 
+// Plain facts about signing in, the account page, alerts and how to reach a person (src/home/app-help.txt). Edit that file to change what the chat knows.
+if (existsSync('src/home/app-help.txt'))
+  parts.push('## Using the app after you sign in (app.thegodstool.com)\n' + readFileSync('src/home/app-help.txt', 'utf8').trim())
+
 // Product updates (src/updates.json), newest first, so the chat can say what changed and when.
 const updates = JSON.parse(readFileSync('src/updates.json', 'utf8'))
   .filter(u => u.status !== 'planned') // upcoming items are not shipped yet, so the chat must not describe them as done

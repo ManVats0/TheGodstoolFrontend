@@ -200,6 +200,19 @@ body:has([role='status']) .gt-chat {
   }
 }
 
+/* Inside the app the chat button sits higher, so it never covers a page button in the bottom-right corner (for example the floating Clean button). */
+.gt-chat[data-app='1'] {
+  bottom: 88px !important;
+}
+body:has([role='status']) .gt-chat[data-app='1'] {
+  bottom: 140px !important;
+}
+@media (max-width: 480px) {
+  .gt-chat[data-app='1'] {
+    bottom: 84px !important;
+  }
+}
+
 /* AppGuard (signed-in app only): page text cannot be selected, but text boxes work as normal. */
 body.gt-guard *:not(input):not(textarea):not(select):not([contenteditable='true']):not([data-allow-copy]) {
   -webkit-user-select: none;
