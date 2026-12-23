@@ -211,6 +211,21 @@ try {
     if (!/HUMAN_APP\s*=\s*\{\s*href:\s*'\/feedback'/.test(w)) p.push('the chat does not send signed-in people to Feedback / Support')
     add('chat', 'The support chat stays on after sign-in, knows every left-menu item, and sends people to the contact page (signed out) or Feedback / Support (signed in) when it cannot help', p, labels.length + 6)
   }
+  // 14 words that were once on the site and were not true: keep them out for good
+  {
+    const p = []
+    const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]))
+    const src = walk('src').filter(f => /\.(tsx|ts|json|txt)$/.test(f) && !f.endsWith('updates.json'))
+    const pub = readdirSync('dist').filter(f => f.endsWith('.html')).map(f => 'dist/' + f)
+    const rules = [
+      [/\bunlimited\b/i, 'says "unlimited" (use "no plan cap")', src],
+      [/support@thegodstool\.com/, 'uses support@ (the public address is contact@)', [...src, ...pub]],
+      [/Settings (&rarr;|→|>) Billing|from your account (dashboard|settings)/, 'sends people to a cancel screen that does not exist', pub],
+      [/No-code ETL/i, 'calls itself an ETL platform, which the About page says it is not', [...src, ...pub]],
+    ]
+    for (const [re, why, files] of rules) for (const f of files) if (re.test(readFileSync(f, 'utf8'))) p.push(`${f} ${why}`)
+    add('truth', 'Words that were once wrong are kept out: no "unlimited", one support address, no cancel screen that does not exist, no "ETL platform" claim', p, rules.length)
+  }
   // 11 consent and trust pages
   {
     const p = []

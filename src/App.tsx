@@ -1102,7 +1102,7 @@ export default function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <img
               src={logo}
-              alt="The God's Tool - AI data cleaning and ETL platform"
+              alt="The God's Tool - AI data cleaning tool"
               style={{ height: '28px', width: '28px' }}
             />
             <span
@@ -1910,9 +1910,9 @@ export default function App() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '16px' }}>
                 {[
                   '✓ All data sources (MySQL, Postgres, BigQuery…)',
-                  '✓ AI-powered data cleaning',
-                  '✓ Unlimited pipeline automation',
-                  '✓ Priority support',
+                  '✓ Daily AI actions, more on higher plans',
+                  '✓ Saved pipelines, run by hand or on a schedule',
+                  '✓ Email support from Starter, priority on Pro and Team',
                 ].map(f => (
                   <div
                     key={f}
