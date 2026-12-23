@@ -333,5 +333,15 @@
     "checked": "Looked at it in a browser, and every line matches the feature table on the same page.",
     "link": "/pricing",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-123",
+    "date": "2026-12-23T16:15:50Z",
+    "title": "The help chat now stays on after you sign in",
+    "text": "The chat button now shows inside the app too, and it knows how the app works. When it cannot answer, it sends you to the contact page if you are signed out, or to Feedback / Support if you are signed in.",
+    "youCan": "Ask how to do something in the app, like resetting a password or scheduling a pipeline, without leaving the page.",
+    "checked": "Tested in a browser signed out and signed in, on a computer and a phone screen, and checked it against 39 questions people may ask after sign-in.",
+    "link": "/feedback",
+    "linkLabel": "New"
   }
 ]
