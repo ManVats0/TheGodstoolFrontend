@@ -90,17 +90,28 @@ export function AudienceSection({ onRegister }: { onRegister: () => void }) {
   const a = content.audience
   return (
     <section className="hm-sec" aria-labelledby="hm-audience">
-      <Head id="hm-audience" h2={a.h2} />
+      <Head id="hm-audience" h2={a.h2} intro={a.intro} />
       <div className="hm-grid hm-grid-3">
         {a.items.map(it => (
           <div key={it.title} className="hm-card">
             <h3>{it.title}</h3>
+            <p>
+              <strong>{it.situation}</strong>
+            </p>
             <p>{it.body}</p>
             <button className="hm-link" onClick={it.action === 'quote' ? scrollToQuote : onRegister}>
               {it.cta} →
             </button>
           </div>
         ))}
+      </div>
+      <div className="hm-card" style={{ marginTop: 16 }}>
+        <h3>{a.notFor.h3}</h3>
+        <ul style={{ listStyle: 'disc', paddingLeft: 20, display: 'grid', gap: 6 }}>
+          {a.notFor.items.map(t => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </div>
     </section>
   )

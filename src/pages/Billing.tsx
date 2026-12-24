@@ -173,6 +173,104 @@ function ReceiptView({ id }: { id: string }) {
   )
 }
 
+type Sub = { hasSubscription: boolean; plan?: string; status?: 'active' | 'cancelling'; endsAt?: string | null }
+
+function PlanCard() {
+  const [sub, setSub] = useState<Sub | null>(null)
+  const [asking, setAsking] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  useEffect(() => {
+    fetch(`${AUTH}/api/subscription`, { headers: authHeaders() })
+      .then(async res => (res.ok ? setSub(await res.json()) : null))
+      .catch(() => null)
+  }, [])
+  if (!sub || !sub.hasSubscription) return null
+  const name = (sub.plan || '').charAt(0).toUpperCase() + (sub.plan || '').slice(1)
+  const until = day(sub.endsAt || null)
+  const cancel = async () => {
+    setBusy(true)
+    setMsg('')
+    try {
+      const res = await fetch(`${AUTH}/api/subscription/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        body: JSON.stringify({ confirm: true }),
+      })
+      const j = await res.json().catch(() => ({}))
+      if (res.ok) {
+        setSub({ ...sub, status: 'cancelling', endsAt: j.endsAt || sub.endsAt })
+        setAsking(false)
+      } else setMsg(j.error || 'Something went wrong. Nothing changed.')
+    } catch {
+      setMsg('Could not reach the server. Nothing changed.')
+    }
+    setBusy(false)
+  }
+  return (
+    <div
+      className="rounded-xl px-4 py-4 mb-6"
+      style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}
+      data-testid="plan-card"
+    >
+      <p className="text-sm font-semibold text-white">Your plan: {name}</p>
+      {sub.status === 'cancelling' ? (
+        <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.6)' }}>
+          Cancelled. You will not be charged again. Your plan stays on until {until || 'the end of the period you paid for'}, then your
+          account moves to the free plan. Your data stays. Credits you bought never expire.
+        </p>
+      ) : (
+        <>
+          <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.6)' }}>
+            {until ? `Renews or ends on ${until}. ` : ''}You can cancel any time. We stop billing, and your plan stays on until the end of the
+            period you already paid for.
+          </p>
+          {!asking && (
+            <button
+              onClick={() => setAsking(true)}
+              className="mt-3 px-4 py-2 rounded-xl text-sm font-semibold"
+              style={{ border: '1px solid rgba(248,113,113,0.5)', color: '#fca5a5', background: 'transparent' }}
+            >
+              Cancel plan
+            </button>
+          )}
+          {asking && (
+            <div className="mt-3">
+              <p className="text-sm text-white">
+                Stop billing for the {name} plan? You keep it until {until || 'the end of the paid period'}. If you run a team, your teammates
+                lose access to the plan on that date too.
+              </p>
+              <div className="flex gap-2 mt-2">
+                <button
+                  onClick={cancel}
+                  disabled={busy}
+                  className="px-4 py-2 rounded-xl text-sm font-bold text-white"
+                  style={{ background: '#b91c1c', opacity: busy ? 0.6 : 1 }}
+                >
+                  {busy ? 'Cancelling…' : 'Yes, cancel my plan'}
+                </button>
+                <button
+                  onClick={() => setAsking(false)}
+                  disabled={busy}
+                  className="px-4 py-2 rounded-xl text-sm font-semibold text-white"
+                  style={{ border: '1px solid rgba(255,255,255,0.2)' }}
+                >
+                  Keep my plan
+                </button>
+              </div>
+            </div>
+          )}
+          {msg && (
+            <p className="text-sm mt-2" style={{ color: '#f87171' }}>
+              {msg}
+            </p>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
 function History() {
   const [rows, setRows] = useState<Receipt[] | null>(null)
   const [err, setErr] = useState('')
@@ -203,6 +301,7 @@ function History() {
           </a>
         </div>
       </div>
+      <PlanCard />
       {err && <p style={{ color: '#f87171' }}>{err}</p>}
       {!err && !rows && <p style={{ color: 'rgba(255,255,255,0.4)' }}>Loading…</p>}
       {rows && rows.length === 0 && (

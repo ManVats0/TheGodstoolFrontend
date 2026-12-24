@@ -28,7 +28,7 @@
     ],
     "tryNote": "No sign-up for your first file. Up to 5,000 rows, not stored.",
     "privacyLine": "Private Mode is on by default: the AI sees column names and a summary, never your rows.",
-    "founder": "Built by Aman Sharma, who has worked as a data analyst at a well-known Indian company.",
+    "founder": "Built by Aman Sharma, who works as a data stream privacy researcher and has worked as a data analyst.",
     "trial": "Start the 14-day trial",
     "shotAlt": "The analysis screen of The God's Tool showing 37,880 rows checked and 221 problems found, with 206 duplicate rows and 15 outliers",
     "shotCaption": "A real screen from the app: 221 problems found in a 37,880-row file",
@@ -124,27 +124,40 @@
     "fix": "With The God's Tool you upload the file, read the list of problems it found, and approve the fixes. Save those steps once and run them again on next month's file."
   },
   "audience": {
-    "h2": "Built for people who get handed bad data.",
+    "h2": "Who this is for",
     "items": [
       {
         "title": "Data analysts, data engineers and data scientists",
-        "body": "Stop rewriting the same cleaning script for every export. Describe a fix in plain English, edit the steps as SQL when you want control, save them as a pipeline and run it again or on a schedule. Connect MySQL, PostgreSQL, BigQuery, MongoDB and more. In Private Mode the AI sees column names and a summary, never your rows.",
+        "body": "Describe a fix in plain English, edit the steps as SQL when you want control, save them as a pipeline and run it again or on a schedule. Connect MySQL, PostgreSQL, BigQuery, MongoDB and more. In Private Mode the AI sees column names and a summary, never your rows.",
         "cta": "Try it free",
-        "action": "register"
+        "action": "register",
+        "situation": "You rewrite the same cleaning script every time the same export arrives."
       },
       {
         "title": "Finance, operations and marketing teams",
         "body": "Share one set of cleaning steps so every report looks the same, whoever prepared it. Roles, approvals and an audit trail are already there.",
         "cta": "Ask for a team quote",
-        "action": "quote"
+        "action": "quote",
+        "situation": "Three people clean the same file three ways, and the monthly report never matches."
       },
       {
         "title": "Bookkeepers, accountants and freelancers",
         "body": "Clean a CSV on the free plan, try the bank statement check during the 14-day trial, or buy credits only for the days you need the AI. No monthly commitment.",
         "cta": "Start free",
-        "action": "register"
+        "action": "register",
+        "situation": "A client sends a bank export that will not import: dates that read two ways, or amounts with the wrong sign."
       }
-    ]
+    ],
+    "intro": "Made for people who get handed messy tables and have to make them right, again and again. If that is you, the first line of each card below is the moment you will recognise.",
+    "notFor": {
+      "h3": "Probably not for you if",
+      "items": [
+        "You need a done-for-you cleaning service. This is software you operate yourself.",
+        "Your files are scanned paper or photos. We read digital PDF bank statements, not scans.",
+        "You move warehouse-scale data between systems all day. This is not a data warehouse or a full ETL platform.",
+        "You only need a one-off fix on a tiny sheet and are happy doing it by hand in Excel."
+      ]
+    }
   },
   "features": {
     "h2": "What it does, feature by feature",
