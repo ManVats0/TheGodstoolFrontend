@@ -353,5 +353,15 @@
     "checked": "Every changed line was compared with how the app really works, and the build now fails if the old wording comes back.",
     "link": "/pricing",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-125",
+    "date": "2026-12-24T05:30:46Z",
+    "title": "Cancel your plan from the app",
+    "text": "Billing & receipts has a Cancel plan button. The home page now says clearly who the tool is for and who it is not for.",
+    "youCan": "Stop billing yourself, any time. Your plan stays on until the end of the period you paid for.",
+    "checked": "Backend routes tested with a fake payment provider. Button tested in a browser.",
+    "link": "/billing",
+    "linkLabel": "New"
   }
 ]
