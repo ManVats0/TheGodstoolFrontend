@@ -1,6 +1,7 @@
 // Flow: the cleaning and pipeline builder. Build steps, preview, save as a pipeline, run now or on a schedule, download or send the result.
 // Very large file. Search for runPipeline and runPipelineViaBackend to find how a pipeline runs.
 
+import ChangeReport, { type Report } from '../components/ChangeReport'
 import { lookerStudioUrl } from '../lookerStudio'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -3167,6 +3168,7 @@ export default function Flow() {
     mode: string
     destinationType?: string
     sheetId?: string
+    report?: Report | null
   } | null>(null)
   const [postRunPreview, setPostRunPreview] = useState<{ columns: string[]; rows: any[] } | null>(null)
   // Save modal schedule state
@@ -3379,6 +3381,7 @@ export default function Flow() {
             rowsOut,
             rowsAffected: rowsIn - rowsOut,
             mode: pipeline.destinationMode,
+            report: result.report ?? null,
             ...(useStore.getState().gsheetsDestination?.sheetName === pipeline.destinationName
               ? { destinationType: 'sheets', sheetId: useStore.getState().gsheetsDestination?.sheetId || undefined }
               : {}),
@@ -8169,6 +8172,8 @@ export default function Flow() {
             </button>
           </div>
         )}
+
+        {lastRunResult?.report && <ChangeReport report={lastRunResult.report} mode="run" />}
         {/* STATS */}
         {(transformations.length > 0 || analysis) && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
