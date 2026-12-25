@@ -255,6 +255,18 @@ export default function Dashboard() {
             </div>
           </div>
           <Btn to="/pricing">See plans</Btn>
+          {sum.daysLeft <= 5 && (
+            <div style={{ flexBasis: '100%', color: muted, fontSize: '0.85rem', lineHeight: 1.6 }} data-testid="trial-ending">
+              <div style={{ color: 'white', fontWeight: 700, marginBottom: 2 }}>
+                What changes when the trial ends{sum.planExpiresAt ? ` on ${new Date(sum.planExpiresAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}` : ''}
+              </div>
+              <div>
+                You keep: your sources and pipelines, CSV files and Google Sheets, 5,000 rows a run, and the free plan.
+                You lose until you pick a plan: databases, schedules and email alerts, PDF to data, the daily AI actions, and the facts worked out from each cleaned file.
+                Credits from $2 pay for AI actions only. A plan from $19 a month brings the rest back. Paid plans have a 14-day money-back guarantee.
+              </div>
+            </div>
+          )}
         </div>
       )
     return null
