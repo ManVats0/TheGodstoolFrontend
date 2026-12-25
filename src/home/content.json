@@ -13,7 +13,7 @@
   "hero": {
     "eyebrow": "For data analysts, and anyone handed messy data",
     "h1": "Clean messy data in minutes, not hours.",
-    "sub": "Upload a messy CSV or PDF table, or connect a database. See what is wrong, approve the fixes in plain English, then save the steps as a pipeline you can edit as SQL and run again.",
+    "sub": "Upload a messy CSV or PDF table, or connect a database. See what is wrong, approve the fixes in plain English, then save the steps as a pipeline you can edit as SQL and run again. After each clean you also see what changed and what it means: rows removed, totals before and after, and on paid plans facts from the file.",
     "note": "The free plan stays free. 14-day full trial, no card.",
     "primary": "Try it free",
     "secondary": "No file? Try a sample",
