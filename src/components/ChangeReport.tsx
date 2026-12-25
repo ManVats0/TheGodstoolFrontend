@@ -13,6 +13,7 @@ export type Report = {
   receipt?: Receipt | null
   insights?: { items: Item[]; partial?: boolean; looked_at_rows?: number } | null
   insights_locked?: boolean
+  insights_teaser?: { kind: string; title: string }[]
   notes?: { kind: string; text: string }[]
   steps?: { name: string; status: string; rowsRemoved?: number; cellsFilled?: number; rowsBefore?: number; rowsAfter?: number }[]
   earlier_runs?: number
@@ -87,10 +88,27 @@ export default function ChangeReport({ report, mode = 'clean' }: { report?: Repo
         <p className="text-xs mt-3" style={dim}>Counts above are based on the first rows of a very large file.</p>
       )}
       {report?.insights_locked && mode === 'clean' && (
-        <p className="text-xs mt-4" style={dim} data-testid="insights-locked">
-          Paid plans also get totals, biggest items, month to month change, date gaps and odd rows for each file.{' '}
-          <a href="/pricing" style={{ color: '#4ade80', textDecoration: 'underline' }}>See plans</a>
-        </p>
+        <div className="mt-4" data-testid="insights-locked">
+          {(report.insights_teaser || []).length > 0 ? (
+            <>
+              <p className="text-xs font-semibold mb-1" style={dim}>
+                We also found {(report.insights_teaser || []).length} {(report.insights_teaser || []).length === 1 ? 'fact' : 'facts'} in this file
+              </p>
+              <ul className="text-sm mb-2" style={text} data-testid="insights-teaser">
+                {(report.insights_teaser || []).map((t, i) => <li key={i}>{t.title}</li>)}
+              </ul>
+              <p className="text-xs" style={dim}>
+                Paid plans and the 14-day trial show them with the numbers, worked out from your file.{' '}
+                <a href="/pricing" style={{ color: '#4ade80', textDecoration: 'underline' }}>See plans</a>
+              </p>
+            </>
+          ) : (
+            <p className="text-xs" style={dim}>
+              Paid plans also get totals, biggest items, month to month change, date gaps and odd rows for each file.{' '}
+              <a href="/pricing" style={{ color: '#4ade80', textDecoration: 'underline' }}>See plans</a>
+            </p>
+          )}
+        </div>
       )}
       <p className="text-xs mt-3" style={dim}>These are counts from your file. They do not say why a number changed.</p>
     </div>
