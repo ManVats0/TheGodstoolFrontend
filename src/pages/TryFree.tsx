@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { API_BASE } from '../config'
 import { signInUrl } from '../hosts'
 import tryContent from '../home/try-content.json'
+import TryUpgrade from '../components/TryUpgrade'
 import { trim, dropEmpty, dedupe, numbers, dates } from './PdfTables'
 import type { Grid } from './PdfTables'
 import { standardizeText, fillMissing, capOutliers } from '../tryClean'
@@ -741,9 +742,10 @@ export default function TryFree() {
               </div>
             </div>
 
+            <TryUpgrade segment={segment} problems={res.problems.total} onSignUp={signUp} track={track} />
             {nextSteps(
-              'Want to go further than these fixes?',
-              'An account lets you describe any fix in plain English with AI, save the steps and run them again on the next file.'
+              'Ready to pick?',
+              'Start with the free trial. You can buy credits or a plan later, from inside the app.'
             )}
           </>
         )}

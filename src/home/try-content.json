@@ -148,5 +148,43 @@
         "Google Sheets, databases and bigger files"
       ]
     }
+  },
+  "upgrade": {
+    "h2": "You cleaned one file by hand. Here is what changes when you do not have to do it again.",
+    "keep": {
+      "title": "What the free try cannot keep for you",
+      "items": [
+        "These fixes are gone when you close this page. Nothing is stored. In an account, your steps are saved.",
+        "Next file, you tick the same boxes again. With a saved pipeline you press run, or put it on a schedule.",
+        "Your own rule, such as treat Acme Inc and ACME as one customer, needs plain English with AI. Here the fixes are fixed ones.",
+        "After a clean, a card shows what changed and what it means: totals before and after, and on paid plans biggest items, month to month change, date gaps and odd rows.",
+        "An email when a column changes shape or a run fails, on paid plans.",
+        "Google Sheets and databases as sources, not just a file you drop in."
+      ]
+    },
+    "segments": {
+      "Finance or accounting": "Month-end exports come back every month. Saved steps and the totals-before-and-after card help you check a clean against numbers you already know.",
+      "Sales or marketing": "CRM and ad exports repeat the same duplicates and name clashes. Describe the rule once in plain English and run it on every export.",
+      "Operations": "The same report from the same system, week after week. Put the steps on a schedule and get an email if a column changes shape or a run fails.",
+      "Research or study": "Keep your cleaning as SQL you can read, so you can show exactly what was done to the data.",
+      "Something else": "If you will get a file like this again, saved steps turn a repeat job into one click."
+    },
+    "calc": {
+      "title": "Work out what your routine is worth",
+      "note": "Your numbers, not ours. We do not promise a time saving: saved steps run in seconds, and you still check the result.",
+      "files": "Files like this per month",
+      "minutes": "Minutes each one takes you now",
+      "rate": "What an hour of your time is worth (optional, in dollars)"
+    },
+    "fit": {
+      "title": "Which option fits",
+      "occasional": "Credits fit a job you do now and then: about $0.03 for one AI action, from a $2 top-up, no subscription, credits never expire.",
+      "repeat": "A plan fits a job that comes back. Lite has every data source and the full pipeline builder. Starter adds 35 AI actions a day.",
+      "rule": "Rule we use: up to 2 files a month, credits. 3 or more, a plan."
+    },
+    "risk": "No card for the 14-day trial. Paid plans have a 14-day money-back guarantee. The free plan stays after the trial and nothing is deleted.",
+    "cta": "Start the 14-day trial",
+    "plans": "Compare plans",
+    "credits": "Buy credits"
   }
 }
