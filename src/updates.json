@@ -363,5 +363,15 @@
     "checked": "Backend routes tested with a fake payment provider. Button tested in a browser.",
     "link": "/billing",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-130",
+    "date": "2026-12-25T11:57:19Z",
+    "title": "See what a plan adds to your own file",
+    "text": "After cleaning, free users see which facts were found in their file, and in the last days of a trial the dashboard says plainly what you keep and what changes.",
+    "youCan": "Clean a file and see the list of facts found. Paid plans and the trial show them with the numbers.",
+    "checked": "Render tests, site checks.",
+    "link": "/app",
+    "linkLabel": "New"
   }
 ]
