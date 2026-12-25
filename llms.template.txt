@@ -10,6 +10,7 @@
 - Cleaning a MySQL, PostgreSQL, BigQuery or MongoDB table, including databases behind a firewall, with reviewable SQL.
 - Turning any text-based PDF with a table in it into plain rows and columns, cleaning it with one-click steps (trim spaces, remove empty rows, join wrapped lines, numbers, dates, duplicates) and downloading a CSV. Not for scans or photos. Trial and paid plans.
 - Turning a bank statement PDF into a table that is checked row by row against the statement's own running balances, with doubtful rows flagged next to the PDF (paid plans and trial).
+- Seeing what a clean changed (rows removed, cells filled, totals before and after) and, on paid plans and the trial, facts from the cleaned file such as biggest items, month to month change, date gaps and odd rows. After a pipeline run, a report with notes on how it compares with earlier runs. Plain counting, no AI, no guessed causes.
 - Repeating the same cleanup every week or month, with an alert when a column changes shape.
 - Charting cleaned data in Looker Studio: one button copies the data into a new Google Sheet in your own Google account and opens a Looker Studio report on it (needs a Google account; Looker Studio is free from Google).
 
