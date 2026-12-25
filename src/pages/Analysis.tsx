@@ -1,6 +1,7 @@
 // Analyse / Clean: the screen that profiles a source, lists the problems found (Problems tab first) and fixes them.
 // Very large file. Search for the tab names (Problems, Preview, Columns, Statistics, Time Series, AI Clean) to find each part.
 
+import ChangeReport from '../components/ChangeReport'
 import { profileFromRows } from '../privateProfile'
 import { useAiShare, AiShareSwitch } from '../aiShare'
 import toolLogo from '../../the_gods_tool_logo_3d.png'
@@ -3167,6 +3168,8 @@ export default function Analysis() {
         original_shape: lastResult.original_shape ?? [0, 0],
         cleaned_shape: lastResult.cleaned_shape ?? [0, 0],
         download_url: lastResult.download_url ?? '',
+        // the receipt only fits when the standard clean was the last step; AI steps change the file afterwards
+        report: activeCustomOps.length > 0 ? null : (lastResult.report ?? null),
       }
 
       setResult(safeResult)
@@ -3464,6 +3467,7 @@ export default function Analysis() {
             <StatCard label="Cleaned" value={result.cleaned_shape[0].toLocaleString()} color="#22c55e" />
             <StatCard label="Columns" value={result.cleaned_shape[1]} />
           </div>
+          <ChangeReport report={result.report} />
           <div
             className="mb-6 p-4 rounded-2xl text-left"
             style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
