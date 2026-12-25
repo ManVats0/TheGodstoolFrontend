@@ -13,7 +13,7 @@
   "hero": {
     "eyebrow": "For data analysts, and anyone handed messy data",
     "h1": "Clean messy data in minutes, not hours.",
-    "sub": "Upload a messy CSV or PDF table, or connect a database. See what is wrong, approve the fixes in plain English, then save the steps as a pipeline you can edit as SQL and run again.",
+    "sub": "Upload a messy CSV or PDF table, or connect a database. See what is wrong, approve the fixes in plain English, then save the steps as a pipeline you can edit as SQL and run again. After each clean you also see what changed and what it means: rows removed, totals before and after, and on paid plans facts from the file.",
     "note": "The free plan stays free. 14-day full trial, no card.",
     "primary": "Try it free",
     "secondary": "No file? Try a sample",
@@ -186,6 +186,11 @@
         "title": "Automated data quality checks",
         "body": "Every file gets a problem report first: counts of blanks, duplicates, odd values and mixed formats, column by column.",
         "img": "quality"
+      },
+      {
+        "icon": "check",
+        "title": "What changed, and what it means",
+        "body": "After a clean, see what changed: rows removed, cells filled, totals before and after. Paid plans also get facts from the file, like which values make up most of an amount, month to month change, date gaps and odd rows. After a pipeline run you see how it compares with earlier runs. It is plain counting, with no AI and no guessed causes."
       },
       {
         "icon": "refresh",
@@ -382,7 +387,7 @@
     "trialNote": "New accounts get 14 days with every feature, no card needed. When it ends you move to the free plan and nothing is deleted.",
     "included": {
       "h2": "What you get, feature by feature",
-      "intro": "AI actions are only one part of it. Much of what the tool does does not use AI, and the first seven rows are on every plan, the free one too.",
+      "intro": "AI actions are only one part of it. Much of what the tool does does not use AI, and the first eight rows are on every plan, the free one too.",
       "head": [
         "What you get",
         "Free plan",
@@ -406,6 +411,11 @@
         ],
         [
           "The SQL behind every step, which you can copy or edit in the built-in SQL editor",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "A receipt after every clean: rows removed, cells filled, how complete the file was before and after, change in totals",
           "Yes",
           "Yes"
         ],
@@ -450,6 +460,16 @@
           "No plan cap, with schedules and runs on our servers"
         ],
         [
+          "Insights worked out from your cleaned file: totals, biggest items, month to month change, date gaps, odd rows",
+          "No",
+          "Yes"
+        ],
+        [
+          "A report after each pipeline run, with notes on how it differs from earlier runs",
+          "No",
+          "Yes"
+        ],
+        [
           "Email alerts on scheduled runs, such as a failed run or a column that changed shape",
           "No",
           "Yes"
@@ -488,6 +508,7 @@
       "freeTitle": "Always free, no credits used",
       "free": [
         "The problem report on every file",
+        "A receipt of what changed after every clean",
         "One-click cleaning steps",
         "The SQL editor",
         "Schema change detection",
@@ -516,6 +537,7 @@
       "note": "None of them use AI credits.",
       "items": [
         "A problem report on every file: blanks, duplicates, outliers, mixed formats",
+        "A receipt after every clean: what changed and by how much",
         "One-click cleaning steps that do not use AI",
         "The SQL behind every step, editable in the built-in SQL editor",
         "Schema change detection when a file's columns change",
@@ -579,6 +601,10 @@
       {
         "q": "Can I clean a CSV or Google Sheet for free?",
         "a": "Yes. The free plan handles CSV files up to 5 MB and 5,000 rows per run, with up to 3 sources and 1 pipeline. New accounts also get 14 days with every feature included."
+      },
+      {
+        "q": "What do I see after my data is cleaned?",
+        "a": "A card that says what changed: rows removed (repeated and empty), empty cells filled, how complete the file was before and after, and any change in the totals of number columns. Everyone gets this. Paid plans and the 14-day trial also get facts worked out from the cleaned file, such as which values make up most of an amount, month to month change, gaps in dates and rows far outside the usual range. After a pipeline runs on our servers you also see how the run compares with earlier ones. It is plain counting on our server, with no AI, and it does not guess why a number changed. Odd rows are flagged, not removed."
       },
       {
         "q": "Can it clean data from a PDF?",
