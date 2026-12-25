@@ -185,6 +185,26 @@
     "risk": "No card for the 14-day trial. Paid plans have a 14-day money-back guarantee. The free plan stays after the trial and nothing is deleted.",
     "cta": "Start the 14-day trial",
     "plans": "Compare plans",
-    "credits": "Buy credits"
+    "credits": "Buy credits",
+    "versus": {
+      "title": "Why not just use a free AI chat?",
+      "intro": "A general AI chat is fine for a one-off question or a small file. If that is all you need, you may not need us. Here is where a tool built for cleaning data differs.",
+      "items": [
+        "Your rows. In a chat you usually paste or upload the data itself. Here, in the default private mode, the AI gets your instruction, column names and a summary of each column, never your rows. A workspace admin can choose to share samples.",
+        "Check before it changes. You see a preview first, and the SQL behind every step, which you can copy or edit.",
+        "Do it again. Steps are saved and run on the next file, or on a schedule. A chat starts from nothing each time, so you explain it again.",
+        "A receipt. After each clean you see rows removed, cells filled and totals before and after, counted by the server, not described by an AI.",
+        "PDF tables and bank statements. Bank statements are checked row by row against their printed balances, read without AI.",
+        "Whole files and databases. Google Sheets and databases as sources, within your plan's limits, not what fits in a chat window."
+      ]
+    },
+    "paying": {
+      "title": "How paying works",
+      "items": [
+        "Credits. Pay as you go: one credit is one AI action, about $0.03, from a $2 top-up. No subscription, credits never expire. The one-click steps that do not use AI never use credits.",
+        "Monthly plan. From $19 a month: every data source, the full pipeline builder, schedules and email alerts. Starter adds 35 AI actions a day, Pro 110, Team 150. Credits cover anything beyond that.",
+        "Free plan. Stays free after the trial: 3 sources, CSV up to 5 MB, 5,000 rows per run and 1 pipeline."
+      ]
+    }
   }
 }

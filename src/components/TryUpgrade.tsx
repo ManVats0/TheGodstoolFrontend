@@ -54,6 +54,14 @@ export default function TryUpgrade({ segment, problems, onSignUp, track }: {
         {seg && <p style={{ margin: '10px 0 0', fontSize: '0.88rem', lineHeight: 1.6, color: '#e9d5ff' }} data-testid="try-segment-line">{seg}</p>}
       </div>
 
+      <div style={{ ...card, marginTop: 12, padding: '14px 16px' }} data-testid="try-versus">
+        <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{u.versus.title}</div>
+        <p style={{ margin: '6px 0 0', fontSize: '0.86rem', lineHeight: 1.6, color: muted }}>{u.versus.intro}</p>
+        <ul style={{ margin: '8px 0 0', paddingLeft: 18, color: muted, fontSize: '0.86rem', lineHeight: 1.65 }}>
+          {u.versus.items.map(i => <li key={i} style={{ marginBottom: 4 }}>{i}</li>)}
+        </ul>
+      </div>
+
       <div style={{ ...card, marginTop: 12, padding: '14px 16px' }} data-testid="try-calc">
         <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{u.calc.title}</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,170px),1fr))', gap: 10, marginTop: 10 }}>
@@ -82,6 +90,13 @@ export default function TryUpgrade({ segment, problems, onSignUp, track }: {
         <p style={{ margin: '6px 0 0', fontSize: '0.86rem', lineHeight: 1.6, color: f > 0 && !repeat ? 'white' : muted }}>{u.fit.occasional}</p>
         <p style={{ margin: '6px 0 0', fontSize: '0.86rem', lineHeight: 1.6, color: repeat ? 'white' : muted }}>{u.fit.repeat}</p>
         <p style={{ margin: '6px 0 0', fontSize: '0.78rem', color: muted }}>{u.fit.rule}</p>
+      </div>
+
+      <div style={{ ...card, marginTop: 12, padding: '14px 16px' }} data-testid="try-paying">
+        <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{u.paying.title}</div>
+        <ul style={{ margin: '8px 0 0', paddingLeft: 18, color: muted, fontSize: '0.86rem', lineHeight: 1.65 }}>
+          {u.paying.items.map(i => <li key={i} style={{ marginBottom: 4 }}>{i}</li>)}
+        </ul>
       </div>
 
       <p style={{ color: '#c4b5fd', fontSize: '0.86rem', lineHeight: 1.6, margin: '14px 0 12px' }}>{u.risk}</p>
