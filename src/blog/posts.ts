@@ -66,13 +66,13 @@ export const PUBLISHED: Post[] = [
       { type: 'h', text: 'What was wrong with one key' },
       {
         type: 'p',
-        text: `One key means one mistake can open everything. A bug that mixed up two workspaces, a wrong copy of a record, a leaked backup of a single team's data: with a shared key, any of these could in theory hand over a login that belonged to someone else. It is the same reason hotels do not cut one key for every room.`,
+        text: `One key means one exposed key opens everything. If a single key leaked, every team's saved logins were at risk, and no team could change the key for itself alone. It is the same reason hotels do not cut one key for every room.`,
       },
       { type: 'h', text: 'What we built' },
       {
         type: 'ul',
         items: [
-          `**A key per workspace.** When a workspace saves its first login, we make a fresh key for it. That key is itself locked by our master key and stored separately from your logins. A login saved by team A cannot be opened with team B's key. We test this directly.`,
+          `**A key per workspace.** When a workspace saves its first login, we make a fresh key for it. That key is itself locked by our master key and stored separately from your logins. A login saved by team A cannot be opened with team B's key, so an encrypted login copied into the wrong record stays shut. We test this directly.`,
           `**Rotation by the owner.** The workspace owner can make a new key. We re-lock every saved login with it, one by one. If any single login cannot be moved (say someone edited it at that moment), we keep the old key alive and tell you which one. Nothing is lost half-way.`,
           `**A chained audit log.** Every entry in your audit log now stores a fingerprint of itself and of the entry before it. Edit one entry, delete one from the middle, and the chain no longer lines up. A "Verify log" button on the audit page checks the whole chain and tells you where it breaks.`,
           `**Removal is immediate.** When you remove someone from a workspace, they lose access on their very next request. We have a test that adds a person, shows them the workspace's sources, removes them, and checks they see nothing.`,
@@ -96,7 +96,8 @@ export const PUBLISHED: Post[] = [
         type: 'ul',
         items: [
           `**It is not end-to-end encryption.** To clean your data, our servers have to read it while the job runs. If you need a system where even the provider can never see your rows, this is not that, and we will not pretend it is.`,
-          `**The master key still exists.** Workspace keys are locked by one master key. Per-workspace keys limit the damage of a single-workspace mistake. They do not help if the master key itself is stolen.`,
+          `**The master key still exists.** Workspace keys are locked by one master key. Per-workspace keys limit the damage if one workspace's key leaks. They do not help if the master key itself is stolen.`,
+          `**It does not fix an app bug that shows one team another team's record.** The server opens a record with that record's own workspace key, so the login would still open. Permission checks are what stop that, and they are separate from this change.`,
           `**Destroying a key does not erase old backups.** When a key is destroyed we remove it from the live database. A database backup taken earlier may still hold it. So we do not claim that rotating "makes old data unreadable forever." Doing that properly needs a hardware key service, and it is on our list.`,
           `**A person with full access to the database and our code could rebuild the chain.** The fingerprints stop quiet edits, but someone who can rewrite every entry and every fingerprint could in theory do it. That is exactly why the checkpoint you keep outside our system matters. With it, a rebuild gets caught. We tested this case too.`,
           `**Older audit entries are not covered.** Entries written before this change have no fingerprint. The check counts them and says so, rather than calling them verified.`,
