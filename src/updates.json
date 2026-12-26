@@ -373,5 +373,15 @@
     "checked": "Render tests, site checks.",
     "link": "/app",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-131",
+    "date": "2026-12-26T06:51:34Z",
+    "title": "Verify your audit log and manage your workspace key",
+    "text": "The audit page has a \"Verify log\" button that checks no entry was edited or removed. Team settings shows which key locks your saved logins, and the owner can change it.",
+    "youCan": "Press Verify log on the audit page and save the checkpoint code. As owner, open Team and press Change the key.",
+    "checked": "Site checks 14/14. Matching Python tests 45/45.",
+    "link": "/audit-logs",
+    "linkLabel": "New"
   }
 ]
