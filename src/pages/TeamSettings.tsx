@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { API_BASE } from '../config'
+import WorkspaceKeyCard from '../components/WorkspaceKeyCard'
 import { usePermissions, forbiddenMessage } from '../usePermissions'
 import NoAccess from '../components/NoAccess'
 
@@ -238,6 +239,8 @@ function TeamSettingsInner() {
           {org?.name} · you are <span style={{ color: '#a78bfa' }}>{ROLE_LABELS[myRole] || myRole}</span>
         </p>
       </div>
+
+      <WorkspaceKeyCard isOwner={myRole === 'owner'} />
 
       {canManage && (
         <div
