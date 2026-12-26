@@ -59,6 +59,9 @@ function AuditLogsInner() {
   const [error, setError] = useState('')
   const [groupByTrigger, setGroupByTrigger] = useState(false)
   const [filter, setFilter] = useState('')
+  const [verify, setVerify] = useState<null | { ok: boolean; checked: number; unprotectedEarlier: number; checkpoint: { seq: number; hash: string } | null; problems: { seq: number; problem: string }[] }>(null)
+  const [verifying, setVerifying] = useState(false)
+  const [verifyErr, setVerifyErr] = useState('')
 
   const loadLogs = async () => {
     setLoading(true)
@@ -92,6 +95,23 @@ function AuditLogsInner() {
   useEffect(() => {
     loadLogs()
   }, [])
+
+  const verifyLog = async () => {
+    setVerifying(true)
+    setVerifyErr('')
+    try {
+      const res = await fetch(`${API_BASE}/api/audit-logs/verify`, { credentials: 'include', headers: authHeaders() })
+      if (!res.ok) {
+        setVerify(null)
+        setVerifyErr(res.status === 403 ? forbiddenMessage() : 'The check could not run. Try again.')
+      } else {
+        setVerify(await res.json())
+      }
+    } catch {
+      setVerifyErr('Could not reach the server.')
+    }
+    setVerifying(false)
+  }
 
   const exportLogs = async () => {
     try {
@@ -180,6 +200,14 @@ function AuditLogsInner() {
               ⬇ Export CSV
             </button>
           )}
+          <button
+            onClick={verifyLog}
+            disabled={verifying}
+            className="px-3 py-2 rounded-xl text-sm font-semibold"
+            style={{ background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.3)', color: '#34d399' }}
+          >
+            {verifying ? 'Checking…' : '✓ Verify log'}
+          </button>
           <input
             value={filter}
             onChange={e => setFilter(e.target.value)}
@@ -223,6 +251,48 @@ function AuditLogsInner() {
           <h2 className="font-bold text-white">Recent Activity</h2>
         </div>
 
+        {(verify || verifyErr) && (
+          <div
+            className="rounded-xl p-4 mb-4 text-sm"
+            style={{
+              background: verifyErr || (verify && !verify.ok) ? 'rgba(239,68,68,0.1)' : 'rgba(16,185,129,0.1)',
+              border: `1px solid ${verifyErr || (verify && !verify.ok) ? 'rgba(239,68,68,0.3)' : 'rgba(16,185,129,0.3)'}`,
+              color: 'rgba(255,255,255,0.85)',
+            }}
+          >
+            {verifyErr && <div>{verifyErr}</div>}
+            {verify && verify.ok && (
+              <div>
+                <b>No changes found.</b> {verify.checked} entries checked. None was edited or removed since it was written.
+                {verify.unprotectedEarlier > 0 && ` ${verify.unprotectedEarlier} older entries were written before this check existed, so they are not covered.`}
+                {verify.checkpoint && (
+                  <div className="mt-2" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                    Keep this checkpoint somewhere outside our system (a note, an email to yourself):{' '}
+                    <code>
+                      #{verify.checkpoint.seq} {verify.checkpoint.hash.slice(0, 16)}
+                    </code>
+                    . It lets you prove later that nothing before it was changed.
+                  </div>
+                )}
+              </div>
+            )}
+            {verify && !verify.ok && (
+              <div>
+                <b>Something does not match.</b> {verify.problems.length} problem{verify.problems.length === 1 ? '' : 's'} found:
+                <ul className="mt-2 list-disc pl-5">
+                  {verify.problems.slice(0, 5).map((p, i) => (
+                    <li key={i}>
+                      Entry #{p.seq}: {p.problem}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-2" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                  Contact contact@thegodstool.com so we can look into it with you.
+                </div>
+              </div>
+            )}
+          </div>
+        )}
         {loading ? (
           <div className="text-center py-20">
             <p className="text-sm" style={{ color: 'rgba(255,255,255,0.35)' }}>

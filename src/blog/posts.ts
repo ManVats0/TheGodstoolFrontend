@@ -35,6 +35,100 @@ export type Upcoming = { title: string; tag: string; blurb: string }
 
 export const PUBLISHED: Post[] = [
   {
+    slug: 'one-key-opened-every-teams-logins',
+    tag: 'Security',
+    readTime: '7 min read',
+    published: '2027-01-05',
+    title: 'One key used to open every team’s saved logins. Here is how we fixed it, and the part we can’t',
+    excerpt:
+      'Each workspace now locks its saved logins with its own key, and every audit entry is chained to the one before it. What that protects, what it does not, and how you can check it yourself.',
+    body: [
+      {
+        type: 'table',
+        caption: 'At a glance',
+        head: ['Question', 'Short answer'],
+        rows: [
+          [`What changed?`, `Each workspace now has its own key for the saved logins to your databases. Before, one key locked everyone's.`],
+          [`Can the owner change the key?`, `Yes. The owner can rotate it. Every saved login is re-locked, and the old key is destroyed only if every login moved cleanly.`],
+          [`Can someone quietly edit the audit log?`, `An edit or a deleted entry in the middle is now detectable. You can run the check yourself from the audit page.`],
+          [`Is this end-to-end encryption?`, `No. Our servers still read your data while a job runs. That is how cleaning works.`],
+          [`What is still a single point?`, `A master key still opens every workspace key. A stolen master key is still a bad day.`],
+        ],
+      },
+      {
+        type: 'p',
+        text: `Until now, every saved database login on The God's Tool was locked with the same key. If you added a MySQL password for your finance team, it sat next to the passwords of every other team, all behind one lock. That is a common way to build a first version. It is also the thing a careful buyer asks about in the first five minutes, and the honest answer was "yes, one key."`,
+      },
+      {
+        type: 'p',
+        text: `We changed it. This post explains how, in plain words, and then spends more time on what the change does **not** do, because that is the part most security posts skip.`,
+      },
+      { type: 'h', text: 'What was wrong with one key' },
+      {
+        type: 'p',
+        text: `One key means one mistake can open everything. A bug that mixed up two workspaces, a wrong copy of a record, a leaked backup of a single team's data: with a shared key, any of these could in theory hand over a login that belonged to someone else. It is the same reason hotels do not cut one key for every room.`,
+      },
+      { type: 'h', text: 'What we built' },
+      {
+        type: 'ul',
+        items: [
+          `**A key per workspace.** When a workspace saves its first login, we make a fresh key for it. That key is itself locked by our master key and stored separately from your logins. A login saved by team A cannot be opened with team B's key. We test this directly.`,
+          `**Rotation by the owner.** The workspace owner can make a new key. We re-lock every saved login with it, one by one. If any single login cannot be moved (say someone edited it at that moment), we keep the old key alive and tell you which one. Nothing is lost half-way.`,
+          `**A chained audit log.** Every entry in your audit log now stores a fingerprint of itself and of the entry before it. Edit one entry, delete one from the middle, and the chain no longer lines up. A "Verify log" button on the audit page checks the whole chain and tells you where it breaks.`,
+          `**Removal is immediate.** When you remove someone from a workspace, they lose access on their very next request. We have a test that adds a person, shows them the workspace's sources, removes them, and checks they see nothing.`,
+        ],
+      },
+      { type: 'h', text: 'How the audit chain works, in one picture' },
+      {
+        type: 'p',
+        text: `Think of pages in a notebook where each page starts by copying a short code from the bottom of the page before. Tear out page 7 and page 8's opening code no longer matches anything. Rewrite a line on page 5 and its own code stops matching. You do not need to read the whole notebook to know something was touched. The code is a SHA-256 fingerprint, the same kind of check used to verify software downloads.`,
+      },
+      {
+        type: 'tip',
+        text: `After you run "Verify log", the page shows a short checkpoint code. Save it somewhere outside our system, like an email to yourself. If you ever need to prove that nothing before that point was changed, that code is your proof, and we cannot change it.`,
+      },
+      { type: 'h', text: 'What this does not protect you from' },
+      {
+        type: 'p',
+        text: `This is the section we would want to read if we were buying.`,
+      },
+      {
+        type: 'ul',
+        items: [
+          `**It is not end-to-end encryption.** To clean your data, our servers have to read it while the job runs. If you need a system where even the provider can never see your rows, this is not that, and we will not pretend it is.`,
+          `**The master key still exists.** Workspace keys are locked by one master key. Per-workspace keys limit the damage of a single-workspace mistake. They do not help if the master key itself is stolen.`,
+          `**Destroying a key does not erase old backups.** When a key is destroyed we remove it from the live database. A database backup taken earlier may still hold it. So we do not claim that rotating "makes old data unreadable forever." Doing that properly needs a hardware key service, and it is on our list.`,
+          `**A person with full access to the database and our code could rebuild the chain.** The fingerprints stop quiet edits, but someone who can rewrite every entry and every fingerprint could in theory do it. That is exactly why the checkpoint you keep outside our system matters. With it, a rebuild gets caught. We tested this case too.`,
+          `**Older audit entries are not covered.** Entries written before this change have no fingerprint. The check counts them and says so, rather than calling them verified.`,
+          `**It has not had an outside audit yet.** We tested it hard ourselves, 45 checks on the key and log code alone. That is not the same as an independent review, and we plan to get one before we say more.`,
+        ],
+      },
+      { type: 'h', text: 'Where the idea came from' },
+      {
+        type: 'p',
+        text: `We asked an AI to research how modern teams protect data in transit and at rest, then read the result with a skeptical eye. Much of it was sound but too heavy: it described a full end-to-end scheme that does not fit a tool whose whole job is reading your rows. We kept the parts that fit (separate keys per team, keys you can rotate, a log that shows tampering, access that ends when membership ends) and left out the rest. Where a claim in that research was unverified, we did not use it.`,
+      },
+      { type: 'h', text: 'What is next' },
+      {
+        type: 'ul',
+        items: [
+          `Two-person approval for dangerous actions like deleting a source or rotating a key.`,
+          `Scheduled key rotation, and expiry dates for contractors.`,
+          `Moving the master key into a hardware key service, which is what would make a "destroyed key" claim honest for backups too.`,
+          `An outside security review, with a summary we can publish.`,
+        ],
+      },
+      {
+        type: 'quote',
+        text: `A security page that lists only what is protected is marketing. The useful half is what is not.`,
+      },
+      {
+        type: 'p',
+        text: `If you run a team on The God's Tool, open the audit page and press "Verify log". If you are the workspace owner, you will also find the key status and the rotate button. And if you find a hole in anything above, write to us at contact@thegodstool.com. We would rather hear it from you first.`,
+      },
+    ],
+  },
+  {
     slug: 'pdf-to-excel-wrong-numbers-bank-statements',
     tag: 'Data quality',
     readTime: '6 min read',
