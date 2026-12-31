@@ -1256,6 +1256,13 @@
   .hm2-hero-second { width: 100%; }
 }
 .hm2-hero-fig img { max-width: 100%; height: auto; display: block; }
+/* Phones: the second screenshot is full width and zoomed in a little, with the narrow side menu cropped,
+   so the words in it are easier to read. */
+@media (max-width: 720px) {
+  .hm2-hero-fig .hm2-hero-second { width: 100%; justify-self: stretch; }
+  .hm2-hero-fig .hm2-hero-second .hm2-frame { overflow: hidden; }
+  .hm2-hero-fig .hm2-hero-second .hm2-frame img { max-width: none; width: 125%; margin-left: -25%; }
+}
 
 /* The deal, in order: the "why you come out ahead" box */
 .hm2-win {
