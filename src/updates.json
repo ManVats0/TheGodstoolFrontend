@@ -383,5 +383,15 @@
     "checked": "Site checks 14/14. Matching Python tests 45/45.",
     "link": "/audit-logs",
     "linkLabel": "New"
+  },
+  {
+    "id": "pr-132",
+    "date": "2026-12-31T06:35:06Z",
+    "title": "Easier to read home page picture on phones",
+    "text": "On phones, the pipeline builder picture on the home page is now full width and zoomed in a little, so the words are easier to read.",
+    "youCan": "Open thegodstool.com on your phone and look at the second picture.",
+    "checked": "Build passes. Looked at it in a 412 px wide phone view.",
+    "link": "/",
+    "linkLabel": "Improved"
   }
 ]
