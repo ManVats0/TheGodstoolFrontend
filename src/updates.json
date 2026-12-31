@@ -393,5 +393,15 @@
     "checked": "Build passes. Looked at it in a 412 px wide phone view.",
     "link": "/",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-133",
+    "date": "2026-12-31T09:16:32Z",
+    "title": "Home page pictures now match in size",
+    "text": "The two app pictures at the top of the home page are now the same width on phones and on computers. On phones both are zoomed in a little so the words are easier to read.",
+    "youCan": "Open thegodstool.com and look at the two pictures under the main heading.",
+    "checked": "Build passes. Looked at it in a 412 px phone view and a 1280 px computer view.",
+    "link": "/",
+    "linkLabel": "Improved"
   }
 ]
