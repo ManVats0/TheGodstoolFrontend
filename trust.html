@@ -30,6 +30,24 @@
   nav.main { font-size: 0.8rem; margin-bottom: 34px; font-family: monospace; }
 </style>
 <script src="/theme.js?v=2"></script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, '1201527352457710');
+  fbq('init', '1201527352457710');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1201527352457710&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
 <nav class="main" aria-label="Main"><a href="/">The God's Tool</a> &middot; <a href="/trust.html">Trust centre</a> &middot; <a href="/gdpr.html">Your data rights</a> &middot; <a href="/subprocessors.html">Providers</a> &middot; <a href="/privacy.html">Privacy policy</a> &middot; <a href="/accuracy.html">Accuracy tests</a> &middot; <a href="/contact">Contact</a></nav>
@@ -45,7 +63,7 @@
 <tr><td>Who else handles my data?</td><td>Providers for hosting, the database, payments, email, sign-in and the AI. Analytics only if you accept cookies.</td><td><a href="/subprocessors.html">Every provider and what it does</a></td></tr>
 <tr><td>Can I delete my data?</td><td>Yes. Erase a source's data with one button, set it to erase itself after a number of days, or delete your account yourself, with a copy of your data first.</td><td><a href="/gdpr.html">Your data rights</a></td></tr>
 <tr><td>Do you sell it?</td><td>No. We do not sell, rent or share your data for marketing or advertising.</td><td><a href="/privacy.html">Privacy policy</a></td></tr>
-<tr><td>Do you set tracking cookies?</td><td>Analytics cookies load only after you press Accept. Decline works just as well.</td><td><a href="/gdpr.html#cookies">Cookies</a></td></tr>
+<tr><td>Do you set tracking cookies?</td><td>Google Analytics loads only after you press Accept. Our ad measurement (Meta Pixel) loads on every visit and Meta may set cookies.</td><td><a href="/gdpr.html#cookies">Cookies</a></td></tr>
 <tr><td>Is the free try stored?</td><td>No. The file is read in memory to show the problems and build the download. It is not saved.</td><td><a href="/privacy.html">Privacy policy, section 4</a></td></tr>
 <tr><td>Are the claims tested?</td><td>We publish test results, including where it gets things wrong.</td><td><a href="/accuracy.html">Accuracy tests</a></td></tr>
 </tbody></table></div>

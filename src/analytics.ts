@@ -14,7 +14,7 @@ export function track(name: string, params: Params = {}, minGapMs = 0) {
     for (const [k, v] of Object.entries(params))
       if (v !== undefined) clean[k] = typeof v === 'string' ? v.slice(0, 100) : v
     ;(window as any).gtag?.('event', name, clean)
-    // Meta: only the sign up event is shared, with no details. The pixel exists only after the visitor accepted cookies.
+    // Meta: only the sign up event is shared, with no details. 
     if (name === 'sign_up') (window as any).fbq?.('track', 'CompleteRegistration')
   } catch {
     /* tracking must never break the page */
