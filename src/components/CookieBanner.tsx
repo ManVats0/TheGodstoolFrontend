@@ -1,4 +1,4 @@
-// Cookie notice. Google Analytics does not load until the visitor presses Accept. Decline is as easy as Accept.
+// Cookie notice. Google Analytics and the Meta Pixel do not load until the visitor presses Accept. Decline is as easy as Accept.
 // The choice is kept in this browser (localStorage "gt_consent"). "Cookie settings" links call the same notice again.
 import { useEffect, useState } from 'react'
 
@@ -32,7 +32,10 @@ export default function CookieBanner() {
     } catch {
       /* the choice just will not be remembered */
     }
-    if (v === 'granted') (window as any).gtLoadGA?.()
+    if (v === 'granted') {
+      ;(window as any).gtLoadGA?.()
+      ;(window as any).gtLoadMeta?.()
+    }
     setOpen(false)
   }
 
@@ -70,8 +73,8 @@ export default function CookieBanner() {
       }}
     >
       <p style={{ margin: '0 0 10px' }}>
-        We use Google Analytics cookies to count visits. They load only if you accept. No file contents are ever
-        sent. <a href="/gdpr.html#cookies" style={{ color: '#a78bfa' }}>Details</a>
+        We use Google Analytics and Meta (Facebook) cookies to count visits and measure our ads. They load only if
+        you accept. No file contents are ever sent. <a href="/gdpr.html#cookies" style={{ color: '#a78bfa' }}>Details</a>
       </p>
       <div style={{ display: 'flex', gap: 10 }}>
         <button type="button" style={btn} onClick={() => choose('denied')}>
