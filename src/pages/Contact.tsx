@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { track } from '../analytics'
 
 const PLAN_LABELS: Record<string, string> = {
   lite: 'Lite',
@@ -94,6 +95,7 @@ export default function Contact() {
         return
       }
       setStatus('sent')
+      track('contact_sent')
       setForm({ name: '', email: '', message: '' })
     } catch {
       setErrorMsg('Cannot connect to server. Please try emailing us directly.')
