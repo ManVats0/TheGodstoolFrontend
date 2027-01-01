@@ -69,7 +69,7 @@ export default function ThankYou() {
         // Meta Purchase needs an amount and a currency; the payment id stops a repeat from counting twice
         const metaValue = isCreditsPurchase ? Number(searchParams.get('amount')) : Number(c.value)
         const metaCurrency = isCreditsPurchase ? searchParams.get('currency') : c.currency
-        if (metaValue > 0 && metaCurrency) trackMeta('Purchase', { value: metaValue, currency: metaCurrency }, paymentParam)
+        if (metaValue > 0 && metaCurrency) trackMeta('Purchase', { value: metaValue, currency: String(metaCurrency).toUpperCase() }, paymentParam)
         sessionStorage.setItem('gt_purchase_tracked', paymentParam)
       }
     } catch {
