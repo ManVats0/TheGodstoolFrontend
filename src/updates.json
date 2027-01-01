@@ -443,5 +443,15 @@
     "checked": "Site builds, wording matches the code.",
     "link": "/privacy.html",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-141",
+    "date": "2027-01-01T16:15:10Z",
+    "title": "Ad measurement fixes",
+    "text": "Google sign ups are now counted once, and a purchase is counted only when a real payment was made.",
+    "youCan": "Nothing to do.",
+    "checked": "Tested in a browser with a fake pixel. Site builds.",
+    "link": "/privacy.html",
+    "linkLabel": "Improved"
   }
 ]
