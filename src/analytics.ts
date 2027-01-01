@@ -1,4 +1,4 @@
-// One place for Google Analytics events. Rules: never send file contents, file names, emails or anything typed by a
+// One place for Google Analytics and Meta Pixel events. Rules: never send file contents, file names, emails or anything typed by a
 // person. Only short labels such as a plan name or a source type. A tracking problem must never break the page.
 
 type Params = Record<string, string | number | boolean | undefined>
@@ -14,6 +14,8 @@ export function track(name: string, params: Params = {}, minGapMs = 0) {
     for (const [k, v] of Object.entries(params))
       if (v !== undefined) clean[k] = typeof v === 'string' ? v.slice(0, 100) : v
     ;(window as any).gtag?.('event', name, clean)
+    // Meta: only the sign up event is shared, with no details. The pixel exists only after the visitor accepted cookies.
+    if (name === 'sign_up') (window as any).fbq?.('track', 'CompleteRegistration')
   } catch {
     /* tracking must never break the page */
   }
