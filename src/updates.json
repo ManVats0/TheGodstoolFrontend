@@ -403,5 +403,15 @@
     "checked": "Build passes. Looked at it in a 412 px phone view and a 1280 px computer view.",
     "link": "/",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-134",
+    "date": "2027-01-01T03:50:26Z",
+    "title": "Cookie notice now covers ad measurement",
+    "text": "We added Meta (Facebook) ad measurement. It loads only if you press Accept on the cookie notice.",
+    "youCan": "Press Decline and nothing from Meta loads.",
+    "checked": "Page loads with no Meta script until you press Accept.",
+    "link": "/privacy.html",
+    "linkLabel": "Improved"
   }
 ]
