@@ -433,5 +433,15 @@
     "checked": "Events tested with a test pixel, and the site builds.",
     "link": "/privacy.html",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-140",
+    "date": "2027-01-01T15:51:47Z",
+    "title": "Privacy page matches what we measure",
+    "text": "The privacy page now lists exactly which events our ad measurement counts.",
+    "youCan": "Read the list on the privacy page.",
+    "checked": "Site builds, wording matches the code.",
+    "link": "/privacy.html",
+    "linkLabel": "Improved"
   }
 ]
