@@ -413,5 +413,15 @@
     "checked": "Page loads with no Meta script until you press Accept.",
     "link": "/privacy.html",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-135",
+    "date": "2027-01-01T06:31:59Z",
+    "title": "Ad measurement notice updated",
+    "text": "Our ad measurement (Meta Pixel) now runs on every visit. Our privacy pages say so.",
+    "youCan": "Read what is sent on the privacy page.",
+    "checked": "Pixel script loads on the home and FAQ pages in a local test.",
+    "link": "/privacy.html",
+    "linkLabel": "Improved"
   }
 ]
