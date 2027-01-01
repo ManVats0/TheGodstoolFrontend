@@ -24,7 +24,7 @@ import { useStore } from './store'
 import { lazy, Suspense } from 'react'
 import Contact from './pages/Contact'
 import Status from './pages/Status'
-import { track, trackMeta } from './analytics'
+import { track, trackMeta, trackMetaGoogleSignup } from './analytics'
 import AppGuard from './AppGuard'
 import Blog from './pages/Blog'
 import TryFree from './pages/TryFree'
@@ -514,6 +514,7 @@ export default function App() {
       return
     }
     track('login', { method: 'google' })
+    if (params.get('new') === '1') trackMetaGoogleSignup()
     localStorage.setItem('datapro_logged_in', '1')
     localStorage.setItem('datapro_token', token)
     localStorage.setItem('datapro_email', email)
@@ -751,6 +752,7 @@ export default function App() {
           setShowForceLogout(false)
           setSignStage('workspace')
           track('login', { method: 'google' })
+          if (data.isNew) trackMetaGoogleSignup()
           localStorage.setItem('datapro_logged_in', '1')
           localStorage.setItem('datapro_token', data.token)
           localStorage.setItem('datapro_email', data.email)
@@ -808,6 +810,7 @@ export default function App() {
       setShowForceLogout(false)
       setPendingGooglePayload(null)
       track('login', { method: 'google' })
+      if (data.isNew) trackMetaGoogleSignup()
       localStorage.setItem('datapro_logged_in', '1')
       localStorage.setItem('datapro_token', data.token)
       localStorage.setItem('datapro_email', data.email)
