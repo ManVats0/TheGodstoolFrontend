@@ -14,12 +14,6 @@ export function track(name: string, params: Params = {}, minGapMs = 0) {
     for (const [k, v] of Object.entries(params))
       if (v !== undefined) clean[k] = typeof v === 'string' ? v.slice(0, 100) : v
     ;(window as any).gtag?.('event', name, clean)
-    // Meta: three events, each with no personal details. Lead, CompleteRegistration and Purchase (amount and currency only).
-    const fbq = (window as any).fbq
-    if (name === 'sign_up') fbq?.('track', 'CompleteRegistration')
-    if (name === 'contact_sent' || name === 'try_signup_click') fbq?.('track', 'Lead')
-    if (name === 'purchase' && typeof clean.value === 'number' && clean.value > 0 && clean.currency)
-      fbq?.('track', 'Purchase', { value: clean.value, currency: String(clean.currency).toUpperCase() })
   } catch {
     /* tracking must never break the page */
   }
