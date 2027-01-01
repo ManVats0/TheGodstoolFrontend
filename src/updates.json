@@ -423,5 +423,15 @@
     "checked": "Pixel script loads on the home and FAQ pages in a local test.",
     "link": "/privacy.html",
     "linkLabel": "Improved"
+  },
+  {
+    "id": "pr-139",
+    "date": "2027-01-01T15:49:29Z",
+    "title": "Ad measurement fix",
+    "text": "We fixed ad measurement so each sign up, lead and purchase is counted once.",
+    "youCan": "Nothing to do. Privacy pages are unchanged.",
+    "checked": "Events tested with a test pixel, and the site builds.",
+    "link": "/privacy.html",
+    "linkLabel": "Improved"
   }
 ]
