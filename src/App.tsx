@@ -24,7 +24,7 @@ import { useStore } from './store'
 import { lazy, Suspense } from 'react'
 import Contact from './pages/Contact'
 import Status from './pages/Status'
-import { track } from './analytics'
+import { track, trackMeta } from './analytics'
 import AppGuard from './AppGuard'
 import Blog from './pages/Blog'
 import TryFree from './pages/TryFree'
@@ -630,6 +630,7 @@ export default function App() {
       }
       setShowForceLogout(false)
       track(isRegisterMode ? 'sign_up' : 'login', { method: 'email' })
+      if (isRegisterMode) trackMeta('CompleteRegistration', { status: true })
       localStorage.setItem('datapro_logged_in', '1')
       localStorage.setItem('datapro_token', data.token)
       localStorage.setItem('datapro_email', data.email)

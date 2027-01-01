@@ -14,6 +14,7 @@ import { API_BASE } from '../config'
 import { lookerStudioUrl } from '../lookerStudio'
 import { checkAiAllowance, refreshCredits } from '../credits'
 import AiCostNote from '../components/AiCostNote'
+import { trackMeta } from '../analytics'
 
 const IMPUTATION_METHODS = [
   { value: 'none', label: 'None', desc: 'Do not impute.' },
@@ -3094,6 +3095,16 @@ export default function Analysis() {
     }
 
     setCleaning(true)
+
+    // Meta Lead: the person pressed Clean on a real file. Once per browser session, so repeat clicks are not counted as new leads.
+    try {
+      if (!sessionStorage.getItem('gt_meta_lead')) {
+        trackMeta('Lead')
+        sessionStorage.setItem('gt_meta_lead', '1')
+      }
+    } catch {
+      /* ignore */
+    }
 
     const activeCustomOps = customCleanOps.filter(op => options[op.key])
 

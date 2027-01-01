@@ -1,6 +1,6 @@
 // Page shown after a payment. Sends the purchase conversion once per payment, then sends the person to the app.
 
-import { track } from '../analytics'
+import { track, trackMeta } from '../analytics'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { refreshCredits } from '../credits'
@@ -66,6 +66,10 @@ export default function ThankYou() {
           currency: isCreditsPurchase ? searchParams.get('currency') || undefined : c.currency,
           value: isCreditsPurchase ? Number(searchParams.get('amount')) || undefined : c.value,
         })
+        // Meta Purchase needs an amount and a currency; the payment id stops a repeat from counting twice
+        const metaValue = isCreditsPurchase ? Number(searchParams.get('amount')) : Number(c.value)
+        const metaCurrency = isCreditsPurchase ? searchParams.get('currency') : c.currency
+        if (metaValue > 0 && metaCurrency) trackMeta('Purchase', { value: metaValue, currency: metaCurrency }, paymentParam)
         sessionStorage.setItem('gt_purchase_tracked', paymentParam)
       }
     } catch {

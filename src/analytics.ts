@@ -25,6 +25,20 @@ export function track(name: string, params: Params = {}, minGapMs = 0) {
   }
 }
 
+// Meta (Facebook) Pixel events. The base Pixel code in the page <head> defines window.fbq; if it is not there (blocked,
+// not loaded, or no consent) this does nothing. Only short labels and amounts, never file contents or personal data.
+// eventId lets Meta ignore a repeat of the same event (for example a payment id on a reloaded thank-you page).
+export function trackMeta(name: string, params: Record<string, string | number | boolean> = {}, eventId?: string) {
+  try {
+    const fbq = (window as any).fbq
+    if (typeof fbq !== 'function') return
+    if (eventId) fbq('track', name, params, { eventID: eventId })
+    else fbq('track', name, params)
+  } catch {
+    /* tracking must never break the page */
+  }
+}
+
 // Called once at startup. A cleaned file is saved by a script clicking a hidden link, so that click is where a
 // download can be seen without editing every screen that makes one.
 export function initAnalytics() {
