@@ -34,6 +34,7 @@ export default function CookieBanner() {
     }
     if (v === 'granted') {
       ;(window as any).gtLoadGA?.()
+      ;(window as any).gtLoadMeta?.()
     }
     setOpen(false)
   }
