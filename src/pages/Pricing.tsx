@@ -253,6 +253,7 @@ export default function Pricing() {
           const verifyData = await verifyRes.json()
           if (verifyData.success) {
             localStorage.setItem('datapro_plan', planKey)
+            try { sessionStorage.setItem('gt_pay_ok', String(response.razorpay_payment_id)) } catch { /* ignore */ }
             // ← CHANGED: Redirect to thank you page instead of home
             window.location.href = `/thank-you?payment=${encodeURIComponent(response.razorpay_payment_id)}`
           } else {
@@ -352,6 +353,7 @@ export default function Pricing() {
           const verifyData = await verifyRes.json()
           if (verifyData.success) {
             setCustomAmount('')
+            try { sessionStorage.setItem('gt_pay_ok', String(response.razorpay_payment_id)) } catch { /* ignore */ }
             // ← CHANGED: Redirect to thank-you page (tailored credits message)
             // instead of alert(), matching handleSubscribe's pattern above.
             window.location.href = `/thank-you?type=credits&currency=${customCurrency}&amount=${amountNum}&payment=${encodeURIComponent(response.razorpay_payment_id)}`

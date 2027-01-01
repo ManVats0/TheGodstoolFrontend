@@ -33,6 +33,17 @@ export function trackMeta(name: string, params: Record<string, string | number |
   }
 }
 
+// Counts a brand new Google sign up once per browser. The backend says isNew only for an account made in the last 2 minutes.
+export function trackMetaGoogleSignup() {
+  try {
+    if (localStorage.getItem('gt_meta_reg')) return
+    localStorage.setItem('gt_meta_reg', '1')
+  } catch {
+    /* no storage: still count it once for this load */
+  }
+  trackMeta('CompleteRegistration', { status: true })
+}
+
 // Called once at startup. A cleaned file is saved by a script clicking a hidden link, so that click is where a
 // download can be seen without editing every screen that makes one.
 export function initAnalytics() {

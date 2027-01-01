@@ -57,7 +57,9 @@ export default function ThankYou() {
     // Standard GA4 purchase event: the payment id is the transaction id, so a reload cannot count it twice
     try {
       const done = sessionStorage.getItem('gt_purchase_tracked')
-      if (paymentParam && done !== paymentParam) {
+      // Only count a purchase in the browser tab that really paid: the payment id was saved there right after the payment was verified.
+      // A link typed or shared by someone else has no such mark, so it cannot add a fake purchase.
+      if (paymentParam && done !== paymentParam && sessionStorage.getItem('gt_pay_ok') === paymentParam) {
         const c = isCreditsPurchase ? {} : JSON.parse(sessionStorage.getItem('gt_checkout') || '{}')
         track('purchase', {
           transaction_id: paymentParam,
