@@ -14,8 +14,12 @@ export function track(name: string, params: Params = {}, minGapMs = 0) {
     for (const [k, v] of Object.entries(params))
       if (v !== undefined) clean[k] = typeof v === 'string' ? v.slice(0, 100) : v
     ;(window as any).gtag?.('event', name, clean)
-    // Meta: only the sign up event is shared, with no details. 
-    if (name === 'sign_up') (window as any).fbq?.('track', 'CompleteRegistration')
+    // Meta: only the sign up and contact events are shared, with no details (no emails, names or messages). 
+    if (name === 'sign_up') {
+      ;(window as any).fbq?.('track', 'CompleteRegistration')
+      ;(window as any).fbq?.('track', 'Lead')
+    }
+    if (name === 'contact_sent') (window as any).fbq?.('track', 'Lead')
   } catch {
     /* tracking must never break the page */
   }
